@@ -9,8 +9,8 @@
 use bevy::prelude::*;
 use std::collections::{HashMap, HashSet};
 
-use crate::map::{obstacle_center, point_in_polygon, Map, Obstacle};
-use crate::mode::{in_mode, Camera3D, EditorMode, ModeState, VisibleIn3D};
+use crate::map::{Map, Obstacle, obstacle_center, point_in_polygon};
+use crate::mode::{Camera3D, EditorMode, ModeState, VisibleIn3D, in_mode};
 use crate::picking::drag::{BeingDragged, DragState};
 use crate::picking::state::PickingState;
 use crate::tools::{EditorTool, Selection, ToolState};
@@ -26,8 +26,14 @@ const CLICK_DRAG_THRESHOLD: f32 = 5.0;
 pub enum HeightHandle {
     SectorFloor(usize),
     SectorCeiling(usize),
-    ObstacleBottom { sector_id: usize, obstacle_id: usize },
-    ObstacleTop { sector_id: usize, obstacle_id: usize },
+    ObstacleBottom {
+        sector_id: usize,
+        obstacle_id: usize,
+    },
+    ObstacleTop {
+        sector_id: usize,
+        obstacle_id: usize,
+    },
 }
 
 /// In-progress whole-obstacle vertical drag (3D).
@@ -46,7 +52,10 @@ pub struct HeightHandlesPlugin;
 impl Plugin for HeightHandlesPlugin {
     fn build(&self, app: &mut App) {
         app.init_resource::<ObstacleDrag>()
-            .add_systems(Update, sync_height_handles.run_if(in_mode(EditorMode::View3D)))
+            .add_systems(
+                Update,
+                sync_height_handles.run_if(in_mode(EditorMode::View3D)),
+            )
             .add_systems(
                 Update,
                 (
@@ -66,7 +75,10 @@ impl Plugin for HeightHandlesPlugin {
 #[derive(Debug, PartialEq, Clone, Copy)]
 enum PickResult {
     Sector(usize),
-    Obstacle { sector_id: usize, obstacle_id: usize },
+    Obstacle {
+        sector_id: usize,
+        obstacle_id: usize,
+    },
 }
 
 /// Ray vs horizontal plane at height `y`. Returns (t, hit).
@@ -88,7 +100,10 @@ fn sector_index_by_id(map: &Map, id: usize) -> Option<usize> {
 
 fn obstacle_ref(map: &Map, sector_id: usize, obstacle_id: usize) -> Option<(usize, &Obstacle)> {
     let si = sector_index_by_id(map, sector_id)?;
-    let oi = map.sectors[si].obstacles.iter().position(|o| o.id == obstacle_id)?;
+    let oi = map.sectors[si]
+        .obstacles
+        .iter()
+        .position(|o| o.id == obstacle_id)?;
     Some((si, &map.sectors[si].obstacles[oi]))
 }
 
@@ -96,7 +111,11 @@ fn obstacle_ref(map: &Map, sector_id: usize, obstacle_id: usize) -> Option<(usiz
 fn pick_target(ray: &Ray3d, map: &Map) -> Option<PickResult> {
     let mut best: Option<(f32, PickResult)> = None;
     for (si, sector) in map.sectors.iter().enumerate() {
-        let outline: Vec<Vec2> = sector.walls.iter().map(|w| *w.start(&map.vertices)).collect();
+        let outline: Vec<Vec2> = sector
+            .walls
+            .iter()
+            .map(|w| *w.start(&map.vertices))
+            .collect();
         for y in [sector.floor_height, sector.ceiling_height] {
             if let Some((t, hit)) = ray_hit_height(ray, y)
                 && point_in_polygon(hit.xz(), &outline)
@@ -114,7 +133,10 @@ fn pick_target(ray: &Ray3d, map: &Map) -> Option<PickResult> {
                 {
                     best = Some((
                         t,
-                        PickResult::Obstacle { sector_id: sector.id, obstacle_id: obs.id },
+                        PickResult::Obstacle {
+                            sector_id: sector.id,
+                            obstacle_id: obs.id,
+                        },
                     ));
                 }
             }
@@ -188,7 +210,10 @@ fn select_3d(
             .and_then(|r| pick_target(r, &map))
             .map(|p| match p {
                 PickResult::Sector(i) => format!("sector({i})"),
-                PickResult::Obstacle { sector_id, obstacle_id } => {
+                PickResult::Obstacle {
+                    sector_id,
+                    obstacle_id,
+                } => {
                     format!("obstacle({sector_id},{obstacle_id})")
                 }
             });
@@ -220,8 +245,14 @@ fn select_3d(
             HeightHandle::SectorFloor(id) | HeightHandle::SectorCeiling(id) => {
                 selection.sector = sector_index_by_id(&map, id);
             }
-            HeightHandle::ObstacleBottom { sector_id, obstacle_id }
-            | HeightHandle::ObstacleTop { sector_id, obstacle_id } => {
+            HeightHandle::ObstacleBottom {
+                sector_id,
+                obstacle_id,
+            }
+            | HeightHandle::ObstacleTop {
+                sector_id,
+                obstacle_id,
+            } => {
                 selection.obstacle = Some((sector_id, obstacle_id));
             }
         }
@@ -241,9 +272,10 @@ fn select_3d(
     {
         match result {
             PickResult::Sector(idx) => selection.sector = Some(idx),
-            PickResult::Obstacle { sector_id, obstacle_id } => {
-                selection.obstacle = Some((sector_id, obstacle_id))
-            }
+            PickResult::Obstacle {
+                sector_id,
+                obstacle_id,
+            } => selection.obstacle = Some((sector_id, obstacle_id)),
         }
     }
 }
@@ -261,8 +293,14 @@ fn handle_position(handle: &HeightHandle, map: &Map) -> Option<Vec3> {
             };
             Some(Vec3::new(c.x, y, c.y))
         }
-        HeightHandle::ObstacleBottom { sector_id, obstacle_id }
-        | HeightHandle::ObstacleTop { sector_id, obstacle_id } => {
+        HeightHandle::ObstacleBottom {
+            sector_id,
+            obstacle_id,
+        }
+        | HeightHandle::ObstacleTop {
+            sector_id,
+            obstacle_id,
+        } => {
             let (_, obs) = obstacle_ref(map, sector_id, obstacle_id)?;
             let c = obstacle_center(obs, &map.vertices);
             let y = match *handle {
@@ -286,16 +324,28 @@ fn set_target_y(handle: &HeightHandle, map: &mut Map, y: f32) {
                 map.sectors[i].set_ceiling_height(y);
             }
         }
-        HeightHandle::ObstacleBottom { sector_id, obstacle_id } => {
+        HeightHandle::ObstacleBottom {
+            sector_id,
+            obstacle_id,
+        } => {
             if let Some(si) = sector_index_by_id(map, sector_id)
-                && let Some(oi) = map.sectors[si].obstacles.iter().position(|o| o.id == obstacle_id)
+                && let Some(oi) = map.sectors[si]
+                    .obstacles
+                    .iter()
+                    .position(|o| o.id == obstacle_id)
             {
                 map.sectors[si].obstacles[oi].set_bottom(y);
             }
         }
-        HeightHandle::ObstacleTop { sector_id, obstacle_id } => {
+        HeightHandle::ObstacleTop {
+            sector_id,
+            obstacle_id,
+        } => {
             if let Some(si) = sector_index_by_id(map, sector_id)
-                && let Some(oi) = map.sectors[si].obstacles.iter().position(|o| o.id == obstacle_id)
+                && let Some(oi) = map.sectors[si]
+                    .obstacles
+                    .iter()
+                    .position(|o| o.id == obstacle_id)
             {
                 map.sectors[si].obstacles[oi].set_top(y);
             }
@@ -371,12 +421,18 @@ fn sync_height_handles(
         if let Some((_, obs)) = obstacle_ref(&map, sid, oid) {
             let c = obstacle_center(obs, &map.vertices);
             desired.push((
-                HeightHandle::ObstacleBottom { sector_id: sid, obstacle_id: oid },
+                HeightHandle::ObstacleBottom {
+                    sector_id: sid,
+                    obstacle_id: oid,
+                },
                 Vec3::new(c.x, obs.bottom, c.y),
                 floor_mat.clone(),
             ));
             desired.push((
-                HeightHandle::ObstacleTop { sector_id: sid, obstacle_id: oid },
+                HeightHandle::ObstacleTop {
+                    sector_id: sid,
+                    obstacle_id: oid,
+                },
                 Vec3::new(c.x, obs.top, c.y),
                 ceiling_mat.clone(),
             ));
@@ -524,7 +580,11 @@ fn apply_obstacle_center(map: &mut Map, sector_id: usize, obstacle_id: usize, ta
     let Some(si) = sector_index_by_id(map, sector_id) else {
         return;
     };
-    let Some(oi) = map.sectors[si].obstacles.iter().position(|o| o.id == obstacle_id) else {
+    let Some(oi) = map.sectors[si]
+        .obstacles
+        .iter()
+        .position(|o| o.id == obstacle_id)
+    else {
         return;
     };
     let center = obstacle_center(&map.sectors[si].obstacles[oi], &map.vertices);
@@ -550,7 +610,11 @@ fn snap_obstacle_to_grid(map: &mut Map, sector_id: usize, obstacle_id: usize) {
     let Some(si) = sector_index_by_id(map, sector_id) else {
         return;
     };
-    let Some(oi) = map.sectors[si].obstacles.iter().position(|o| o.id == obstacle_id) else {
+    let Some(oi) = map.sectors[si]
+        .obstacles
+        .iter()
+        .position(|o| o.id == obstacle_id)
+    else {
         return;
     };
     let center = obstacle_center(&map.sectors[si].obstacles[oi], &map.vertices);
@@ -636,7 +700,12 @@ fn drag_obstacle_3d(
     // Solve for the world Y that projects back onto the cursor's screen Y,
     // then re-apply with the same XZ so the obstacle only moves vertically.
     let target_y = solve_handle_screen_y(cam, cam_t, center, state.cursor_pos.y);
-    apply_obstacle_center(&mut map, sector_id, obstacle_id, Vec3::new(center.x, target_y, center.z));
+    apply_obstacle_center(
+        &mut map,
+        sector_id,
+        obstacle_id,
+        Vec3::new(center.x, target_y, center.z),
+    );
 }
 
 //------------------------------GIZMOS--------------------------------
@@ -657,7 +726,11 @@ fn draw_polygon(gizmos: &mut Gizmos, pts: &[Vec2], y: f32, color: Color) {
 /// Outline the selected sector/obstacle at its real heights in 3D.
 fn draw_3d_gizmos(mut gizmos: Gizmos, selection: Res<Selection>, map: Res<Map>) {
     let outline = |sector: &crate::map::Sector| -> Vec<Vec2> {
-        sector.walls.iter().map(|w| *w.start(&map.vertices)).collect()
+        sector
+            .walls
+            .iter()
+            .map(|w| *w.start(&map.vertices))
+            .collect()
     };
 
     if let Some(idx) = selection.sector
@@ -665,8 +738,18 @@ fn draw_3d_gizmos(mut gizmos: Gizmos, selection: Res<Selection>, map: Res<Map>) 
     {
         let s = &map.sectors[idx];
         let pts = outline(s);
-        draw_polygon(&mut gizmos, &pts, s.floor_height, Color::srgb(0.3, 1.0, 0.3));
-        draw_polygon(&mut gizmos, &pts, s.ceiling_height, Color::srgb(0.3, 0.5, 1.0));
+        draw_polygon(
+            &mut gizmos,
+            &pts,
+            s.floor_height,
+            Color::srgb(0.3, 1.0, 0.3),
+        );
+        draw_polygon(
+            &mut gizmos,
+            &pts,
+            s.ceiling_height,
+            Color::srgb(0.3, 0.5, 1.0),
+        );
     }
 
     if let Some((sid, oid)) = selection.obstacle
@@ -827,7 +910,10 @@ mod tests {
 
         let wall = app
             .world_mut()
-            .spawn(PickableWall { sector_id: 0, wall_index: 3 })
+            .spawn(PickableWall {
+                sector_id: 0,
+                wall_index: 3,
+            })
             .id();
 
         {
@@ -863,12 +949,12 @@ mod tests {
         use crate::map_preview::PickableWall;
         use crate::picking::controller::update_picking_state;
         use bevy::app::{App, Update};
-        use bevy::camera::{primitives::Aabb, RenderTarget, RenderTargetInfo};
+        use bevy::camera::{RenderTarget, RenderTargetInfo, primitives::Aabb};
         use bevy::ecs::message::Messages;
+        use bevy::picking::PickingSettings;
         use bevy::picking::input::PointerInputSettings;
         use bevy::picking::pointer::{Location, PointerId, PointerLocation};
         use bevy::picking::prelude::*;
-        use bevy::picking::PickingSettings;
         use bevy::window::{PrimaryWindow, Window, WindowEvent, WindowRef, WindowResolution};
 
         let mut app = App::new();
@@ -944,7 +1030,10 @@ mod tests {
         let wall = app
             .world_mut()
             .spawn((
-                PickableWall { sector_id: 0, wall_index: 0 },
+                PickableWall {
+                    sector_id: 0,
+                    wall_index: 0,
+                },
                 Pickable::default(),
                 RayCastBackfaces,
                 Visibility::default(),
@@ -964,17 +1053,21 @@ mod tests {
         let primary = {
             let world = app.world_mut();
             let mut q = world.query_filtered::<Entity, With<PrimaryWindow>>();
-            q.single(&world).unwrap()
+            q.single(world).unwrap()
         };
         let pointer_entity = {
             let world = app.world_mut();
             let mut q = world.query::<(Entity, &PointerId)>();
-            q.iter(&world).next().unwrap().0
+            q.iter(world).next().unwrap().0
         };
-        app.world_mut().entity_mut(pointer_entity).insert(PointerLocation::new(Location {
-            target: RenderTarget::Window(WindowRef::Primary).normalize(Some(primary)).unwrap(),
-            position: Vec2::new(400.0, 300.0),
-        }));
+        app.world_mut()
+            .entity_mut(pointer_entity)
+            .insert(PointerLocation::new(Location {
+                target: RenderTarget::Window(WindowRef::Primary)
+                    .normalize(Some(primary))
+                    .unwrap(),
+                position: Vec2::new(400.0, 300.0),
+            }));
 
         // Let hits/hover propagate through the picking pipeline.
         app.update();

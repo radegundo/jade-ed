@@ -44,6 +44,6 @@ pub fn snap_to_grid(pos: Vec3, cell_size: f32) -> Vec3 {
     Vec3::new(
         (pos.x / cell_size).round() * cell_size,
         pos.y,
-        (pos.z / cell_size).round() * cell_size
+        (pos.z / cell_size).round() * cell_size,
     )
 }

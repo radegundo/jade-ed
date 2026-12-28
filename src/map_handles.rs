@@ -1,8 +1,8 @@
+use crate::map::Map;
+use crate::mode::{EditorMode, VisibleIn2D, in_mode};
+use crate::picking::drag::BeingDragged;
 use bevy::prelude::*;
 use std::collections::{HashMap, HashSet};
-use crate::map::Map;
-use crate::mode::{in_mode, EditorMode, VisibleIn2D};
-use crate::picking::drag::BeingDragged;
 
 /// Attached to the pickable sphere entity representing a map vertex.
 #[derive(Component)]

@@ -10,13 +10,14 @@
 
 use bevy::math::Vec2;
 use bevy::prelude::*;
-use serde::{ Deserialize, Serialize };
+use serde::{Deserialize, Serialize};
 
 use crate::map::*;
 use crate::textures::load_repeat;
 
 //------------------------------MAP SAVE PLUGIN----------------------
 
+mod validation;
 pub struct SavePlugin;
 
 impl Plugin for SavePlugin {
@@ -134,14 +135,13 @@ fn to_save(map: &Map, server: &AssetServer) -> SaveMap {
     SaveMap {
         version: SAVE_VERSION,
         vertices: map.vertices.clone(),
-        sectors: map.sectors
+        sectors: map
+            .sectors
             .iter()
             .map(|s| SaveSector {
-                walls: s.walls
-                    .iter()
-                    .map(|w| line_to_save(w, server))
-                    .collect(),
-                obstacles: s.obstacles
+                walls: s.walls.iter().map(|w| line_to_save(w, server)).collect(),
+                obstacles: s
+                    .obstacles
                     .iter()
                     .map(|o| obstacle_to_save(o, server))
                     .collect(),
@@ -176,10 +176,7 @@ fn side_to_save(s: &SideDef, server: &AssetServer) -> SaveSide {
 fn obstacle_to_save(o: &Obstacle, server: &AssetServer) -> SaveObstacle {
     SaveObstacle {
         id: o.id,
-        edges: o.edges
-            .iter()
-            .map(|w| line_to_save(w, server))
-            .collect(),
+        edges: o.edges.iter().map(|w| line_to_save(w, server)).collect(),
         bottom: o.bottom,
         top: o.top,
         side_texture: texture_path(server, &o.side_texture),
@@ -192,22 +189,25 @@ fn obstacle_to_save(o: &Obstacle, server: &AssetServer) -> SaveObstacle {
 /// deduplicates by path, so shared textures stay shared after loading.
 fn from_save(save: SaveMap, server: &AssetServer) -> Map {
     let vertices = save.vertices;
-    let sectors = save.sectors
+    let sectors = save
+        .sectors
         .into_iter()
         .map(|s| Sector {
-            walls: s.walls
+            walls: s
+                .walls
                 .into_iter()
                 .enumerate()
                 .map(|(i, w)| line_from_save(w, WallId::new(s.id, i), server))
                 .collect(),
-            obstacles: s.obstacles
+            obstacles: s
+                .obstacles
                 .into_iter()
                 .map(|o| obstacle_from_save(o, s.id, server))
                 .collect(),
             floor_height: s.floor_height,
             ceiling_height: s.ceiling_height,
-            floor_texture: load_repeat(&server, &s.floor_texture),
-            ceiling_texture: load_repeat(&server, &s.ceiling_texture),
+            floor_texture: load_repeat(server, &s.floor_texture),
+            ceiling_texture: load_repeat(server, &s.ceiling_texture),
             id: s.id,
         })
         .collect();
@@ -216,15 +216,16 @@ fn from_save(save: SaveMap, server: &AssetServer) -> Map {
 }
 
 fn line_from_save(w: SaveLine, id: WallId, server: &AssetServer) -> LineDef {
-    let side = |s: SaveSide|
+    let side = |s: SaveSide| {
         SideDef::new(
             SideDefTextures {
-                upper: s.upper.map(|t| load_repeat(&server, &t)),
-                middle: s.middle.map(|t| load_repeat(&server, &t)),
-                lower: s.lower.map(|t| load_repeat(&server, &t)),
+                upper: s.upper.map(|t| load_repeat(server, &t)),
+                middle: s.middle.map(|t| load_repeat(server, &t)),
+                lower: s.lower.map(|t| load_repeat(server, &t)),
             },
-            s.facing
-        );
+            s.facing,
+        )
+    };
 
     LineDef {
         start_idx: w.start_idx,
@@ -236,7 +237,8 @@ fn line_from_save(w: SaveLine, id: WallId, server: &AssetServer) -> LineDef {
 }
 
 fn obstacle_from_save(o: SaveObstacle, sector_id: usize, server: &AssetServer) -> Obstacle {
-    let edges = o.edges
+    let edges = o
+        .edges
         .into_iter()
         .enumerate()
         .map(|(i, w)| line_from_save(w, WallId::new(sector_id, i), server))
@@ -247,9 +249,9 @@ fn obstacle_from_save(o: SaveObstacle, sector_id: usize, server: &AssetServer) -
         edges,
         bottom: o.bottom,
         top: o.top,
-        side_texture: load_repeat(&server, &o.side_texture),
-        top_texture: load_repeat(&server, &o.top_texture),
-        bottom_texture: load_repeat(&server, &o.bottom_texture),
+        side_texture: load_repeat(server, &o.side_texture),
+        top_texture: load_repeat(server, &o.top_texture),
+        bottom_texture: load_repeat(server, &o.bottom_texture),
     }
 }
 
@@ -258,22 +260,37 @@ fn obstacle_from_save(o: SaveObstacle, sector_id: usize, server: &AssetServer) -
 /// Serialize `map` and write it to `path`, creating `assets/maps/` if needed.
 pub fn save_map_to_file(map: &Map, server: &AssetServer, path: &str) -> Result<(), String> {
     std::fs::create_dir_all(MAPS_DIR).map_err(|e| e.to_string())?;
-    let save = to_save(map, server);
+    let mut save = to_save(map, server);
+    save.compact_ids()?;
+    save.validate()?;
     let json = serde_json::to_string_pretty(&save).map_err(|e| e.to_string())?;
-    std::fs::write(path, json).map_err(|e| e.to_string())
+    // Publish only a complete file; never truncate the last good save in place.
+    use std::{fs, io::Write, path::Path};
+    let temp = Path::new(path).with_extension(format!("json.{}.tmp", std::process::id()));
+    let mut file = fs::File::create_new(&temp).map_err(|e| e.to_string())?;
+    let result = file
+        .write_all(json.as_bytes())
+        .and_then(|_| file.sync_all());
+    drop(file);
+    result.and_then(|_| fs::rename(&temp, path)).map_err(|e| {
+        let _ = fs::remove_file(temp);
+        e.to_string()
+    })
 }
 
 /// Read `path`, parse it, and build a `Map`. Errors (missing file, bad JSON,
 /// unsupported version) are returned as `Err(String)`.
 pub fn load_map_from_file(path: &str, server: &AssetServer) -> Result<Map, String> {
     let json = std::fs::read_to_string(path).map_err(|e| e.to_string())?;
-    let save: SaveMap = serde_json::from_str(&json).map_err(|e| e.to_string())?;
+    let mut save: SaveMap = serde_json::from_str(&json).map_err(|e| e.to_string())?;
     if save.version > SAVE_VERSION {
         return Err(format!(
             "map format v{} is newer than this editor supports (v{})",
             save.version, SAVE_VERSION
         ));
     }
+    save.compact_ids()?;
+    save.validate()?;
     Ok(from_save(save, server))
 }
 
@@ -285,7 +302,8 @@ fn save_map_system(
     map: Res<Map>,
     asset_server: Res<AssetServer>,
     keyboard: Res<ButtonInput<KeyCode>>,
-    mut state: ResMut<SaveState>
+    mut tools: ResMut<crate::tools::ToolState>,
+    mut state: ResMut<SaveState>,
 ) {
     if keyboard.just_pressed(KeyCode::KeyS) && keyboard.pressed(KeyCode::AltLeft) {
         state.save_pending = true;
@@ -295,8 +313,8 @@ fn save_map_system(
     }
     let path = map_path(&state.map_name);
     match save_map_to_file(&map, &asset_server, &path) {
-        Ok(()) => info!("Saved map to {path}"),
-        Err(e) => error!("Failed to save map: {e}"),
+        Ok(()) => tools.message = Some(format!("Saved {path}")),
+        Err(e) => tools.message = Some(format!("Failed to save map: {e}")),
     }
 }
 
@@ -306,7 +324,8 @@ fn load_map_system(
     mut commands: Commands,
     asset_server: Res<AssetServer>,
     keyboard: Res<ButtonInput<KeyCode>>,
-    mut state: ResMut<SaveState>
+    mut tools: ResMut<crate::tools::ToolState>,
+    mut state: ResMut<SaveState>,
 ) {
     if keyboard.just_pressed(KeyCode::KeyL) && keyboard.pressed(KeyCode::ControlLeft) {
         state.load_pending = true;
@@ -317,9 +336,12 @@ fn load_map_system(
     let path = map_path(&state.map_name);
     match load_map_from_file(&path, &asset_server) {
         Ok(map) => {
-            info!("Loaded map from {path}");
+            tools.message = Some(format!("Loaded {path}"));
+            commands.insert_resource(crate::tools::Selection::default());
             commands.insert_resource(map);
         }
-        Err(e) => error!("Failed to load map: {e}"),
+        Err(e) => tools.message = Some(format!("Failed to load map: {e}")),
     }
 }
+#[cfg(test)]
+mod tests;

@@ -1,21 +1,17 @@
 use bevy::{
-    dev_tools::infinite_grid::{InfiniteGrid, InfiniteGridSettings, InfiniteGridPlugin},
+    dev_tools::infinite_grid::{InfiniteGrid, InfiniteGridPlugin, InfiniteGridSettings},
     input::mouse::{AccumulatedMouseMotion, AccumulatedMouseScroll},
     prelude::*,
     window::{CursorGrabMode, CursorOptions},
 };
 
-use crate::mode::{in_mode, Camera3D, EditorMode};
+use crate::mode::{Camera3D, EditorMode, in_mode};
 
 pub struct ViewportPlugin;
 
 impl Plugin for ViewportPlugin {
     fn build(&self, app: &mut App) {
-        app.add_plugins((
-            InfiniteGridPlugin,
-            CameraPlugin,
-            GridPlugin,
-        ));
+        app.add_plugins((InfiniteGridPlugin, CameraPlugin, GridPlugin));
     }
 }
 
@@ -23,7 +19,10 @@ pub struct CameraPlugin;
 
 impl Plugin for CameraPlugin {
     fn build(&self, app: &mut App) {
-        app.add_systems(Update, control_fly_camera.run_if(in_mode(EditorMode::View3D)));
+        app.add_systems(
+            Update,
+            control_fly_camera.run_if(in_mode(EditorMode::View3D)),
+        );
     }
 }
 
@@ -32,8 +31,8 @@ impl Plugin for CameraPlugin {
 #[derive(Component)]
 pub struct FlyCamera {
     pub position: Vec3,
-    pub yaw: f32,    // rotation around Y axis (horizontal look)
-    pub pitch: f32,  // rotation around X axis (vertical look)
+    pub yaw: f32,   // rotation around Y axis (horizontal look)
+    pub pitch: f32, // rotation around X axis (vertical look)
     pub speed: f32,
     pub fast_speed: f32,
     pub sensitivity: f32,
@@ -42,9 +41,9 @@ pub struct FlyCamera {
 impl Default for FlyCamera {
     fn default() -> Self {
         Self {
-            position: Vec3::new(50.0, 40.0, 50.0),
+            position: Vec3::new(20.0, 14.0, 55.0),
             yaw: -std::f32::consts::FRAC_PI_2,
-            pitch: -0.4,
+            pitch: -0.16,
             speed: 20.0,
             fast_speed: 60.0,
             sensitivity: 0.003,
@@ -133,8 +132,8 @@ fn control_fly_camera(
 
     // Apply derived transform
     transform.translation = fly.position;
-    transform.rotation = Quat::from_axis_angle(Vec3::Y, fly.yaw)
-        * Quat::from_axis_angle(Vec3::X, fly.pitch);
+    transform.rotation =
+        Quat::from_axis_angle(Vec3::Y, fly.yaw) * Quat::from_axis_angle(Vec3::X, fly.pitch);
 }
 
 pub struct GridPlugin;
@@ -157,4 +156,10 @@ fn spawn_grid(mut commands: Commands) {
             ..default()
         },
     ));
+}
+#[test]
+fn camera_starts_inside_first_room() {
+    let eye = FlyCamera::default().position;
+    assert!(eye.y > crate::map::DEFAULT_OBSTACLE_TOP && eye.y < crate::map::DEFAULT_CEILING_HEIGHT);
+    assert!(eye.x > 0. && eye.x < 100. && eye.z > 0. && eye.z < 100.);
 }

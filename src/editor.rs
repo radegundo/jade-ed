@@ -1,4 +1,3 @@
-use bevy::prelude::*;
 use crate::height_handles::HeightHandlesPlugin;
 use crate::map::MapPlugin;
 use crate::map_gizmos::MapGizmosPlugin;
@@ -6,12 +5,13 @@ use crate::map_handles::MapHandlesPlugin;
 use crate::map_preview::MapPreviewPlugin;
 use crate::mode::ModePlugin;
 use crate::picking::OwnPickingPlugin;
+use crate::save::SavePlugin;
 use crate::scene::ScenePlugin;
+use crate::textures::TexturePlugin;
 use crate::tools::ToolsPlugin;
 use crate::ui::UiPlugin;
 use crate::viewport::ViewportPlugin;
-use crate::save::SavePlugin;
-use crate::textures::TexturePlugin;
+use bevy::prelude::*;
 
 pub struct EditorPlugin;
 

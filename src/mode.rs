@@ -51,8 +51,14 @@ impl Plugin for ModePlugin {
         app.init_resource::<ModeState>()
             .add_systems(Startup, spawn_cameras)
             .add_systems(Update, toggle_mode)
-            .add_systems(Update, control_2d_camera.run_if(in_mode(EditorMode::Edit2D)))
-            .add_systems(Update, center_2d_camera_on_map.run_if(in_mode(EditorMode::Edit2D)));
+            .add_systems(
+                Update,
+                control_2d_camera.run_if(in_mode(EditorMode::Edit2D)),
+            )
+            .add_systems(
+                Update,
+                center_2d_camera_on_map.run_if(in_mode(EditorMode::Edit2D)),
+            );
     }
 }
 
@@ -73,7 +79,10 @@ fn spawn_cameras(mut commands: Commands) {
     commands.spawn((
         Camera3d::default(),
         Camera3D,
-        Camera { is_active: true, ..default() },
+        Camera {
+            is_active: true,
+            ..default()
+        },
         transform,
         fly,
         // egui renders only for cameras with an EguiContext, so give both
@@ -85,9 +94,11 @@ fn spawn_cameras(mut commands: Commands) {
     commands.spawn((
         Camera3d::default(),
         Camera2D,
-        Camera { is_active: false, ..default() },
-        Transform::from_xyz(5.0, 50.0, 5.0)
-            .looking_at(Vec3::new(5.0, 0.0, 5.0), Vec3::NEG_Z),
+        Camera {
+            is_active: false,
+            ..default()
+        },
+        Transform::from_xyz(5.0, 50.0, 5.0).looking_at(Vec3::new(5.0, 0.0, 5.0), Vec3::NEG_Z),
         Projection::Orthographic(OrthographicProjection {
             scale: 0.15,
             near: 0.1,
@@ -106,7 +117,10 @@ fn spawn_cameras(mut commands: Commands) {
         // the pointer here. If it did, bevy_egui would report this camera as a
         // full-screen pointer hit that blocks the 3D height handles until the
         // first Tab. `toggle_mode` keeps this in sync afterwards.
-        EguiContextSettings { capture_pointer_input: false, ..default() },
+        EguiContextSettings {
+            capture_pointer_input: false,
+            ..default()
+        },
     ));
 }
 
@@ -122,8 +136,24 @@ fn toggle_mode(
     mut cam3d: Query<(Entity, &mut Camera, &mut Visibility), (With<Camera3D>, Without<Camera2D>)>,
     mut egui_settings_2d: Query<&mut EguiContextSettings, With<Camera2D>>,
     mut egui_settings_3d: Query<&mut EguiContextSettings, (With<Camera3D>, Without<Camera2D>)>,
-    mut vis2d: Query<&mut Visibility, (With<VisibleIn2D>, Without<VisibleIn3D>, Without<Camera2D>, Without<Camera3D>)>,
-    mut vis3d: Query<&mut Visibility, (With<VisibleIn3D>, Without<VisibleIn2D>, Without<Camera2D>, Without<Camera3D>)>,
+    mut vis2d: Query<
+        &mut Visibility,
+        (
+            With<VisibleIn2D>,
+            Without<VisibleIn3D>,
+            Without<Camera2D>,
+            Without<Camera3D>,
+        ),
+    >,
+    mut vis3d: Query<
+        &mut Visibility,
+        (
+            With<VisibleIn3D>,
+            Without<VisibleIn2D>,
+            Without<Camera2D>,
+            Without<Camera3D>,
+        ),
+    >,
     dragged: Query<Entity, With<crate::picking::drag::BeingDragged>>,
     mut cursor: Query<&mut CursorOptions>,
 ) {
@@ -153,12 +183,20 @@ fn toggle_mode(
     if let Ok((entity, mut camera, mut visibility)) = cam2d.single_mut() {
         cam2d_entity = Some(entity);
         camera.is_active = show_2d;
-        *visibility = if show_2d { Visibility::Visible } else { Visibility::Hidden };
+        *visibility = if show_2d {
+            Visibility::Visible
+        } else {
+            Visibility::Hidden
+        };
     }
     if let Ok((entity, mut camera, mut visibility)) = cam3d.single_mut() {
         cam3d_entity = Some(entity);
         camera.is_active = show_3d;
-        *visibility = if show_3d { Visibility::Visible } else { Visibility::Hidden };
+        *visibility = if show_3d {
+            Visibility::Visible
+        } else {
+            Visibility::Hidden
+        };
     }
 
     // The inactive camera keeps its EguiContext permanently (moving it makes
@@ -189,16 +227,25 @@ fn toggle_mode(
         commands
             .entity(inactive)
             .remove::<(PrimaryEguiContext, EguiMultipassSchedule)>();
-        commands
-            .entity(active)
-            .insert((PrimaryEguiContext, EguiMultipassSchedule::new(EguiPrimaryContextPass)));
+        commands.entity(active).insert((
+            PrimaryEguiContext,
+            EguiMultipassSchedule::new(EguiPrimaryContextPass),
+        ));
     }
 
     for mut v in &mut vis2d {
-        *v = if show_2d { Visibility::Visible } else { Visibility::Hidden };
+        *v = if show_2d {
+            Visibility::Visible
+        } else {
+            Visibility::Hidden
+        };
     }
     for mut v in &mut vis3d {
-        *v = if show_3d { Visibility::Visible } else { Visibility::Hidden };
+        *v = if show_3d {
+            Visibility::Visible
+        } else {
+            Visibility::Hidden
+        };
     }
 
     // CRITICAL: Clear drag state to prevent cross-mode ghost dragging

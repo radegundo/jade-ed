@@ -6,7 +6,9 @@
 //! all into GPU memory at once.
 
 use bevy::asset::AssetServer;
-use bevy::image::{Image, ImageAddressMode, ImageLoaderSettings, ImageSampler, ImageSamplerDescriptor};
+use bevy::image::{
+    Image, ImageAddressMode, ImageLoaderSettings, ImageSampler, ImageSamplerDescriptor,
+};
 use bevy::prelude::*;
 use bevy::render::render_resource::TextureFormat;
 use bevy_egui::egui;
@@ -87,7 +89,10 @@ pub fn load_repeat(server: &AssetServer, path: &str) -> Handle<Image> {
             ..default()
         });
     };
-    server.load_builder().with_settings(repeat).load(path.to_string())
+    server
+        .load_builder()
+        .with_settings(repeat)
+        .load(path.to_string())
 }
 
 //------------------------------THUMBNAILS----------------------------
@@ -128,26 +133,28 @@ impl ThumbnailCache {
         path: &str,
     ) -> Option<egui::TextureId> {
         self.used.insert(path.to_string());
-        if let Some(entry) = self.entries.get(path) {
-            if let Some(texture) = &entry.texture {
-                return Some(texture.id());
-            }
+        if let Some(entry) = self.entries.get(path)
+            && let Some(texture) = &entry.texture
+        {
+            return Some(texture.id());
         }
         let handle = match self.entries.get(path) {
             Some(entry) => entry.handle.clone(),
             None => {
                 let handle = load_repeat(asset_server, path);
-                self.entries.insert(path.to_string(), ThumbEntry { handle: handle.clone(), texture: None });
+                self.entries.insert(
+                    path.to_string(),
+                    ThumbEntry {
+                        handle: handle.clone(),
+                        texture: None,
+                    },
+                );
                 self.order.push_back(path.to_string());
                 handle
             }
         };
-        let Some(image) = images.get(handle.id()) else {
-            return None;
-        };
-        let Some(color) = image_to_color_image(image) else {
-            return None;
-        };
+        let image = images.get(handle.id())?;
+        let color = image_to_color_image(image)?;
         let uploaded = ctx.load_texture(path.to_string(), color, egui::TextureOptions::LINEAR);
         if let Some(entry) = self.entries.get_mut(path) {
             entry.texture = Some(uploaded);
@@ -160,12 +167,7 @@ impl ThumbnailCache {
     /// exceeded. Call once per frame after the texture window has rendered.
     pub fn end_frame(&mut self) {
         while self.entries.len() > THUMB_CAP {
-            let Some(evict) = self
-                .order
-                .iter()
-                .find(|p| !self.used.contains(*p))
-                .cloned()
-            else {
+            let Some(evict) = self.order.iter().find(|p| !self.used.contains(*p)).cloned() else {
                 break;
             };
             self.order.retain(|p| p != &evict);
@@ -250,7 +252,10 @@ mod tests {
         assert_eq!(catalog.categories.len(), catalog.paths.len());
         for (cat, paths) in catalog.categories.iter().zip(catalog.paths.iter()) {
             assert!(!paths.is_empty(), "category {cat} is empty");
-            assert!(paths.windows(2).all(|w| w[0] < w[1]), "category {cat} not sorted");
+            assert!(
+                paths.windows(2).all(|w| w[0] < w[1]),
+                "category {cat} not sorted"
+            );
             for p in paths {
                 assert!(
                     p.starts_with(&format!("TEXTURES/{cat}/")),

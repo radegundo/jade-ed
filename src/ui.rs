@@ -1,10 +1,10 @@
+use crate::map::{Map, SideDefTextures};
+use crate::mode::{EditorMode, ModeState};
+use crate::save::{SaveState, map_path};
+use crate::textures::{TextureCatalog, ThumbnailCache, load_repeat};
+use crate::tools::{EditorTool, Selection, ToolState};
 use bevy::prelude::*;
-use bevy_egui::{ egui, EguiContexts, EguiGlobalSettings, EguiPlugin, EguiPrimaryContextPass };
-use crate::map::{ Map, SideDefTextures };
-use crate::mode::{ EditorMode, ModeState };
-use crate::save::{ map_path, SaveState };
-use crate::textures::{ load_repeat, TextureCatalog, ThumbnailCache };
-use crate::tools::{ EditorTool, Selection, ToolState };
+use bevy_egui::{EguiContexts, EguiGlobalSettings, EguiPlugin, EguiPrimaryContextPass, egui};
 
 pub struct UiPlugin;
 
@@ -13,7 +13,9 @@ impl Plugin for UiPlugin {
         app.add_plugins((EguiPlugin::default(),));
         // Contexts are moved between cameras by `ModePlugin::toggle_mode`, so
         // don't let bevy_egui auto-attach a primary context to the first camera.
-        app.world_mut().resource_mut::<EguiGlobalSettings>().auto_create_primary_context = false;
+        app.world_mut()
+            .resource_mut::<EguiGlobalSettings>()
+            .auto_create_primary_context = false;
         app.add_systems(EguiPrimaryContextPass, editor_ui);
     }
 }
@@ -115,7 +117,12 @@ fn slot_handle<'a>(
         SurfaceSlot::ObstacleSide | SurfaceSlot::ObstacleTop | SurfaceSlot::ObstacleBottom => {
             let (sid, oid) = selection.obstacle?;
             let si = map.sectors.iter().position(|s| s.id == sid)?;
-            let obs = map.sectors.get(si)?.obstacles.iter().find(|o| o.id == oid)?;
+            let obs = map
+                .sectors
+                .get(si)?
+                .obstacles
+                .iter()
+                .find(|o| o.id == oid)?;
             Some(match slot {
                 SurfaceSlot::ObstacleSide => &obs.side_texture,
                 SurfaceSlot::ObstacleTop => &obs.top_texture,
@@ -221,7 +228,7 @@ fn editor_ui(
         return;
     };
 
-    egui::Window::new("Editor").show(ctx, |ui| {
+    egui::Window::new("Jade-ed").show(ctx, |ui| {
         let mode_label = match mode.mode {
             EditorMode::View3D => "3D View (Tab for 2D)",
             EditorMode::Edit2D => "2D Edit (Tab for 3D)",
@@ -238,6 +245,7 @@ fn editor_ui(
         });
 
         let hint = match tool_state.tool {
+            EditorTool::Select if mode.mode == EditorMode::View3D => "RMB to look · WASD to fly · Q/E down/up",
             EditorTool::Select =>
                 "Click to select · drag to move · Delete to remove · drag height handles / [ ] to adjust heights",
             EditorTool::DrawSector =>
@@ -356,7 +364,17 @@ fn editor_ui(
         );
     });
 
-    texture_browser_ui(ctx, &mut map, &selection, &mut tool_state, &asset_server, &images, &catalog, &mut thumb_cache, &mut browser);
+    texture_browser_ui(
+        ctx,
+        &mut map,
+        &selection,
+        &mut tool_state,
+        &asset_server,
+        &images,
+        &catalog,
+        &mut thumb_cache,
+        &mut browser,
+    );
 }
 
 //------------------------------TEXTURE WINDOW--------------------------
@@ -412,7 +430,12 @@ fn texture_browser_ui(
 
             // ── Browser controls ────────────────────────────────
             egui::ComboBox::from_id_salt("tex_category")
-                .selected_text(browser.category.clone().unwrap_or_else(|| "All".to_string()))
+                .selected_text(
+                    browser
+                        .category
+                        .clone()
+                        .unwrap_or_else(|| "All".to_string()),
+                )
                 .show_ui(ui, |ui| {
                     ui.selectable_value(&mut browser.category, None, "All");
                     for cat in &catalog.categories {
@@ -432,7 +455,11 @@ fn texture_browser_ui(
             let paths: Vec<&String> = match &browser.category {
                 Some(cat) => catalog
                     .category_paths(cat)
-                    .map(|ps| ps.iter().filter(|p| filter_matches(p, &filter_lower)).collect())
+                    .map(|ps| {
+                        ps.iter()
+                            .filter(|p| filter_matches(p, &filter_lower))
+                            .collect()
+                    })
                     .unwrap_or_default(),
                 None => catalog
                     .categories
@@ -448,51 +475,48 @@ fn texture_browser_ui(
 
             // ── Virtualized thumbnail grid ──────────────────────
             let spacing_x = ui.spacing().item_spacing.x;
-            let per_row =
-                ((ui.available_width() + spacing_x) / (THUMB_SIZE + spacing_x))
-                    .floor()
-                    .max(1.0) as usize;
+            let per_row = ((ui.available_width() + spacing_x) / (THUMB_SIZE + spacing_x))
+                .floor()
+                .max(1.0) as usize;
             let total_rows = paths.len().div_ceil(per_row);
             let mut pending: Option<String> = None;
             egui::ScrollArea::vertical()
                 .auto_shrink([false, false])
-                .show_rows(
-                    ui,
-                    THUMB_SIZE,
-                    total_rows,
-                    |ui, range| {
-                        for row in range {
-                            let start = row * per_row;
-                            let end = (start + per_row).min(paths.len());
-                            ui.horizontal(|ui| {
-                                for path in &paths[start..end] {
-                                    let (rect, response) = ui.allocate_exact_size(
-                                        egui::Vec2::splat(THUMB_SIZE),
-                                        egui::Sense::click(),
+                .show_rows(ui, THUMB_SIZE, total_rows, |ui, range| {
+                    for row in range {
+                        let start = row * per_row;
+                        let end = (start + per_row).min(paths.len());
+                        ui.horizontal(|ui| {
+                            for path in &paths[start..end] {
+                                let (rect, response) = ui.allocate_exact_size(
+                                    egui::Vec2::splat(THUMB_SIZE),
+                                    egui::Sense::click(),
+                                );
+                                if let Some(id) = thumb_cache.ensure(ui, asset_server, images, path)
+                                {
+                                    ui.painter().image(id, rect, uv, egui::Color32::WHITE);
+                                } else {
+                                    ui.painter().rect_filled(
+                                        rect,
+                                        4.0,
+                                        egui::Color32::from_gray(35),
                                     );
-                                    if let Some(id) = thumb_cache.ensure(ui, asset_server, images, path) {
-                                        ui.painter().image(id, rect, uv, egui::Color32::WHITE);
-                                    } else {
-                                        ui.painter()
-                                            .rect_filled(rect, 4.0, egui::Color32::from_gray(35));
-                                    }
-                                    response.clone().on_hover_text(path.as_str());
-                                    if response.clicked() {
-                                        pending = Some(path.to_string());
-                                    }
                                 }
-                            });
-                        }
-                    },
-                );
+                                response.clone().on_hover_text(path.as_str());
+                                if response.clicked() {
+                                    pending = Some(path.to_string());
+                                }
+                            }
+                        });
+                    }
+                });
 
             // ── Apply the picked texture to the active slot ──────
             if let Some(path) = pending {
                 if let Some(slot) = browser.active_slot {
                     let handle = load_repeat(asset_server, &path);
                     apply_slot_texture(map, selection, slot, handle);
-                    tool_state.message =
-                        Some(format!("Painted {} on {}", path, slot_label(slot)));
+                    tool_state.message = Some(format!("Painted {} on {}", path, slot_label(slot)));
                 } else {
                     tool_state.message =
                         Some("Select a sector, wall or obstacle first".to_string());
@@ -538,7 +562,10 @@ mod tests {
         let sid = map.sectors[0].id;
         apply_slot_texture(
             &mut map,
-            &Selection { wall: Some((sid, 2)), ..default() },
+            &Selection {
+                wall: Some((sid, 2)),
+                ..default()
+            },
             SurfaceSlot::WallMiddle,
             new_tex.clone(),
         );
@@ -589,7 +616,10 @@ mod tests {
         let new_tex = Handle::default();
         apply_slot_texture(
             &mut map,
-            &Selection { wall: Some((sid, wi)), ..default() },
+            &Selection {
+                wall: Some((sid, wi)),
+                ..default()
+            },
             SurfaceSlot::WallMiddle,
             new_tex.clone(),
         );
@@ -597,7 +627,12 @@ mod tests {
         let wall = &map.sectors[si].walls[wi];
         assert_eq!(wall.front_side_def.textures.middle.as_ref(), Some(&new_tex));
         assert_eq!(
-            wall.back_side_def.as_ref().unwrap().textures.middle.as_ref(),
+            wall.back_side_def
+                .as_ref()
+                .unwrap()
+                .textures
+                .middle
+                .as_ref(),
             Some(&new_tex)
         );
     }

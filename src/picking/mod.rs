@@ -1,21 +1,21 @@
-use bevy::prelude::*;
 use bevy::picking::PickingSystems;
+use bevy::prelude::*;
 
 // Re-export components and systems from submodules
 // pub use highlight::*;
 
-use crate::mode::{in_mode, EditorMode};
+use crate::mode::{EditorMode, in_mode};
 use crate::picking::{
     controller::update_picking_state,
     drag::update_drag,
-    visuals::{ Hovered, MaterialCache },
+    visuals::{Hovered, MaterialCache},
 };
 
 // pub mod highlight;
-pub mod drag;
-pub mod visuals;
-pub mod state;
 pub mod controller;
+pub mod drag;
+pub mod state;
+pub mod visuals;
 
 pub struct OwnPickingPlugin;
 
@@ -54,12 +54,10 @@ impl Plugin for OwnPickingPlugin {
             .init_resource::<state::PickingState>()
             .init_resource::<drag::DragState>()
             .init_resource::<MaterialCache>()
-
             //OBSERVERS
             .add_observer(on_hover_enter)
             .add_observer(on_hover_exit)
             .add_observer(drag::on_press)
-
             // Read the picking pipeline's current-frame hover state: run after
             // `PickingSystems::Hover` (generate_hovermap -> update_interactions
             // -> PointerInteraction) so `state.hovered_entity` is never a frame
@@ -67,7 +65,11 @@ impl Plugin for OwnPickingPlugin {
             .add_systems(PreUpdate, update_picking_state.after(PickingSystems::Hover))
             .add_systems(
                 Update,
-                (visuals::restore_unmarked_materials, visuals::apply_material_tints).chain()
+                (
+                    visuals::restore_unmarked_materials,
+                    visuals::apply_material_tints,
+                )
+                    .chain(),
             )
             .add_systems(Update, update_drag.run_if(in_mode(EditorMode::Edit2D)));
     }

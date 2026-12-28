@@ -1,5 +1,5 @@
-use bevy::prelude::*;
 use crate::tools::{EditorTool, ToolState, WallHandle};
+use bevy::prelude::*;
 
 /// Attached to entity while being dragged.
 #[derive(Component)]
@@ -27,7 +27,15 @@ pub fn on_press(
     // Wall handles and 3D preview walls are select-only (texture assignment);
     // dragging them would fight the sync/respawn systems that glue them to their
     // walls.
-    meshes: Query<(), (With<Transform>, With<Mesh3d>, Without<WallHandle>, Without<crate::map_preview::PickableWall>)>,
+    meshes: Query<
+        (),
+        (
+            With<Transform>,
+            With<Mesh3d>,
+            Without<WallHandle>,
+            Without<crate::map_preview::PickableWall>,
+        ),
+    >,
     tool: Res<ToolState>,
 ) {
     if trigger.button != PointerButton::Primary {
@@ -103,11 +111,11 @@ pub fn update_drag(
     if !mouse_buttons.pressed(MouseButton::Left) {
         if drag_state.is_dragging {
             // Final snap
-            if let Ok(mut transform) = transforms.get_mut(entity) {
-                if !state.alt_held {
-                    transform.translation.x = (transform.translation.x / 1.0).round() * 1.0;
-                    transform.translation.z = (transform.translation.z / 1.0).round() * 1.0;
-                }
+            if let Ok(mut transform) = transforms.get_mut(entity)
+                && !state.alt_held
+            {
+                transform.translation.x = (transform.translation.x / 1.0).round() * 1.0;
+                transform.translation.z = (transform.translation.z / 1.0).round() * 1.0;
             }
             if let Ok(mut entity_cmds) = commands.get_entity(entity) {
                 entity_cmds.remove::<BeingDragged>();

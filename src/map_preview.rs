@@ -1,9 +1,9 @@
+use crate::map::{Map, Sector};
+use crate::mode::{EditorMode, ModeState, VisibleIn3D};
 use bevy::asset::RenderAssetUsages;
 use bevy::mesh::{Indices, Mesh, PrimitiveTopology};
 use bevy::prelude::*;
 use std::collections::HashMap;
-use crate::map::{Map, Sector};
-use crate::mode::{EditorMode, ModeState, VisibleIn3D};
 
 #[derive(Component)]
 struct MapPreviewMesh;
@@ -75,7 +75,10 @@ fn update_3d_preview(
             let mat = material_for_image(&mut materials, &mut material_cache, &wall.image);
             commands.spawn((
                 MapPreviewMesh,
-                PickableWall { sector_id: wall.sector_id, wall_index: wall.wall_index },
+                PickableWall {
+                    sector_id: wall.sector_id,
+                    wall_index: wall.wall_index,
+                },
                 VisibleIn3D,
                 Pickable::default(),
                 // Raycasts cull backfaces for 3D meshes by default; walls must be
@@ -161,7 +164,10 @@ impl MeshData {
 
     /// Convert accumulated data into a triangle-list mesh.
     fn into_mesh(self) -> Mesh {
-        let mut mesh = Mesh::new(PrimitiveTopology::TriangleList, RenderAssetUsages::default());
+        let mut mesh = Mesh::new(
+            PrimitiveTopology::TriangleList,
+            RenderAssetUsages::default(),
+        );
         mesh.insert_attribute(Mesh::ATTRIBUTE_POSITION, self.positions);
         mesh.insert_attribute(Mesh::ATTRIBUTE_NORMAL, self.normals);
         mesh.insert_attribute(Mesh::ATTRIBUTE_UV_0, self.uvs);
@@ -227,18 +233,24 @@ fn build_sector_meshes(
     };
 
     // Sector outline (walls in order describe a convex polygon)
-    let outline: Vec<Vec2> = sector.walls.iter().map(|w| *w.start(&map.vertices)).collect();
+    let outline: Vec<Vec2> = sector
+        .walls
+        .iter()
+        .map(|w| *w.start(&map.vertices))
+        .collect();
 
     // Floor (visible from above) and ceiling (visible from below). The outline
     // is wound counter-clockwise seen from above, which makes the floor's front
     // face point up; reversing it for the ceiling makes the front face point
     // down so its texture reads correctly (not mirrored) from inside the room.
     // The ceiling still gets an up-facing normal so it is lit by the top light.
-    bucket(&mut buckets, &sector.floor_texture)
-        .add_polygon(&outline, sector.floor_height, Vec3::Y);
+    bucket(&mut buckets, &sector.floor_texture).add_polygon(&outline, sector.floor_height, Vec3::Y);
     let ceiling_outline: Vec<Vec2> = outline.iter().rev().copied().collect();
-    bucket(&mut buckets, &sector.ceiling_texture)
-        .add_polygon(&ceiling_outline, sector.ceiling_height, Vec3::Y);
+    bucket(&mut buckets, &sector.ceiling_texture).add_polygon(
+        &ceiling_outline,
+        sector.ceiling_height,
+        Vec3::Y,
+    );
 
     // Wall quads. Portals are only built by the owner sector (the one with the
     // lower id) and only as the floor/ceiling step regions, so the shared wall
@@ -260,7 +272,16 @@ fn build_sector_meshes(
             if floor_hi - floor_lo > 0.001
                 && let Some(tex) = wall.front_side_def.textures.lower.as_ref()
             {
-                add_wall(&mut buckets, &mut walls, windex, a, b, floor_lo, floor_hi, tex);
+                add_wall(
+                    &mut buckets,
+                    &mut walls,
+                    windex,
+                    a,
+                    b,
+                    floor_lo,
+                    floor_hi,
+                    tex,
+                );
             }
 
             let ceil_lo = sector.ceiling_height.min(back_sector.ceiling_height);
@@ -268,7 +289,16 @@ fn build_sector_meshes(
             if ceil_hi - ceil_lo > 0.001
                 && let Some(tex) = wall.front_side_def.textures.upper.as_ref()
             {
-                add_wall(&mut buckets, &mut walls, windex, a, b, ceil_lo, ceil_hi, tex);
+                add_wall(
+                    &mut buckets,
+                    &mut walls,
+                    windex,
+                    a,
+                    b,
+                    ceil_lo,
+                    ceil_hi,
+                    tex,
+                );
             }
         } else if let Some(tex) = wall.front_side_def.textures.middle.as_ref() {
             add_wall(
@@ -292,8 +322,13 @@ fn build_sector_meshes(
         for edge in &obs.edges {
             let a = *edge.start(&map.vertices);
             let b = *edge.end(&map.vertices);
-            bucket(&mut buckets, &obs.side_texture)
-                .add_wall_quad(a, b, obs.bottom, obs.top, interior_normal(a, b));
+            bucket(&mut buckets, &obs.side_texture).add_wall_quad(
+                a,
+                b,
+                obs.bottom,
+                obs.top,
+                interior_normal(a, b),
+            );
         }
     }
 
@@ -382,7 +417,7 @@ mod tests {
         let found = handles.iter().any(|h| {
             materials
                 .get(h)
-                .map_or(false, |m| m.base_color_texture.as_ref() == Some(&new_tex))
+                .is_some_and(|m| m.base_color_texture.as_ref() == Some(&new_tex))
         });
         assert!(found, "a preview material must use the new texture");
     }
@@ -399,7 +434,10 @@ mod tests {
         app.insert_resource(ModeState::default());
         app.add_systems(Update, update_3d_preview);
 
-        let new_tex = app.world_mut().resource_mut::<Assets<Image>>().add(Image::default());
+        let new_tex = app
+            .world_mut()
+            .resource_mut::<Assets<Image>>()
+            .add(Image::default());
         {
             let mut map = app.world_mut().resource_mut::<Map>();
             let assets = map_assets();
@@ -432,7 +470,7 @@ mod tests {
             handles.iter().any(|h| {
                 materials
                     .get(h)
-                    .map_or(false, |m| m.base_color_texture.as_ref() == Some(&new_tex))
+                    .is_some_and(|m| m.base_color_texture.as_ref() == Some(&new_tex))
             }),
             "respawned preview must use the texture painted in 2D"
         );

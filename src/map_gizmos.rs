@@ -1,6 +1,6 @@
-use bevy::prelude::*;
 use crate::map::Map;
-use crate::mode::{in_mode, EditorMode};
+use crate::mode::{EditorMode, in_mode};
+use bevy::prelude::*;
 
 pub struct MapGizmosPlugin;
 

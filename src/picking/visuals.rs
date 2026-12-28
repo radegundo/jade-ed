@@ -1,6 +1,6 @@
+use crate::picking::drag::BeingDragged;
 use bevy::prelude::*;
 use std::collections::HashMap;
-use crate::picking::drag::BeingDragged;
 
 // ── Marker Components ─────────────────────────────────────────────
 
@@ -28,9 +28,9 @@ pub fn restore_unmarked_materials(
             Without<Hovered>,
             Without<Selected>,
             Without<BeingDragged>,
-        )
+        ),
     >,
-    mut cache: ResMut<MaterialCache>
+    mut cache: ResMut<MaterialCache>,
 ) {
     for entity in &query {
         if let Some(orig) = cache.originals.remove(&entity)
@@ -47,11 +47,11 @@ pub fn apply_material_tints(
     mut commands: Commands,
     marked: Query<
         (Entity, Has<Hovered>, Has<Selected>, Has<BeingDragged>),
-        Or<(With<Hovered>, With<Selected>, With<BeingDragged>)>
+        Or<(With<Hovered>, With<Selected>, With<BeingDragged>)>,
     >,
     mesh_materials: Query<&MeshMaterial3d<StandardMaterial>>,
     mut materials: ResMut<Assets<StandardMaterial>>,
-    mut cache: ResMut<MaterialCache>
+    mut cache: ResMut<MaterialCache>,
 ) {
     for (entity, has_hover, has_select, has_drag) in &marked {
         let tint = if has_drag {
@@ -97,12 +97,10 @@ pub fn apply_material_tints(
 fn blend(base: Color, tint: Color, factor: f32) -> Color {
     let a = base.to_linear();
     let b = tint.to_linear();
-    Color::LinearRgba(
-        LinearRgba::new(
-            a.red + (b.red - a.red) * factor,
-            a.green + (b.green - a.green) * factor,
-            a.blue + (b.blue - a.blue) * factor,
-            a.alpha
-        )
-    )
+    Color::LinearRgba(LinearRgba::new(
+        a.red + (b.red - a.red) * factor,
+        a.green + (b.green - a.green) * factor,
+        a.blue + (b.blue - a.blue) * factor,
+        a.alpha,
+    ))
 }

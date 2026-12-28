@@ -46,8 +46,14 @@ fn setup_map_assets(mut commands: Commands, asset_server: Res<AssetServer>) {
             ..default()
         });
     };
-    let wall: Handle<Image> = asset_server.load_builder().with_settings(repeat).load("texture.png");
-    let floor: Handle<Image> = asset_server.load_builder().with_settings(repeat).load("floor_texture.png");
+    let wall: Handle<Image> = asset_server
+        .load_builder()
+        .with_settings(repeat)
+        .load("texture.png");
+    let floor: Handle<Image> = asset_server
+        .load_builder()
+        .with_settings(repeat)
+        .load("floor_texture.png");
     commands.insert_resource(MapAssets {
         wall: wall.clone(),
         floor: floor.clone(),
@@ -204,10 +210,10 @@ impl Map {
         // Orient the wall so the sector interior lies to its left (CCW winding).
         let mut a = start;
         let mut b = end;
-        if let Some(centroid) = self.sector_centroid(sector_index) {
-            if (b - a).perp_dot(centroid - a) < 0.0 {
-                std::mem::swap(&mut a, &mut b);
-            }
+        if let Some(centroid) = self.sector_centroid(sector_index)
+            && (b - a).perp_dot(centroid - a) < 0.0
+        {
+            std::mem::swap(&mut a, &mut b);
         }
 
         let overlaps = self.collect_edge_overlaps(a, b)?;
@@ -350,8 +356,7 @@ impl Map {
         let Some(sector_index) = self.sectors.iter().position(|s| s.id == sector_id) else {
             return;
         };
-        let Some(obs_index) = self
-            .sectors[sector_index]
+        let Some(obs_index) = self.sectors[sector_index]
             .obstacles
             .iter()
             .position(|o| o.id == obstacle_id)
@@ -441,7 +446,7 @@ impl Map {
                 .sector_centroid(i)
                 .map(|c| c.distance(pos))
                 .unwrap_or(f32::INFINITY);
-            if best.map_or(true, |(_, bd)| d < bd) {
+            if best.is_none_or(|(_, bd)| d < bd) {
                 best = Some((i, d));
             }
         }
@@ -480,7 +485,12 @@ impl Map {
                             .to_string(),
                     );
                 }
-                out.push(EdgeOverlap { start: s, end: e, sector: si, wall: wi });
+                out.push(EdgeOverlap {
+                    start: s,
+                    end: e,
+                    sector: si,
+                    wall: wi,
+                });
             }
         }
         Ok(out)
@@ -504,7 +514,10 @@ impl Map {
             for p in [ov.start, ov.end] {
                 let t = (p - c).dot(cd) / len_sq;
                 if t > 1e-4 && t < 1.0 - 1e-4 {
-                    match cuts.iter_mut().find(|(s, w, _)| *s == ov.sector && *w == ov.wall) {
+                    match cuts
+                        .iter_mut()
+                        .find(|(s, w, _)| *s == ov.sector && *w == ov.wall)
+                    {
                         Some((_, _, ts)) => ts.push((t, p)),
                         None => cuts.push((ov.sector, ov.wall, vec![(t, p)])),
                     }
@@ -531,7 +544,12 @@ impl Map {
                 }
                 let c = *wall.start(&self.vertices);
                 let d = *wall.end(&self.vertices);
-                let tex = wall.front_side_def.textures.middle.clone().unwrap_or_default();
+                let tex = wall
+                    .front_side_def
+                    .textures
+                    .middle
+                    .clone()
+                    .unwrap_or_default();
                 let mut params = vec![(0.0, c)];
                 params.extend(ts.iter().copied());
                 params.push((1.0, d));
@@ -573,11 +591,7 @@ impl Map {
     }
 
     fn next_sector_id(&self) -> usize {
-        self.sectors
-            .iter()
-            .map(|s| s.id)
-            .max()
-            .map_or(0, |m| m + 1)
+        self.sectors.iter().map(|s| s.id).max().map_or(0, |m| m + 1)
     }
 }
 
@@ -765,7 +779,7 @@ pub fn wall(
     x1: f32,
     y1: f32,
     texture: Handle<Image>,
-    id: WallId
+    id: WallId,
 ) -> LineDef {
     let start_idx = add_vertex(vertex_pool, Vec2::new(x0, y0));
     let end_idx = add_vertex(vertex_pool, Vec2::new(x1, y1));
@@ -773,8 +787,12 @@ pub fn wall(
         start_idx,
         end_idx,
         front_side_def: SideDef::new(
-            SideDefTextures { upper: None, middle: Some(texture), lower: None },
-            id.sector
+            SideDefTextures {
+                upper: None,
+                middle: Some(texture),
+                lower: None,
+            },
+            id.sector,
         ),
         back_side_def: None,
         id,
@@ -791,7 +809,7 @@ pub fn portal(
     lower_texture: Handle<Image>,
     id: WallId,
     front_sector: usize,
-    back_sector: usize
+    back_sector: usize,
 ) -> LineDef {
     let start_idx = add_vertex(vertex_pool, Vec2::new(x0, y0));
     let end_idx = add_vertex(vertex_pool, Vec2::new(x1, y1));
@@ -804,18 +822,16 @@ pub fn portal(
                 middle: None,
                 lower: Some(lower_texture.clone()),
             },
-            front_sector
+            front_sector,
         ),
-        back_side_def: Some(
-            SideDef::new(
-                SideDefTextures {
-                    upper: Some(upper_texture.clone()),
-                    middle: None,
-                    lower: Some(lower_texture.clone()),
-                },
-                back_sector
-            )
-        ),
+        back_side_def: Some(SideDef::new(
+            SideDefTextures {
+                upper: Some(upper_texture.clone()),
+                middle: None,
+                lower: Some(lower_texture.clone()),
+            },
+            back_sector,
+        )),
         id,
     }
 }
@@ -834,7 +850,11 @@ fn solid_wall(
         start_idx,
         end_idx,
         front_side_def: SideDef::new(
-            SideDefTextures { upper: None, middle: Some(texture.clone()), lower: None },
+            SideDefTextures {
+                upper: None,
+                middle: Some(texture.clone()),
+                lower: None,
+            },
             sector,
         ),
         back_side_def: None,
@@ -911,7 +931,11 @@ fn to_solid_wall(wall: &mut LineDef) {
         .or_else(|| wall.front_side_def.textures.middle.clone());
     let facing = wall.front_side_def.facing;
     wall.front_side_def = SideDef::new(
-        SideDefTextures { upper: None, middle: tex, lower: None },
+        SideDefTextures {
+            upper: None,
+            middle: tex,
+            lower: None,
+        },
         facing,
     );
     wall.back_side_def = None;
@@ -941,7 +965,7 @@ impl<'a> ObstacleBuilder<'a> {
         top: f32,
         side_texture: Handle<Image>,
         top_texture: Handle<Image>,
-        bottom_texture: Handle<Image>
+        bottom_texture: Handle<Image>,
     ) -> Self {
         Self {
             vertex_pool,
@@ -959,7 +983,15 @@ impl<'a> ObstacleBuilder<'a> {
 
     pub fn edge(mut self, x0: f32, y0: f32, x1: f32, y1: f32) -> Self {
         let wall_id = WallId::new(self.sector_id, 1000 + self.id * 100 + self.wall_counter);
-        let edge = wall(self.vertex_pool, x0, y0, x1, y1, self.side_texture.clone(), wall_id);
+        let edge = wall(
+            self.vertex_pool,
+            x0,
+            y0,
+            x1,
+            y1,
+            self.side_texture.clone(),
+            wall_id,
+        );
         self.edges.push(edge);
         self.wall_counter += 1;
         self
@@ -995,14 +1027,23 @@ pub fn rect_obstacle(
     top: f32,
     side_texture: Handle<Image>,
     top_texture: Handle<Image>,
-    bottom_texture: Handle<Image>
+    bottom_texture: Handle<Image>,
 ) -> Obstacle {
-    ObstacleBuilder::new(vertex_pool, id, sector_id, bottom, top, side_texture, top_texture, bottom_texture)
-        .edge(x1, y0, x0, y0) // bottom face (reversed)
-        .edge(x0, y0, x0, y1) // left face   (reversed)
-        .edge(x0, y1, x1, y1) // top face    (reversed)
-        .edge(x1, y1, x1, y0) // right face  (reversed)
-        .build()
+    ObstacleBuilder::new(
+        vertex_pool,
+        id,
+        sector_id,
+        bottom,
+        top,
+        side_texture,
+        top_texture,
+        bottom_texture,
+    )
+    .edge(x1, y0, x0, y0) // bottom face (reversed)
+    .edge(x0, y0, x0, y1) // left face   (reversed)
+    .edge(x0, y1, x1, y1) // top face    (reversed)
+    .edge(x1, y1, x1, y0) // right face  (reversed)
+    .build()
 }
 
 //------------- SECTOR BUILDER ---------------
@@ -1025,7 +1066,7 @@ impl<'a> SectorBuilder<'a> {
         floor_height: f32,
         ceiling_height: f32,
         floor_texture: Handle<Image>,
-        ceiling_texture: Handle<Image>
+        ceiling_texture: Handle<Image>,
     ) -> Self {
         SectorBuilder {
             vertex_pool,
@@ -1046,7 +1087,7 @@ impl<'a> SectorBuilder<'a> {
         x1: f32,
         y1: f32,
         wall_index: usize,
-        texture: Handle<Image>
+        texture: Handle<Image>,
     ) -> Self {
         let wall_id = WallId::new(self.id, wall_index);
         let w = wall(self.vertex_pool, x0, y0, x1, y1, texture, wall_id);
@@ -1064,7 +1105,7 @@ impl<'a> SectorBuilder<'a> {
         upper_texture: Handle<Image>,
         lower_texture: Handle<Image>,
         front_sector: usize,
-        back_sector: usize
+        back_sector: usize,
     ) -> Self {
         let wall_id = WallId::new(self.id, wall_index);
         let p = portal(
@@ -1077,7 +1118,7 @@ impl<'a> SectorBuilder<'a> {
             lower_texture,
             wall_id,
             front_sector,
-            back_sector
+            back_sector,
         );
         self.walls.push(p);
         self
@@ -1101,7 +1142,7 @@ impl<'a> SectorBuilder<'a> {
         top: f32,
         side_texture: Handle<Image>,
         top_texture: Handle<Image>,
-        bottom_texture: Handle<Image>
+        bottom_texture: Handle<Image>,
     ) -> Self {
         let obs = rect_obstacle(
             self.vertex_pool,
@@ -1115,7 +1156,7 @@ impl<'a> SectorBuilder<'a> {
             top,
             side_texture,
             top_texture,
-            bottom_texture
+            bottom_texture,
         );
         self.obstacle(obs)
     }
@@ -1145,14 +1186,21 @@ pub fn rect_sector(
     ceiling_height: f32,
     floor_texture: Handle<Image>,
     wall_texture: Handle<Image>,
-    ceiling_texture: Handle<Image>
+    ceiling_texture: Handle<Image>,
 ) -> Sector {
-    SectorBuilder::new(vertex_pool, id, floor_height, ceiling_height, floor_texture, ceiling_texture)
-        .wall(x0, y0, x1, y0, 0, wall_texture.clone())
-        .wall(x1, y0, x1, y1, 1, wall_texture.clone())
-        .wall(x1, y1, x0, y1, 2, wall_texture.clone())
-        .wall(x0, y1, x0, y0, 3, wall_texture.clone())
-        .build()
+    SectorBuilder::new(
+        vertex_pool,
+        id,
+        floor_height,
+        ceiling_height,
+        floor_texture,
+        ceiling_texture,
+    )
+    .wall(x0, y0, x1, y0, 0, wall_texture.clone())
+    .wall(x1, y0, x1, y1, 1, wall_texture.clone())
+    .wall(x1, y1, x0, y1, 2, wall_texture.clone())
+    .wall(x0, y1, x0, y0, 3, wall_texture.clone())
+    .build()
 }
 
 //---------------HELPER FUNCTIONS----------------------
@@ -1218,47 +1266,80 @@ pub fn test_map(assets: &MapAssets) -> Map {
     let mut vertices = Vec::new();
 
     let sectors = vec![
-        SectorBuilder::new(&mut vertices, 0, 0.0, 20.0, floor_tex.clone(), ceil_tex.clone())
-                .wall(0.0, 0.0, 100.0, 0.0, 0, wall_tex.clone())
-                .wall(100.0, 0.0, 100.0, 40.0, 1, wall_tex.clone())
-                .portal(100.0, 40.0, 100.0, 60.0, 2, wall_tex.clone(), wall_tex.clone(), 0, 1)
-                .wall(100.0, 60.0, 100.0, 100.0, 3, wall_tex.clone())
-                .wall(100.0, 100.0, 0.0, 100.0, 4, wall_tex.clone())
-                .wall(0.0, 100.0, 0.0, 0.0, 5, wall_tex.clone())
-                // Box sitting on the floor — sides, top cap, bottom cap
-                .rect_obstacle(
-                    0,
-                    40.0,
-                    40.0,
-                    50.0,
-                    50.0,
-                    0.0,
-                    8.0,
-                    assets.obstacle_side.clone(),
-                    obstacle_top_tex.clone(),
-                    obstacle_bottom_tex.clone()
-                )
-                // Floating platform — sides, top cap, bottom cap
-                .rect_obstacle(
-                    1,
-                    60.0,
-                    70.0,
-                    80.0,
-                    90.0,
-                    5.0,
-                    7.0,
-                    assets.obstacle_side.clone(),
-                    obstacle_top_tex.clone(),
-                    obstacle_bottom_tex.clone()
-                )
-                .build(),
-
-            SectorBuilder::new(&mut vertices, 1, 10.0, 20.0, floor_tex.clone(), ceil_tex.clone())
-                .wall(100.0, 40.0, 140.0, 40.0, 0, wall_tex.clone())
-                .wall(140.0, 40.0, 140.0, 60.0, 1, wall_tex.clone())
-                .wall(140.0, 60.0, 100.0, 60.0, 2, wall_tex.clone())
-                .portal(100.0, 60.0, 100.0, 40.0, 3, wall_tex.clone(), wall_tex.clone(), 1, 0)
-                .build()
+        SectorBuilder::new(
+            &mut vertices,
+            0,
+            0.0,
+            20.0,
+            floor_tex.clone(),
+            ceil_tex.clone(),
+        )
+        .wall(0.0, 0.0, 100.0, 0.0, 0, wall_tex.clone())
+        .wall(100.0, 0.0, 100.0, 40.0, 1, wall_tex.clone())
+        .portal(
+            100.0,
+            40.0,
+            100.0,
+            60.0,
+            2,
+            wall_tex.clone(),
+            wall_tex.clone(),
+            0,
+            1,
+        )
+        .wall(100.0, 60.0, 100.0, 100.0, 3, wall_tex.clone())
+        .wall(100.0, 100.0, 0.0, 100.0, 4, wall_tex.clone())
+        .wall(0.0, 100.0, 0.0, 0.0, 5, wall_tex.clone())
+        // Box sitting on the floor — sides, top cap, bottom cap
+        .rect_obstacle(
+            0,
+            40.0,
+            40.0,
+            50.0,
+            50.0,
+            0.0,
+            8.0,
+            assets.obstacle_side.clone(),
+            obstacle_top_tex.clone(),
+            obstacle_bottom_tex.clone(),
+        )
+        // Floating platform — sides, top cap, bottom cap
+        .rect_obstacle(
+            1,
+            60.0,
+            70.0,
+            80.0,
+            90.0,
+            5.0,
+            7.0,
+            assets.obstacle_side.clone(),
+            obstacle_top_tex.clone(),
+            obstacle_bottom_tex.clone(),
+        )
+        .build(),
+        SectorBuilder::new(
+            &mut vertices,
+            1,
+            10.0,
+            20.0,
+            floor_tex.clone(),
+            ceil_tex.clone(),
+        )
+        .wall(100.0, 40.0, 140.0, 40.0, 0, wall_tex.clone())
+        .wall(140.0, 40.0, 140.0, 60.0, 1, wall_tex.clone())
+        .wall(140.0, 60.0, 100.0, 60.0, 2, wall_tex.clone())
+        .portal(
+            100.0,
+            60.0,
+            100.0,
+            40.0,
+            3,
+            wall_tex.clone(),
+            wall_tex.clone(),
+            1,
+            0,
+        )
+        .build(),
     ];
 
     Map { vertices, sectors }
@@ -1318,16 +1399,22 @@ mod tests {
     fn sector_from_polygon_rejects_degenerate() {
         let assets = assets();
         let mut map = Map::default();
-        assert!(map
-            .add_sector_from_polygon(&[Vec2::new(0.0, 0.0), Vec2::new(1.0, 0.0)], &assets)
-            .is_err());
+        assert!(
+            map.add_sector_from_polygon(&[Vec2::new(0.0, 0.0), Vec2::new(1.0, 0.0)], &assets)
+                .is_err()
+        );
         // Three collinear points = zero area
-        assert!(map
-            .add_sector_from_polygon(
-                &[Vec2::new(0.0, 0.0), Vec2::new(1.0, 0.0), Vec2::new(2.0, 0.0)],
+        assert!(
+            map.add_sector_from_polygon(
+                &[
+                    Vec2::new(0.0, 0.0),
+                    Vec2::new(1.0, 0.0),
+                    Vec2::new(2.0, 0.0)
+                ],
                 &assets
             )
-            .is_err());
+            .is_err()
+        );
         assert!(map.sectors.is_empty());
     }
 
@@ -1493,7 +1580,10 @@ mod tests {
         assert_eq!(*b_portal.start(&map.vertices), Vec2::new(10.0, 0.0));
         assert_eq!(*b_portal.end(&map.vertices), Vec2::new(5.0, 0.0));
         assert_eq!(b_portal.back_side_def.as_ref().unwrap().facing, 0);
-        assert_eq!(b_walls.iter().filter(|w| w.back_side_def.is_none()).count(), 4);
+        assert_eq!(
+            b_walls.iter().filter(|w| w.back_side_def.is_none()).count(),
+            4
+        );
     }
 
     #[test]
@@ -1523,7 +1613,10 @@ mod tests {
 
         let c_walls = &map.sectors[c].walls;
         assert_eq!(c_walls.len(), 5);
-        assert_eq!(c_walls.iter().filter(|w| w.back_side_def.is_some()).count(), 2);
+        assert_eq!(
+            c_walls.iter().filter(|w| w.back_side_def.is_some()).count(),
+            2
+        );
         let faces: Vec<usize> = c_walls
             .iter()
             .filter(|w| w.back_side_def.is_some())
@@ -1554,8 +1647,18 @@ mod tests {
         assert_eq!(map.sectors[0].walls.len(), before.sectors[0].walls.len());
         assert_eq!(map.sectors[1].walls.len(), before.sectors[1].walls.len());
         // The existing portal is untouched.
-        assert!(map.sectors[0].walls.iter().any(|w| w.back_side_def.is_some()));
-        assert!(map.sectors[1].walls.iter().any(|w| w.back_side_def.is_some()));
+        assert!(
+            map.sectors[0]
+                .walls
+                .iter()
+                .any(|w| w.back_side_def.is_some())
+        );
+        assert!(
+            map.sectors[1]
+                .walls
+                .iter()
+                .any(|w| w.back_side_def.is_some())
+        );
     }
 
     #[test]
@@ -1623,7 +1726,11 @@ mod tests {
 
     #[test]
     fn snap_to_vertex_helper() {
-        let vertices = vec![Vec2::new(0.0, 0.0), Vec2::new(5.0, 0.0), Vec2::new(3.0, 3.0)];
+        let vertices = vec![
+            Vec2::new(0.0, 0.0),
+            Vec2::new(5.0, 0.0),
+            Vec2::new(3.0, 3.0),
+        ];
         assert_eq!(
             snap_to_vertex(&vertices, Vec2::new(4.9, 0.1), 1.0),
             Some(Vec2::new(5.0, 0.0))

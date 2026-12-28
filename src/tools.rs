@@ -1,9 +1,9 @@
 use bevy::prelude::*;
 use std::collections::{HashMap, HashSet};
 
-use crate::map::{obstacle_center, snap_to_vertex, Map, MapAssets};
+use crate::map::{Map, MapAssets, obstacle_center, snap_to_vertex};
 use crate::map_handles::VertexHandle;
-use crate::mode::{in_mode, EditorMode, VisibleIn2D};
+use crate::mode::{EditorMode, VisibleIn2D, in_mode};
 use crate::picking::drag::BeingDragged;
 use crate::picking::state::PickingState;
 use crate::picking::visuals::Selected;
@@ -96,9 +96,15 @@ impl Plugin for ToolsPlugin {
             .add_systems(
                 Update,
                 (
-                    draw_sector_tool.run_if(tool_is(EditorTool::DrawSector).and_then(in_mode(EditorMode::Edit2D))),
-                    draw_wall_tool.run_if(tool_is(EditorTool::DrawWall).and_then(in_mode(EditorMode::Edit2D))),
-                    obstacle_stamp_tool.run_if(tool_is(EditorTool::PlaceObstacle).and_then(in_mode(EditorMode::Edit2D))),
+                    draw_sector_tool.run_if(
+                        tool_is(EditorTool::DrawSector).and_then(in_mode(EditorMode::Edit2D)),
+                    ),
+                    draw_wall_tool.run_if(
+                        tool_is(EditorTool::DrawWall).and_then(in_mode(EditorMode::Edit2D)),
+                    ),
+                    obstacle_stamp_tool.run_if(
+                        tool_is(EditorTool::PlaceObstacle).and_then(in_mode(EditorMode::Edit2D)),
+                    ),
                 ),
             )
             .add_systems(
@@ -238,7 +244,12 @@ fn sync_obstacle_handles(
     map: Res<Map>,
     mut meshes: ResMut<Assets<Mesh>>,
     mut materials: ResMut<Assets<StandardMaterial>>,
-    mut handles: Query<(Entity, &ObstacleHandle, Option<&BeingDragged>, &mut Transform)>,
+    mut handles: Query<(
+        Entity,
+        &ObstacleHandle,
+        Option<&BeingDragged>,
+        &mut Transform,
+    )>,
     mut cube_mesh: Local<Option<Handle<Mesh>>>,
     mut cube_material: Local<Option<Handle<StandardMaterial>>>,
 ) {
@@ -291,7 +302,10 @@ fn sync_obstacle_handles(
             if !by_key.contains_key(&key) {
                 let center = obstacle_center(obs, &map.vertices);
                 commands.spawn((
-                    ObstacleHandle { sector_id: sector.id, obstacle_id: obs.id },
+                    ObstacleHandle {
+                        sector_id: sector.id,
+                        obstacle_id: obs.id,
+                    },
                     Mesh3d(mesh.clone()),
                     MeshMaterial3d(material.clone()),
                     Transform::from_translation(Vec3::new(center.x, 0.0, center.y)),
@@ -392,7 +406,10 @@ fn sync_wall_handles(
                 }
                 None => {
                     commands.spawn((
-                        WallHandle { sector_id: sector.id, wall_index: windex },
+                        WallHandle {
+                            sector_id: sector.id,
+                            wall_index: windex,
+                        },
                         Mesh3d(mesh.clone()),
                         MeshMaterial3d(material.clone()),
                         target,
@@ -579,8 +596,7 @@ fn nudge_selected_height(
     selection: Res<Selection>,
     keyboard: Res<ButtonInput<KeyCode>>,
 ) {
-    let is_upper =
-        keyboard.pressed(KeyCode::ShiftLeft) || keyboard.pressed(KeyCode::ShiftRight);
+    let is_upper = keyboard.pressed(KeyCode::ShiftLeft) || keyboard.pressed(KeyCode::ShiftRight);
     let step = if keyboard.just_pressed(KeyCode::BracketLeft) {
         Some(-1.0)
     } else if keyboard.just_pressed(KeyCode::BracketRight) {
@@ -747,9 +763,9 @@ mod tests {
     #[test]
     fn wall_handle_aligns_with_wall_direction() {
         for (start, end) in [
-            (Vec2::new(0.0, 0.0), Vec2::new(10.0, 0.0)),  // horizontal
-            (Vec2::new(0.0, 0.0), Vec2::new(0.0, 10.0)),  // vertical
-            (Vec2::new(0.0, 0.0), Vec2::new(10.0, 5.0)),  // diagonal
+            (Vec2::new(0.0, 0.0), Vec2::new(10.0, 0.0)), // horizontal
+            (Vec2::new(0.0, 0.0), Vec2::new(0.0, 10.0)), // vertical
+            (Vec2::new(0.0, 0.0), Vec2::new(10.0, 5.0)), // diagonal
             (Vec2::new(2.0, 7.0), Vec2::new(-3.0, -4.0)), // reversed diagonal
         ] {
             let t = wall_handle_transform(start, end);
@@ -765,7 +781,10 @@ mod tests {
     #[test]
     fn wall_handle_spans_the_wall_length() {
         let t = wall_handle_transform(Vec2::new(0.0, 0.0), Vec2::new(3.0, 4.0));
-        assert!((t.scale.x - 5.0).abs() < 1e-3, "scale.x must equal wall length");
+        assert!(
+            (t.scale.x - 5.0).abs() < 1e-3,
+            "scale.x must equal wall length"
+        );
         assert!((t.translation - Vec3::new(1.5, 0.1, 2.0)).length() < 1e-3);
     }
 }

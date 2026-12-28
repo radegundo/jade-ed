@@ -1,7 +1,7 @@
-use bevy::{ picking::pointer::PointerInteraction, prelude::* };
-use bevy_egui::EguiContexts;
-use super::state::{ PickingState, snap_to_grid };
+use super::state::{PickingState, snap_to_grid};
 use crate::mode::{Camera2D, Camera3D, EditorMode, ModeState};
+use bevy::{picking::pointer::PointerInteraction, prelude::*};
+use bevy_egui::EguiContexts;
 
 /// Compute all picking data once per frame.
 pub fn update_picking_state(
@@ -64,7 +64,9 @@ pub fn update_picking_state(
             .iter()
             .next()
             .and_then(|i| i.get_nearest_hit().map(|(e, _)| *e));
-        let ray_ok = camera.viewport_to_world(camera_transform, cursor_pos).is_ok();
+        let ray_ok = camera
+            .viewport_to_world(camera_transform, cursor_pos)
+            .is_ok();
         eprintln!(
             "[update_picking_state] click: over_egui={over_egui} camera_ray_ok={ray_ok} \
              pointer_interaction_nearest={nearest:?} cursor={cursor_pos:?} mode={:?}",
