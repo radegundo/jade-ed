@@ -1,6 +1,6 @@
 use crate::map::{Map, SideDefTextures};
 use crate::mode::{EditorMode, ModeState};
-use crate::save::{Action, MAPS_DIR, SaveState, map_path};
+use crate::save::{Action, Kind, MAPS_DIR, SaveState, Target, map_path};
 use crate::textures::{ORIGINALS, TextureCatalog, ThumbnailCache, load_repeat};
 use crate::tools::{EditorTool, Selection, ToolState};
 use bevy::prelude::*;
@@ -116,7 +116,7 @@ fn valid_change(old: (f32, f32), new: (f32, f32)) -> Option<(f32, f32)> {
     (new != old && new.0.is_finite() && new.1.is_finite() && new.0 < new.1).then_some(new)
 }
 
-fn document_bar(ui: &mut egui::Ui, state: &mut SaveState, map: &Map) {
+fn document_bar(ui: &mut egui::Ui, state: &mut SaveState, map: &Map, select: bool) {
     ui.horizontal_wrapped(|ui| {
         if ui
             .add_enabled(state.can_undo(), egui::Button::new("Undo"))
@@ -193,22 +193,113 @@ fn document_bar(ui: &mut egui::Ui, state: &mut SaveState, map: &Map) {
         });
         ui.separator();
     }
-    if state.warnings.is_empty() {
-        ui.small("Jade · geometry, spawn and clearance checks passed");
-    } else {
-        ui.colored_label(
-            egui::Color32::GOLD,
-            format!("Jade · {} issues", state.warnings.len()),
-        );
-        egui::ScrollArea::vertical()
-            .max_height(90.0)
-            .show(ui, |ui| {
-                for warning in &state.warnings {
-                    ui.label(warning);
-                }
-            });
-    }
+    inspector(ui, state, select);
     ui.separator();
+}
+
+pub(super) fn inspector(ui: &mut egui::Ui, state: &mut SaveState, select: bool) {
+    use egui::{Color32, RichText};
+    let report = &state.report;
+    let summary = match report.issues.first().map(|i| i.kind) {
+        Some(Kind::Save) => ("Save blocked · graph paused", Color32::LIGHT_RED),
+        Some(Kind::Play) => ("Playtest warning · draft can save", Color32::GOLD),
+        Some(Kind::Review) => ("Review routes · optional", Color32::LIGHT_BLUE),
+        None => ("No geometry or spawn flags", Color32::LIGHT_GREEN),
+    };
+    let mut jump = None;
+    egui::CollapsingHeader::new(
+        RichText::new(format!("Map inspector · {}", summary.0)).color(summary.1),
+    )
+    .id_salt("map-inspector")
+    .default_open(true)
+    .show(ui, |ui| {
+        if report.groups > 0 {
+            ui.label(format!(
+                "{} portal pairs · {} groups by opening height",
+                report.pairs, report.groups
+            ));
+        }
+        ui.small(if select {
+            "Click to frame in 2D · routes ignore obstacles"
+        } else {
+            "Finish drawing and choose Select to locate"
+        });
+        egui::ScrollArea::vertical()
+            .id_salt("map-rows")
+            .max_height(172.)
+            .show(ui, |ui| {
+                ui.add_enabled_ui(select, |ui| {
+                    for issue in &report.issues {
+                        let (tag, color) = match issue.kind {
+                            Kind::Save => ("Error", Color32::LIGHT_RED),
+                            Kind::Play => ("Jade check", Color32::GOLD),
+                            Kind::Review => ("Review", Color32::LIGHT_BLUE),
+                        };
+                        if ui
+                            .add(
+                                egui::Button::new(
+                                    RichText::new(format!("{tag} · {}", issue.text)).color(color),
+                                )
+                                .wrap(),
+                            )
+                            .clicked()
+                        {
+                            jump = Some(issue.target);
+                        }
+                    }
+                    for (i, room) in report.rooms.iter().enumerate() {
+                        ui.horizontal_wrapped(|ui| {
+                            let spawn = if room.spawn { " · spawn" } else { "" };
+                            let group = room.group.map(|n| format!(" · G{n}")).unwrap_or_default();
+                            if ui
+                                .button(format!("Sector {}{group}{spawn}", room.id))
+                                .clicked()
+                            {
+                                jump = Some(Target::Sector(i));
+                            }
+                            if room.group.is_some() && room.links.is_empty() {
+                                ui.small("No portals");
+                            }
+                            for link in &room.links {
+                                let color = if link.open() {
+                                    Color32::LIGHT_BLUE
+                                } else {
+                                    Color32::GOLD
+                                };
+                                let status = if link.open() { "" } else { " closed" };
+                                if ui
+                                    .small_button(
+                                        RichText::new(format!("→ {}{status}", link.to))
+                                            .color(color),
+                                    )
+                                    .on_hover_text(format!(
+                                        "Wall {} · overlap {} · higher floor + 1.6 must lie strictly inside",
+                                        link.wall, link.gap
+                                    ))
+                                    .clicked()
+                                {
+                                    jump = Some(Target::Wall(i, link.wall));
+                                }
+                            }
+                        });
+                    }
+                });
+            });
+    });
+    if jump.is_some() {
+        state.locate = jump;
+    }
+    ui.collapsing("Playtest checklist", |ui| {
+        ui.small("1 · Clear Jade checks. Review routes and textures.");
+        ui.small("2 · Save first. From the editor root, with trusted sibling Jade:");
+        let path = map_path(&state.map_name);
+        let name = path
+            .trim_start_matches("assets/maps/")
+            .trim_end_matches(".json");
+        ui.monospace(format!("sh tools/playtest.sh {name} --check"));
+        ui.monospace(format!("sh tools/playtest.sh {name}"));
+        ui.small("3 · Walk both directions. Check spawn, openings and obstacles.");
+    });
 }
 
 impl Plugin for UiPlugin {
@@ -261,6 +352,42 @@ struct TextureBrowserState {
 
 const THUMB_SIZE: f32 = 72.0;
 
+type WallKey = (usize, usize); // sector position, wall position
+
+// Resolve both records before painting either. A room pair can have several
+// doors. The lower live ID owns the visible material in the preview.
+fn wall_targets(map: &Map, selection: &Selection) -> Option<(WallKey, Option<WallKey>)> {
+    let (sid, wi) = selection.wall?;
+    let si = map.sectors.iter().position(|s| s.id == sid)?;
+    let selected = (si, wi);
+    let wall = map.sectors[si].walls.get(wi)?;
+    let Some(back) = &wall.back_side_def else {
+        return Some((selected, None));
+    };
+    if back.facing == sid {
+        return None;
+    }
+    let other = map.sectors.iter().position(|s| s.id == back.facing)?;
+    let mut peers = map.sectors[other]
+        .walls
+        .iter()
+        .enumerate()
+        .filter(|(_, r)| {
+            r.start_idx == wall.end_idx
+                && r.end_idx == wall.start_idx
+                && r.back_side_def.as_ref().is_some_and(|b| b.facing == sid)
+        });
+    let peer = (other, peers.next()?.0);
+    if peers.next().is_some() {
+        return None;
+    }
+    Some(if sid < back.facing {
+        (selected, Some(peer))
+    } else {
+        (peer, Some(selected))
+    })
+}
+
 /// Which slots the current selection offers.
 fn available_slots(selection: &Selection, map: &Map) -> Vec<SurfaceSlot> {
     let mut slots = Vec::new();
@@ -270,11 +397,8 @@ fn available_slots(selection: &Selection, map: &Map) -> Vec<SurfaceSlot> {
         slots.push(SurfaceSlot::Floor);
         slots.push(SurfaceSlot::Ceiling);
     }
-    if let Some((sid, wid)) = selection.wall
-        && let Some(si) = map.sectors.iter().position(|s| s.id == sid)
-        && wid < map.sectors[si].walls.len()
-    {
-        if map.sectors[si].walls[wid].back_side_def.is_some() {
+    if let Some((_, peer)) = wall_targets(map, selection) {
+        if peer.is_some() {
             slots.push(SurfaceSlot::WallUpper);
             slots.push(SurfaceSlot::WallLower);
         } else {
@@ -307,8 +431,7 @@ fn slot_handle<'a>(
             })
         }
         SurfaceSlot::WallUpper | SurfaceSlot::WallMiddle | SurfaceSlot::WallLower => {
-            let (sid, wid) = selection.wall?;
-            let si = map.sectors.iter().position(|s| s.id == sid)?;
+            let ((si, wid), _) = wall_targets(map, selection)?;
             let wall = map.sectors.get(si)?.walls.get(wid)?;
             match slot {
                 SurfaceSlot::WallUpper => wall.front_side_def.textures.upper.as_ref(),
@@ -360,10 +483,10 @@ fn apply_slot_texture(
             }
         }
         SurfaceSlot::WallUpper | SurfaceSlot::WallMiddle | SurfaceSlot::WallLower => {
-            if let Some((sid, wid)) = selection.wall
-                && let Some(si) = map.sectors.iter().position(|s| s.id == sid)
-                && wid < map.sectors[si].walls.len()
-            {
+            let Some((owner, peer)) = wall_targets(map, selection) else {
+                return;
+            };
+            for (si, wid) in std::iter::once(owner).chain(peer) {
                 let wall = &mut map.sectors[si].walls[wid];
                 set_wall_slot(slot, &mut wall.front_side_def.textures, &handle);
                 if let Some(back) = &mut wall.back_side_def {
@@ -432,7 +555,7 @@ fn editor_ui(
     };
 
     egui::Window::new("Jade-ed").show(ctx, |ui| {
-        document_bar(ui,&mut save_state,&map);
+        document_bar(ui,&mut save_state,&map,tool_state.tool==EditorTool::Select);
         let mode_label = match mode.mode {
             EditorMode::View3D => "3D View (Tab for 2D)",
             EditorMode::Edit2D => "2D Edit (Tab for 3D)",
@@ -451,13 +574,16 @@ fn editor_ui(
         let hint = match tool_state.tool {
             EditorTool::Select if mode.mode == EditorMode::View3D => "RMB to look · WASD to fly · Q/E down/up",
             EditorTool::Select =>
-                "Click to select · drag to move · Delete to remove · drag height handles / [ ] to adjust heights",
+                "Click to select · drag to move · [ ] lower surface · Shift + [ ] upper surface",
             EditorTool::DrawSector =>
-                "Click to place vertices · Right-click/Enter to close · Esc to cancel",
+                "Click corners once · Right-click/Enter closes · Esc cancels",
             EditorTool::DrawWall => "Click start then end · Right-click/Esc to cancel",
             EditorTool::PlaceObstacle => "Drag a rectangle inside a sector",
         };
         ui.label(hint);
+        if mode.mode == EditorMode::Edit2D {
+            ui.small("Pan: middle drag or hold Space before left drag");
+        }
 
         if
             mode.mode == EditorMode::View3D &&
@@ -570,7 +696,12 @@ fn texture_browser_ui(
             // ── Paint target slots ──────────────────────────────
             let slots = available_slots(selection, map);
             if slots.is_empty() {
-                ui.label("Select a sector, wall or obstacle to paint it.");
+                browser.active_slot = None;
+                if selection.wall.is_some() {
+                    ui.label("No safe wall target. Check the return portal or undo.");
+                } else {
+                    ui.label("Select a sector, wall or obstacle to paint it.");
+                }
             } else {
                 if browser
                     .active_slot

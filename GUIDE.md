@@ -94,14 +94,13 @@ The regression suite runs without opening a window. Keep the bundled maps and te
 | 3D     | Select sector / obstacle   | Left click (Select tool)                    |
 | 3D     | Drag height handle         | Left drag green (lower) / blue (upper) handle |
 | 3D     | Drag obstacle body up/down | Left drag the obstacle's side               |
-| 2D     | Pan                        | Middle, or right, or `Space` + left         |
+| 2D     | Pan                        | Middle drag or hold `Space` before left drag|
 | 2D     | Zoom                       | Scroll wheel (smoothly eased)               |
-| 2D     | Auto-pan at window edge    | Cursor near any window edge                 |
 | 2D     | Drag a vertex              | Left mouse on a handle (1-unit snap; hold `Alt` to skip) |
 | 2D     | Select                     | Left click (Select tool)                    |
 | 2D     | Delete selection           | `Delete` or `Backspace`                     |
 | 2D     | Nudge height              | `[` / `]` (floor or obstacle bottom), `Shift+[` / `Shift+]` (ceiling or top) |
-| 2D     | Draw sector               | Toolbar **Draw Sector** + click vertices, right-click/Enter to close, Esc to cancel |
+| 2D     | Draw sector               | Toolbar **Draw Sector** + click each corner once, right-click/Enter to close, Esc to cancel |
 | 2D     | Draw wall                 | Toolbar **Draw Wall** + click start then end, right-click/Esc to cancel |
 | 2D     | Place obstacle            | Toolbar **Obstacle** + drag a rectangle inside a sector |
 
@@ -114,7 +113,13 @@ Use Ctrl+Z to undo, Ctrl+Shift+Z or Ctrl+Y to redo, Ctrl+S or Alt+S to save and 
 
 `SavePlugin` takes the initial snapshot in PostStartup. In Last, after canvas and inspector edits, it compares the map with the last settled snapshot. Holding the primary button postpones the checkpoint until release, so snapping and numeric drags form one edit. Returning to the original value preserves redo. History stores up to 64 prior maps, including texture handles and unexportable drafts, not cameras or UI state. The clean snapshot advances only on successful save or load. Load confirmation is bound to the target path and expires on further edits. There is no on-disk undo log.
 
-Diagnostics use a compacted copy of version 1 data, with gameplay warnings mapped back to live sector IDs. Structural errors can refer to exported indices. Structural errors block saving; gameplay warnings do not. After each edit, check every sector for more than 1.6 units of clearance and keep the gold cross at (50, 50) inside a sector, outside obstacles overlapping the player vertically. Run Jade’s `--check NAME` against the saved file to verify the handoff.
+The [map inspector](README.md#locate-a-problem) analyzes a compacted copy using the writer’s own checks in `save/validation.rs`. Its first blocking fault retains the exact element, not a parsed error string. While inspecting, exported array positions map back to live IDs for labels and handles. Save/load error strings can still use file indices. No new fields are serialized.
+
+`save/inspector.rs` reports play warnings separately from structural save errors. The single-precision sum `floor + 1.6` must be strictly above the floor and below the ceiling. Apply the same rule to the higher floor and lower ceiling of a portal; the displayed gap alone can mislead after rounding. A closed link is a review item. Spawn on a closed portal or solid wall (including either endpoint) is a play warning regardless of which room contains the point. An open seam alone is not a warning.
+
+An iterative traversal over open links starts at the first sector containing spawn, then visits each remaining group once. Multiple spawn matches are advisory, but the game checks spawn obstacles in **all** of them. With no spawn the groups remain visible but none is labeled an island. Heights alone cannot prove a route through obstacles, overlapping geometry or a malformed yet closed polygon.
+
+The inspector queues a target only from Select. An intervening document change or file/history action cancels a stale request. In Update, the normal camera/egui handoff enters 2D if necessary. Checked endpoints determine the frame; a missing or nonfinite outline produces a status message instead of moving the camera to bad coordinates. In Last the selection is installed after the ordinary interaction reset. A spawn jump clears selection. Changing modes manually still clears selection. Pointer scroll over egui does not zoom or push the fly camera. No command execution is wired to the checklist.
 
 ## Module map
 
@@ -266,7 +271,6 @@ controls.
 - `VisibleIn3D` / `VisibleIn2D` tag entities that should appear in only one mode
   (`mode.rs:36` / `:39`).
 - `Camera2DZoom { target_scale }` (`mode.rs:43`) — the eased zoom target.
-- `Camera2DEdgePan { velocity }` (`mode.rs:49`) — edge-pan velocity.
 - `in_mode(mode)` (`mode.rs:67`) — run condition closure used everywhere:
   `in_mode(EditorMode::Edit2D)` gates 2D systems, `in_mode(EditorMode::View3D)`
   gates 3D systems.
@@ -278,8 +282,8 @@ controls.
 - The **3D camera** starts active with a `FlyCamera`-derived transform, an
   `EguiContext`, and `PrimaryEguiContext` (the egui host at startup).
 - The **2D camera** starts hidden with an orthographic projection
-  (`ScalingMode::WindowSize`, `scale` 0.15), a `Camera2DZoom`, a
-  `Camera2DEdgePan`, an `EguiContext`, and `EguiContextSettings
+  (`ScalingMode::WindowSize`, `scale` 0.15), a `Camera2DZoom`,
+  an `EguiContext`, and `EguiContextSettings
   { capture_pointer_input: false }`. It looks straight down with **up = `-Z`**
   (un-mirrored: screen-right = world `+X`, screen-up = world `-Z`), so it has
   the same handedness as the map data.
@@ -310,13 +314,12 @@ On Tab:
 - **Zoom**: scroll adjusts `Camera2DZoom.target_scale` (line vs pixel units),
   clamped to `0.02..5.0`; the actual `ortho.scale` eases toward it
   (`ease = 1 - exp(-12*dt)`).
-- **Pan**: middle mouse, or right mouse (when the current tool doesn't claim
-  right-click — see the tool gating at `mode.rs:260`), or `Space` + left. The
-  camera moves **opposite** the cursor (`translation.x -= motion.x * scale`,
-  `translation.z -= motion.y * scale`) so the content follows the cursor with a
-  1:1 grab feel.
-- **Edge pan**: cursor within 60 px of a window edge auto-pans at
-  `400 * scale` units/sec.
+- **Pan**: drag with middle, or hold Space before pressing left. Right drag also
+  works in Select, Draw Sector without points and Draw Wall without a start.
+  Use middle or Space + left between points: right-click closes a sector or
+  cancels a wall start. There is no automatic pan at the window edge.
+  The camera moves opposite the cursor so the content follows it.
+  Panning cancels a pending stamp or selection click, even if Space comes up first.
 
 ### Framing (`center_2d_camera_on_map`, `mode.rs:312`)
 
@@ -478,7 +481,8 @@ cursor moved less than this; otherwise it's a drag.
 - Left click appends a snapped point to `SectorDraft.points`.
 - Right-click or Enter closes the polygon (needs ≥3 points) and calls
   `map.add_sector_from_polygon`; success clears the draft and reports
-  "Sector N created", errors surface the rejection message.
+  "Sector N created". Do not add the first corner again. If closing fails,
+  the map and redo history are intact; clear the draft with Esc and redraw.
 - Escape clears the draft.
 
 ### `draw_wall_tool` (`tools.rs:151`)
@@ -650,7 +654,9 @@ context creation (`auto_create_primary_context = false`, because
 `editor_ui` on `EguiPrimaryContextPass` (so it follows whichever camera is
 active).
 
-`editor_ui` (`ui.rs:21`) shows a single "Editor" window:
+`editor_ui` shows the Jade-ed window and a separate texture browser. The main window contains:
+
+- File, history and confirmation controls; collapsible map inspector and playtest checklist.
 
 - Mode label ("3D View (Tab for 2D)" / "2D Edit (Tab for 3D)").
 - Tool radio buttons: Select, Draw Sector, Draw Wall, Obstacle.
@@ -747,6 +753,10 @@ the ceiling reads correctly from inside *and* stays lit.
 
 ### Portal rendering
 
+Both inspector rows display the preview owner's material. Painting one slot writes
+both sides of both records as one edit. The return must point back and have the
+exact reversed vertex indices, so a second door stays independent.
+
 A portal line exists in both sectors' wall lists. Rendering it twice (as a
 solid wall) would block the doorway; rendering it from both sectors would
 double-draw. `build_sector_meshes` handles it by:
@@ -787,7 +797,8 @@ relevant code lives in `map.rs` (`add_sector_from_polygon` `:77`, `add_wall`
 
 The algorithm, for `add_sector_from_polygon`:
 
-1. **Validate + normalize.** Check ≥3 points and non-zero signed area; wind the
+1. **Validate + normalize.** Check ≥3 points, finite non-zero area and edge lengths
+   (including the implicit closing edge) before any splits; wind the
    polygon CCW via `ensure_ccw`.
 2. **Plan all overlaps up front.** For every edge, `collect_edge_overlaps`
    scans every existing wall and returns the overlap intervals (ordered along
@@ -796,14 +807,15 @@ The algorithm, for `add_sector_from_polygon`:
    supported)". Because this happens before any mutation, a rejected polygon
    leaves the map untouched.
 3. **Split the overlapped walls.** `split_overlapped_walls` gathers interior
-   cut parameters per (sector, wall), sorts/dedups them, and rebuilds each
-   affected sector's wall list — splitting the overlapped wall into solid
+   endpoints per (sector, wall) and splits higher wall indices first to avoid
+   shifting pending cuts. Each affected wall is split into solid
    sub-walls at every boundary. Splitting all walls *before* building the new
    sector's walls means every portal piece has an exact-matching sub-wall to
    bind to.
 4. **Build the new sector's walls piecewise.** Each new edge is divided at
-   every overlap boundary that lies on it (collected via `perp_dot` collinearity
-   + parameter `t`). For each piece, `find_wall_at_edge` checks for an exact
+   its own overlap boundaries. Both sides sort original coordinates along the
+   dominant axis instead of reconstructing cuts from rounded fractions.
+   For each piece, `find_wall_at_edge` checks for an exact
    vertex match against the (now split) existing walls; matching pieces become
    `portal_wall`s and are queued in `portal_pairs`; everything else is a
    `solid_wall`. New walls get fresh `WallId::new(id, index)` ids; the existing

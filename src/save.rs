@@ -17,7 +17,10 @@ use crate::textures::load_repeat;
 
 //------------------------------MAP SAVE PLUGIN----------------------
 
+mod inspector;
 mod validation;
+pub(crate) use inspector::{Kind, Target};
+use inspector::{Report, inspect};
 pub(crate) use validation::SPAWN;
 mod history;
 use crate::height_handles::ObstacleDrag;
@@ -60,7 +63,9 @@ pub struct SaveState {
     current_path: Option<String>,
     history: Option<History<Map>>,
     reset: bool,
-    pub warnings: Vec<String>,
+    pub report: Report,
+    pub locate: Option<Target>,
+    pub arrival: Option<Selection>,
 }
 
 impl SaveState {
@@ -329,7 +334,7 @@ pub fn load_map_from_file(path: &str, server: &AssetServer) -> Result<Map, Strin
 //------------------------------SYSTEMS-------------------------------
 
 fn initialize(server: Res<AssetServer>, map: Res<Map>, mut state: ResMut<SaveState>) {
-    state.warnings = validation::diagnostics(to_save(&map, &server));
+    state.report = inspect(to_save(&map, &server));
     state.history = Some(History::new(&map));
 }
 
@@ -364,9 +369,11 @@ fn settle_document(
     };
     let held = mouse.pressed(MouseButton::Left);
     if history.observe(&map, held) {
+        state.locate = None;
+        state.arrival = None;
         state.confirm = None;
         state.overwrite = None;
-        state.warnings = validation::diagnostics(to_save(&map, &server));
+        state.report = inspect(to_save(&map, &server));
     }
     if held {
         return;
@@ -374,6 +381,8 @@ fn settle_document(
     let Some(action) = state.pending.take() else {
         return;
     };
+    state.locate = None;
+    state.arrival = None;
     let path = map_path(&state.map_name);
     let confirmed = state.confirm.take().as_ref() == Some(&path);
     let replace = state.overwrite.take().as_ref() == Some(&path);
@@ -384,7 +393,7 @@ fn settle_document(
             if let Some(snapshot) = restored {
                 *map = snapshot;
                 state.reset = true;
-                state.warnings = validation::diagnostics(to_save(&map, &server));
+                state.report = inspect(to_save(&map, &server));
                 tools.message = Some(if undo { "Undone" } else { "Redone" }.into());
             }
         }
@@ -414,7 +423,7 @@ fn settle_document(
                     *history = History::new(&next);
                     *map = next;
                     state.reset = true;
-                    state.warnings = validation::diagnostics(to_save(&map, &server));
+                    state.report = inspect(to_save(&map, &server));
                     tools.message = Some(format!("Loaded {path}"));
                 }
                 Err(e) => tools.message = Some(format!("Failed to load map: {e}")),
@@ -431,13 +440,15 @@ fn reset_interaction(
     mut previous: Local<Option<(crate::tools::EditorTool, crate::mode::EditorMode)>>,
     selected: Query<Entity, With<Selected>>,
     dragged: Query<Entity, With<BeingDragged>>,
+    walls: Query<(Entity, &crate::tools::WallHandle)>,
+    obstacles: Query<(Entity, &crate::tools::ObstacleHandle)>,
 ) {
     let now = (tools.tool, mode.mode);
     let changed = previous.replace(now).is_some_and(|old| old != now);
-    if !std::mem::take(&mut state.reset) && !changed {
+    if !std::mem::take(&mut state.reset) && !changed && state.arrival.is_none() {
         return;
     }
-    commands.insert_resource(Selection::default());
+
     commands.insert_resource(SectorDraft::default());
     commands.insert_resource(WallDraft::default());
     commands.insert_resource(ObstacleStamp::default());
@@ -446,6 +457,24 @@ fn reset_interaction(
     for e in &selected {
         commands.entity(e).remove::<Selected>();
     }
+    // Install *after* the cross-mode reset; otherwise first jumps from
+    // the 3D camera lose their highlight in Last.
+    let mut selection = state.arrival.take().unwrap_or_default();
+    if let Some(key) = selection.wall {
+        selection.entity = walls
+            .iter()
+            .find(|(_, h)| (h.sector_id, h.wall_index) == key)
+            .map(|(e, _)| e);
+    } else if let Some(key) = selection.obstacle {
+        selection.entity = obstacles
+            .iter()
+            .find(|(_, h)| (h.sector_id, h.obstacle_id) == key)
+            .map(|(e, _)| e);
+    }
+    if let Some(e) = selection.entity {
+        commands.entity(e).insert(Selected);
+    }
+    commands.insert_resource(selection);
     for e in &dragged {
         commands.entity(e).remove::<BeingDragged>();
     }

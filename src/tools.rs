@@ -3,7 +3,7 @@ use std::collections::{HashMap, HashSet};
 
 use crate::map::{Map, MapAssets, obstacle_center, snap_to_vertex};
 use crate::map_handles::VertexHandle;
-use crate::mode::{EditorMode, VisibleIn2D, in_mode};
+use crate::mode::{EditorMode, VisibleIn2D, in_mode, plan_pan};
 use crate::picking::drag::BeingDragged;
 use crate::picking::state::PickingState;
 use crate::picking::visuals::Selected;
@@ -134,6 +134,13 @@ fn draw_sector_tool(
     mouse: Res<ButtonInput<MouseButton>>,
     keyboard: Res<ButtonInput<KeyCode>>,
 ) {
+    if keyboard.just_pressed(KeyCode::Escape) {
+        draft.points.clear();
+        return;
+    }
+    if plan_pan(&mouse, &keyboard, draft.points.is_empty()) {
+        return;
+    }
     if mouse.just_pressed(MouseButton::Left)
         && let Some(hit) = picking.ground_hit_snapped
     {
@@ -155,10 +162,6 @@ fn draw_sector_tool(
             draft.points.clear();
         }
     }
-
-    if keyboard.just_pressed(KeyCode::Escape) {
-        draft.points.clear();
-    }
 }
 
 //------------------------------DRAW WALL----------------------------
@@ -172,6 +175,13 @@ fn draw_wall_tool(
     mouse: Res<ButtonInput<MouseButton>>,
     keyboard: Res<ButtonInput<KeyCode>>,
 ) {
+    if keyboard.just_pressed(KeyCode::Escape) {
+        draft.start = None;
+        return;
+    }
+    if plan_pan(&mouse, &keyboard, draft.start.is_none()) {
+        return;
+    }
     if mouse.just_pressed(MouseButton::Left)
         && let Some(hit) = picking.ground_hit_snapped
     {
@@ -195,7 +205,7 @@ fn draw_wall_tool(
         }
     }
 
-    if mouse.just_pressed(MouseButton::Right) || keyboard.just_pressed(KeyCode::Escape) {
+    if mouse.just_pressed(MouseButton::Right) {
         draft.start = None;
     }
 }
@@ -209,7 +219,13 @@ fn obstacle_stamp_tool(
     mut state: ResMut<ToolState>,
     picking: Res<PickingState>,
     mouse: Res<ButtonInput<MouseButton>>,
+    keyboard: Res<ButtonInput<KeyCode>>,
 ) {
+    if plan_pan(&mouse, &keyboard, false) {
+        // Also cancel a stamp if the user switches to pan mid-drag.
+        stamp.start = None;
+        return;
+    }
     if mouse.just_pressed(MouseButton::Left)
         && let Some(hit) = picking.ground_hit_snapped
     {
@@ -476,13 +492,16 @@ fn select_click(
     map: Res<Map>,
     picking: Res<PickingState>,
     mouse: Res<ButtonInput<MouseButton>>,
+    keyboard: Res<ButtonInput<KeyCode>>,
     vertex_handles: Query<(Entity, &VertexHandle)>,
     obstacle_handles: Query<(Entity, &ObstacleHandle)>,
     wall_handles: Query<(Entity, &WallHandle)>,
     mut press_pos: Local<Option<Vec2>>,
 ) {
-    // Clicks over egui are UI clicks, never selections.
-    if picking.pointer_over_egui {
+    // A pan or UI press cannot turn into a selection if Space is
+    // released or the cursor returns to the canvas before mouse-up.
+    if picking.pointer_over_egui || plan_pan(&mouse, &keyboard, true) {
+        *press_pos = None;
         return;
     }
 
@@ -493,12 +512,10 @@ fn select_click(
     if !mouse.just_released(MouseButton::Left) {
         return;
     }
-    let was_click = match *press_pos {
-        Some(p) => picking.cursor_pos.distance(p) < CLICK_DRAG_THRESHOLD,
-        None => true,
+    let Some(start) = press_pos.take() else {
+        return;
     };
-    *press_pos = None;
-    if !was_click {
+    if picking.cursor_pos.distance(start) >= CLICK_DRAG_THRESHOLD {
         return; // it was a drag, already handled
     }
 

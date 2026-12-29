@@ -89,7 +89,8 @@ impl Map {
             return Err("A sector needs at least 3 vertices".to_string());
         }
         let ccw = ensure_ccw(points);
-        if signed_area(&ccw).abs() < 1e-3 {
+        let area = signed_area(&ccw);
+        if !area.is_finite() || area.abs() < 1e-3 {
             return Err("Sector has zero area".to_string());
         }
         let id = self.next_sector_id();
@@ -98,11 +99,20 @@ impl Map {
         // the map. Overlapping an existing portal is a 3-way junction and is
         // rejected before anything changes.
         let n = ccw.len();
-        let mut overlaps: Vec<EdgeOverlap> = Vec::new();
+        let mut overlaps = Vec::new();
+        let mut edges = Vec::with_capacity(n);
         for i in 0..n {
             let a = ccw[i];
             let b = ccw[(i + 1) % n];
-            overlaps.extend(self.collect_edge_overlaps(a, b)?);
+            // Include the implicit closing edge. No fallible work after splitting.
+            if a.distance(b) < 1e-4 {
+                return Err(
+                    "Edge too short. Press Esc and redraw without repeating corners.".into(),
+                );
+            }
+            let hits = self.collect_edge_overlaps(a, b)?;
+            edges.push(edge_cuts(a, b, hits.iter().flat_map(|o| [o.start, o.end])));
+            overlaps.extend(hits);
         }
 
         // Split every overlapped wall at the shared boundaries so each portal
@@ -114,39 +124,9 @@ impl Map {
         // existing wall become portals, everything else stays solid.
         let mut new_walls: Vec<LineDef> = Vec::new();
         let mut portal_pairs: Vec<((usize, usize), usize)> = Vec::new();
-        for i in 0..n {
-            let a = ccw[i];
-            let b = ccw[(i + 1) % n];
-            let ab = b - a;
-            let ab_len_sq = ab.length_squared();
-            if ab_len_sq < 1e-12 {
-                return Err("Sector has a zero-length edge".to_string());
-            }
-
-            let mut ts: Vec<f32> = Vec::new();
-            for ov in &overlaps {
-                for p in [ov.start, ov.end] {
-                    if (p - a).perp_dot(ab).abs() > 1e-3 {
-                        continue;
-                    }
-                    let t = (p - a).dot(ab) / ab_len_sq;
-                    if t > 1e-4 && t < 1.0 - 1e-4 {
-                        ts.push(t);
-                    }
-                }
-            }
-            ts.sort_by(|x, y| x.partial_cmp(y).unwrap());
-            ts.dedup_by(|x, y| (*x - *y).abs() < 1e-4);
-
-            let mut params = vec![0.0];
-            params.extend(ts);
-            params.push(1.0);
-            for w in params.windows(2) {
-                let p = a + ab * w[0];
-                let q = a + ab * w[1];
-                if (q - p).length() < 1e-4 {
-                    continue;
-                }
+        for edge in edges {
+            for w in edge.windows(2) {
+                let (p, q) = (w[0], w[1]);
                 let wall_id = WallId::new(id, new_walls.len());
                 let start_idx = add_vertex(&mut self.vertices, p);
                 let end_idx = add_vertex(&mut self.vertices, q);
@@ -203,7 +183,7 @@ impl Map {
         let Some(sector_index) = self.sectors.iter().position(|s| s.id == sector_id) else {
             return Err("Target sector not found".to_string());
         };
-        if start.distance(end) < 1e-3 {
+        if !start.is_finite() || !end.is_finite() || start.distance(end) < 1e-3 {
             return Err("Wall is too short".to_string());
         }
 
@@ -224,31 +204,10 @@ impl Map {
         // Split overlapped walls so the portal pieces share exact vertices.
         self.split_overlapped_walls(&overlaps);
 
-        // Build the (possibly split) wall pieces.
-        let ab = b - a;
-        let ab_len_sq = ab.length_squared();
-        let mut ts: Vec<f32> = Vec::new();
-        for ov in &overlaps {
-            for p in [ov.start, ov.end] {
-                let t = (p - a).dot(ab) / ab_len_sq;
-                if t > 1e-4 && t < 1.0 - 1e-4 {
-                    ts.push(t);
-                }
-            }
-        }
-        ts.sort_by(|x, y| x.partial_cmp(y).unwrap());
-        ts.dedup_by(|x, y| (*x - *y).abs() < 1e-4);
-
-        let mut params = vec![0.0];
-        params.extend(ts);
-        params.push(1.0);
+        let edge = edge_cuts(a, b, overlaps.iter().flat_map(|o| [o.start, o.end]));
         let mut portal_pairs: Vec<(usize, usize)> = Vec::new();
-        for w in params.windows(2) {
-            let p = a + ab * w[0];
-            let q = a + ab * w[1];
-            if (q - p).length() < 1e-4 {
-                continue;
-            }
+        for w in edge.windows(2) {
+            let (p, q) = (w[0], w[1]);
             let wall_index = self.sectors[sector_index].walls.len();
             let wall_id = WallId::new(sector_id, wall_index);
             if let Some((other_sector, other_wall)) = self.find_wall_at_edge(p, q) {
@@ -501,75 +460,36 @@ impl Map {
     /// sub-wall. Cut positions are reused verbatim from the overlaps so both
     /// sectors resolve to the same pooled vertices.
     fn split_overlapped_walls(&mut self, overlaps: &[EdgeOverlap]) {
-        let mut cuts: Vec<(usize, usize, Vec<(f32, Vec2)>)> = Vec::new();
+        let mut cuts = std::collections::BTreeMap::<_, Vec<Vec2>>::new();
         for ov in overlaps {
-            let wall = &self.sectors[ov.sector].walls[ov.wall];
-            let c = *wall.start(&self.vertices);
-            let d = *wall.end(&self.vertices);
-            let cd = d - c;
-            let len_sq = cd.length_squared();
-            if len_sq < 1e-12 {
+            cuts.entry((ov.sector, ov.wall))
+                .or_default()
+                .extend([ov.start, ov.end]);
+        }
+        // Split high indices first: an insertion must not retarget a later cut.
+        for ((si, wi), points) in cuts.into_iter().rev() {
+            let sector = &mut self.sectors[si];
+            let wall = &sector.walls[wi];
+            let edge = edge_cuts(
+                *wall.start(&self.vertices),
+                *wall.end(&self.vertices),
+                points.into_iter(),
+            );
+            if edge.len() == 2 {
                 continue;
             }
-            for p in [ov.start, ov.end] {
-                let t = (p - c).dot(cd) / len_sq;
-                if t > 1e-4 && t < 1.0 - 1e-4 {
-                    match cuts
-                        .iter_mut()
-                        .find(|(s, w, _)| *s == ov.sector && *w == ov.wall)
-                    {
-                        Some((_, _, ts)) => ts.push((t, p)),
-                        None => cuts.push((ov.sector, ov.wall, vec![(t, p)])),
-                    }
-                }
+            let mut pieces = Vec::new();
+            for w in edge.windows(2) {
+                pieces.push(LineDef {
+                    start_idx: add_vertex(&mut self.vertices, w[0]),
+                    end_idx: add_vertex(&mut self.vertices, w[1]),
+                    ..wall.clone()
+                });
             }
-        }
-        if cuts.is_empty() {
-            return;
-        }
-        for (_, _, ts) in &mut cuts {
-            ts.sort_by(|x, y| x.0.partial_cmp(&y.0).unwrap());
-            ts.dedup_by(|x, y| (x.0 - y.0).abs() < 1e-4);
-        }
-
-        // Rebuild each affected sector's wall list so later wall indices don't
-        // shift under earlier splits in the same sector.
-        for (si, wi, ts) in cuts {
-            let old_walls = std::mem::take(&mut self.sectors[si].walls);
-            let mut new_walls: Vec<LineDef> = Vec::new();
-            for (i, wall) in old_walls.into_iter().enumerate() {
-                if i != wi {
-                    new_walls.push(wall);
-                    continue;
-                }
-                let c = *wall.start(&self.vertices);
-                let d = *wall.end(&self.vertices);
-                let tex = wall
-                    .front_side_def
-                    .textures
-                    .middle
-                    .clone()
-                    .unwrap_or_default();
-                let mut params = vec![(0.0, c)];
-                params.extend(ts.iter().copied());
-                params.push((1.0, d));
-                for w in params.windows(2) {
-                    let (_, p) = w[0];
-                    let (_, q) = w[1];
-                    if (q - p).length() < 1e-4 {
-                        continue;
-                    }
-                    let wall_id = WallId::new(self.sectors[si].id, new_walls.len());
-                    new_walls.push(solid_wall(
-                        add_vertex(&mut self.vertices, p),
-                        add_vertex(&mut self.vertices, q),
-                        wall.front_side_def.facing,
-                        &tex,
-                        wall_id,
-                    ));
-                }
+            sector.walls.splice(wi..=wi, pieces);
+            for (index, w) in sector.walls.iter_mut().enumerate().skip(wi) {
+                w.id.index = index;
             }
-            self.sectors[si].walls = new_walls;
         }
     }
 
@@ -625,29 +545,40 @@ pub fn snap_to_vertex(vertices: &[Vec2], pos: Vec2, radius: f32) -> Option<Vec2>
         .min_by(|a, b| a.distance(pos).partial_cmp(&b.distance(pos)).unwrap())
 }
 
-/// Intersection of segments (a,b) and (c,d) when they are collinear, returned
-/// ordered along (a,b). `None` if they don't overlap in a positive length.
+// Order collinear points along the dominant axis, never by reconstructing
+// a point from a rounded fraction. Even a one-unit cut on a long edge counts.
+fn edge_key(a: Vec2, b: Vec2) -> impl Fn(Vec2) -> f32 {
+    let d = b - a;
+    move |p| {
+        if d.x.abs() >= d.y.abs() {
+            p.x * d.x.signum()
+        } else {
+            p.y * d.y.signum()
+        }
+    }
+}
+
+fn edge_cuts(a: Vec2, b: Vec2, points: impl Iterator<Item = Vec2>) -> Vec<Vec2> {
+    let key = edge_key(a, b);
+    let mut edge = vec![a, b];
+    edge.extend(points.filter(|&p| key(a) < key(p) && key(p) < key(b)));
+    edge.sort_by(|&p, &q| key(p).total_cmp(&key(q)));
+    edge.dedup();
+    edge
+}
+
+/// A positive-length overlap, in (a, b) order, using only input endpoints.
 fn collinear_overlap(a: Vec2, b: Vec2, c: Vec2, d: Vec2) -> Option<(Vec2, Vec2)> {
-    let ab = b - a;
-    let ab_len_sq = ab.length_squared();
-    if ab_len_sq < 1e-12 {
+    let ab = b.as_dvec2() - a.as_dvec2();
+    let cd = d.as_dvec2() - c.as_dvec2();
+    if ab.perp_dot(cd).abs() > 1e-3 || ab.perp_dot(c.as_dvec2() - a.as_dvec2()).abs() > 1e-3 {
         return None;
     }
-    let cd = d - c;
-    if ab.perp_dot(cd).abs() > 1e-3 {
-        return None;
-    }
-    if ab.perp_dot(c - a).abs() > 1e-3 {
-        return None;
-    }
-    let t1 = (c - a).dot(ab) / ab_len_sq;
-    let t2 = (d - a).dot(ab) / ab_len_sq;
-    let lo = t1.min(t2).max(0.0);
-    let hi = t1.max(t2).min(1.0);
-    if hi - lo < 1e-4 {
-        return None;
-    }
-    Some((a + ab * lo, a + ab * hi))
+    let key = edge_key(a, b);
+    let (lo, hi) = if key(c) < key(d) { (c, d) } else { (d, c) };
+    let start = if key(a) >= key(lo) { a } else { lo };
+    let end = if key(b) <= key(hi) { b } else { hi };
+    (key(start) < key(end)).then_some((start, end))
 }
 
 /// A collinear overlap between a newly drawn edge and one existing solid wall.

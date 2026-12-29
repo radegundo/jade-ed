@@ -97,9 +97,9 @@ pub fn update_drag(
         return;
     }
 
-    // Space + left switches to pan: abort any in-flight vertex drag so the
+    // Switching to pan aborts any in-flight vertex drag so the
     // camera pan (control_2d_camera) takes over exclusively.
-    if keyboard.pressed(KeyCode::Space) {
+    if crate::mode::plan_pan(&mouse_buttons, &keyboard, true) {
         if let Ok(mut entity_cmds) = commands.get_entity(entity) {
             entity_cmds.remove::<BeingDragged>();
         }

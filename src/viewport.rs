@@ -62,6 +62,7 @@ fn control_fly_camera(
     keys: Res<ButtonInput<KeyCode>>,
     mouse_motion: Res<AccumulatedMouseMotion>,
     mouse_scroll: Res<AccumulatedMouseScroll>,
+    picking: Option<Res<crate::picking::state::PickingState>>,
     time: Res<Time>,
     mut cursor: Query<&mut CursorOptions>,
 ) {
@@ -133,7 +134,7 @@ fn control_fly_camera(
     }
 
     // Scroll wheel nudges forward/back (one-shot impulse per click)
-    if mouse_scroll.delta.y != 0.0 {
+    if mouse_scroll.delta.y != 0.0 && !picking.is_some_and(|p| p.pointer_over_egui) {
         movement += forward * mouse_scroll.delta.y * SCROLL_IMPULSE;
     }
 

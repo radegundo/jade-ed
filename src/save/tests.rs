@@ -113,18 +113,28 @@ fn newer_version() {
 #[test]
 fn jade_checks_distinguish_draft_structure_and_clearance() {
     let mut doc = example();
-    assert!(validation::diagnostics(doc.clone()).is_empty());
+    assert!(inspect(doc.clone()).issues.is_empty());
     doc.sectors[0].ceiling_height = 1.6;
     assert!(doc.validate().is_ok());
-    assert!(validation::diagnostics(doc.clone())[0].contains("clearance"));
+    assert!(inspect(doc.clone()).issues[0].text.contains("clearance"));
     doc.sectors[0].ceiling_height = 1.61;
-    assert!(validation::diagnostics(doc.clone()).is_empty());
+    // The room now passes Jade, but its neighbor starts at floor 10.
+    assert!(
+        inspect(doc.clone())
+            .issues
+            .iter()
+            .all(|i| i.kind == Kind::Review)
+    );
     for v in &mut doc.vertices {
         v.x += 200.0;
     }
-    assert!(validation::diagnostics(doc.clone())[0].contains("Draw a sector"));
+    assert!(
+        inspect(doc.clone()).issues[0]
+            .text
+            .contains("Draw a sector")
+    );
     doc.sectors[0].walls[0].start_idx = usize::MAX;
-    assert!(validation::diagnostics(doc)[0].contains("Save blocked"));
+    assert!(inspect(doc).issues[0].text.contains("Save blocked"));
 }
 
 #[test]
@@ -133,12 +143,16 @@ fn spawn_checks_obstacle_vertical_overlap() {
     for edge in &doc.sectors[0].obstacles[0].edges {
         doc.vertices[edge.start_idx] += Vec2::splat(5.0);
     }
-    assert!(validation::diagnostics(doc.clone())[0].contains("move obstacle"));
+    assert!(
+        inspect(doc.clone()).issues[0]
+            .text
+            .contains("move obstacle")
+    );
     doc.sectors[0].obstacles[0].bottom = 1.6;
-    assert!(validation::diagnostics(doc).is_empty());
+    assert!(inspect(doc).issues.is_empty());
 }
 
-fn editor() -> App {
+fn editor_app() -> App {
     let mut app = App::new();
     app.add_plugins((MinimalPlugins, AssetPlugin::default(), SavePlugin))
         .init_asset::<Image>()
@@ -147,6 +161,11 @@ fn editor() -> App {
         .init_resource::<ToolState>()
         .init_resource::<crate::mode::ModeState>()
         .init_resource::<Map>();
+    app
+}
+
+fn editor() -> App {
+    let mut app = editor_app();
     app.update();
     app
 }
@@ -239,7 +258,11 @@ fn undo_recovers_open_outline_and_one_drag_restores_texture_and_height() {
     let original = app.world().resource::<Map>().clone();
     app.world_mut().resource_mut::<Map>().remove_vertex(0);
     app.update();
-    assert!(app.world().resource::<SaveState>().warnings[0].contains("Save blocked"));
+    assert!(
+        app.world().resource::<SaveState>().report.issues[0]
+            .text
+            .contains("Save blocked")
+    );
     request(&mut app, Action::Undo);
     assert!(app.world().resource::<Map>() == &original);
     app.world_mut()
@@ -277,7 +300,7 @@ fn collection_round_trip_preserves_geometry_and_materials() {
         let original: SaveMap = serde_json::from_slice(&fs::read(&source).unwrap()).unwrap();
         let actual = to_save(&restored, &server);
         assert_eq!(actual.sectors.len(), count);
-        assert!(validation::diagnostics(to_save(&restored, &server)).is_empty());
+        assert!(inspect(to_save(&restored, &server)).issues.is_empty());
         assert_eq!(
             serde_json::to_value(original).unwrap(),
             serde_json::to_value(actual).unwrap()
@@ -335,4 +358,226 @@ fn protect_alternate_target_after_cancel_or_load_error() {
         fs::remove_file(&path).unwrap();
         assert!(protected, "overwrote a different map");
     }
+}
+
+#[test]
+fn inspector_samples_count_pairs_and_not_directions() {
+    for (name, rooms, pairs) in [
+        ("test", 2, 1),
+        ("atrium", 9, 12),
+        ("foundry", 8, 7),
+        ("tidal", 10, 9),
+    ] {
+        let doc = serde_json::from_slice(&fs::read(map_path(name)).unwrap()).unwrap();
+        let report = inspect(doc);
+        assert!(report.issues.is_empty(), "{name}");
+        assert_eq!(
+            (report.rooms.len(), report.pairs, report.groups),
+            (rooms, pairs, 1)
+        );
+        assert!(report.rooms.iter().all(|r| r.group == Some(1)));
+    }
+}
+
+#[test]
+fn inspector_distinguishes_closed_opening_from_runtime_failure() {
+    let mut doc = example();
+    doc.sectors[1].floor_height = 0.;
+    doc.sectors[1].ceiling_height = 5.;
+    doc.sectors[0].floor_height = -4.;
+    doc.sectors[0].ceiling_height = 1.6;
+    let report = inspect(doc.clone());
+    assert_eq!((report.groups, report.pairs), (2, 1));
+    assert_eq!(report.issues.len(), 2);
+    assert!(report.issues.iter().all(|i| i.kind == Kind::Review));
+    assert!(
+        report
+            .issues
+            .iter()
+            .any(|i| matches!(i.target, Target::Wall(0, _)))
+    );
+    assert!(report.issues.iter().any(|i| i.target == Target::Sector(1)));
+    doc.sectors[0].ceiling_height = 1.61;
+    assert!(inspect(doc.clone()).issues.is_empty());
+    doc.sectors[0].floor_height = 0.;
+    doc.sectors[0].ceiling_height = 1.6;
+    assert!(doc.validate().is_ok());
+    assert!(
+        inspect(doc)
+            .issues
+            .iter()
+            .any(|i| i.kind == Kind::Play && i.target == Target::Sector(0))
+    );
+}
+
+#[test]
+fn inspector_sparse_ids_and_broken_return_have_live_targets() {
+    let mut doc = example();
+    for s in &mut doc.sectors {
+        s.id += 7;
+        for b in s.walls.iter_mut().filter_map(|w| w.back.as_mut()) {
+            b.facing += 7;
+        }
+    }
+    let report = inspect(doc.clone());
+    assert_eq!(report.rooms[0].links[0].to, 8);
+    let edge = doc.sectors[0]
+        .walls
+        .iter()
+        .position(|w| w.back.is_some())
+        .unwrap();
+    for w in &mut doc.sectors[1].walls {
+        w.back = None;
+    }
+    let report = inspect(doc);
+    assert_eq!(report.issues[0].kind, Kind::Save);
+    assert_eq!(report.issues[0].target, Target::Wall(0, edge));
+    assert!(report.issues[0].text.contains("Sector 7"));
+    assert_eq!(report.groups, 0);
+}
+
+#[test]
+fn inspector_disconnected_pair_is_one_island_and_no_spawn_is_not_an_island() {
+    let mut doc: SaveMap = serde_json::from_slice(&fs::read(map_path("foundry")).unwrap()).unwrap();
+    for (a, b) in [(5, 6), (6, 5)] {
+        for w in &mut doc.sectors[a].walls {
+            if w.back.as_ref().is_some_and(|s| s.facing == b) {
+                w.back = None;
+            }
+        }
+    }
+    let report = inspect(doc.clone());
+    assert_eq!(report.groups, 2);
+    assert_eq!(report.issues.len(), 1);
+    assert_eq!(report.issues[0].target, Target::Sector(6));
+    for v in &mut doc.vertices {
+        v.x += 10000.;
+    }
+    let report = inspect(doc);
+    assert_eq!(report.issues.len(), 1);
+    assert_eq!(report.issues[0].target, Target::Spawn);
+    assert_eq!(report.issues[0].kind, Kind::Play);
+}
+
+#[test]
+fn inspector_jump_switches_camera_without_document_edit_or_lost_selection() {
+    use crate::mode::{Camera2D, EditorMode, ModePlugin, ModeState};
+    use bevy::input::mouse::{AccumulatedMouseMotion, AccumulatedMouseScroll};
+    let mut app = editor_app();
+    app.init_resource::<AccumulatedMouseMotion>()
+        .init_resource::<AccumulatedMouseScroll>()
+        .init_resource::<SectorDraft>()
+        .init_resource::<WallDraft>()
+        .init_resource::<DragState>()
+        .init_resource::<ObstacleDrag>()
+        .init_resource::<Selection>();
+    app.add_plugins(ModePlugin);
+    app.update();
+    let world = app.world_mut();
+    let entity = world
+        .query_filtered::<Entity, With<Camera2D>>()
+        .single(world)
+        .unwrap();
+    app.world_mut().resource_mut::<SaveState>().map_name = "test".into();
+    request(&mut app, Action::Load);
+    let original = app.world().resource::<Map>().clone();
+    app.world_mut().resource_mut::<SaveState>().locate = Some(Target::Sector(1));
+    app.update();
+    assert_eq!(app.world().resource::<ModeState>().mode, EditorMode::Edit2D);
+    assert_eq!(app.world().resource::<Selection>().sector, Some(1));
+    let t = app.world().get::<Transform>(entity).unwrap();
+    assert_eq!(t.translation.xz(), Vec2::new(120., 50.));
+    app.world_mut().resource_mut::<SaveState>().locate = Some(Target::Spawn);
+    app.update();
+    let world = app.world();
+    assert_eq!(
+        world.get::<Transform>(entity).unwrap().translation.xz(),
+        SPAWN
+    );
+    assert_eq!(world.resource::<Selection>().sector, None);
+    assert!(*world.resource::<Map>() == original);
+    assert!(!world.resource::<SaveState>().can_undo());
+    assert!(!world.resource::<SaveState>().dirty(&original));
+}
+
+#[test]
+fn inspector_egui_pointer_routes_issues_sectors_and_portals_only_in_select() {
+    use bevy_egui::egui::{self, Event, PointerButton};
+    let mut doc = example();
+    doc.sectors[0].ceiling_height = 1.6;
+    let edge = doc.sectors[0]
+        .walls
+        .iter()
+        .position(|w| w.back.is_some())
+        .unwrap();
+    let mut state = SaveState {
+        report: inspect(doc),
+        ..default()
+    };
+    for (select, label, expected) in [
+        (true, "Jade check", Some(Target::Sector(0))),
+        (true, "Sector 1 · G", Some(Target::Sector(1))),
+        (true, "→ 1", Some(Target::Wall(0, edge))),
+        (false, "Jade check", None),
+    ] {
+        let ctx = egui::Context::default();
+        let mut frame = |events| {
+            ctx.run_ui(
+                egui::RawInput {
+                    events,
+                    screen_rect: Some(egui::Rect::from_min_size(
+                        egui::Pos2::ZERO,
+                        egui::vec2(520., 600.),
+                    )),
+                    ..default()
+                },
+                |ui| crate::ui::inspector(ui, &mut state, select),
+            )
+        };
+        frame(vec![]);
+        let output = frame(vec![]);
+        let pos = output
+            .shapes
+            .iter()
+            .find_map(|s| match &s.shape {
+                egui::epaint::Shape::Text(t) if t.galley.text().starts_with(label) => {
+                    Some(t.pos + egui::vec2(6., 6.))
+                }
+                _ => None,
+            })
+            .unwrap_or_else(|| panic!("No inspector label {label}"));
+        for pressed in [true, false] {
+            frame(vec![
+                Event::PointerMoved(pos),
+                Event::PointerButton {
+                    pos,
+                    button: PointerButton::Primary,
+                    pressed,
+                    modifiers: default(),
+                },
+            ]);
+        }
+        assert_eq!(state.locate.take(), expected, "{label}");
+        assert!(state.pending.is_none());
+    }
+}
+
+#[test]
+fn inspector_follows_undo_redo_and_rejects_stale_request() {
+    let mut app = editor();
+    app.world_mut().resource_mut::<SaveState>().map_name = "test".into();
+    request(&mut app, Action::Load);
+    app.world_mut().resource_mut::<SaveState>().locate = Some(Target::Sector(1));
+    app.world_mut().resource_mut::<Map>().sectors[0].ceiling_height = 1.;
+    app.update();
+    let state = app.world().resource::<SaveState>();
+    assert!(state.locate.is_none());
+    assert_eq!(state.report.issues[0].kind, Kind::Play);
+    request(&mut app, Action::Undo);
+    assert!(app.world().resource::<SaveState>().report.issues.is_empty());
+    request(&mut app, Action::Redo);
+    assert_eq!(
+        app.world().resource::<SaveState>().report.issues[0].kind,
+        Kind::Play
+    );
 }

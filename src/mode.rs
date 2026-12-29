@@ -8,6 +8,8 @@ use bevy_egui::{
 };
 
 use crate::map::Map;
+use crate::save::{SPAWN, SaveState, Target};
+use crate::tools::{Selection, ToolState};
 
 /// Single source of truth for which mode is active.
 #[derive(Resource, Default, PartialEq, Eq, Clone, Copy, Debug)]
@@ -50,14 +52,17 @@ impl Plugin for ModePlugin {
     fn build(&self, app: &mut App) {
         app.init_resource::<ModeState>()
             .add_systems(Startup, spawn_cameras)
-            .add_systems(Update, toggle_mode.run_if(crate::ui::canvas_keys))
+            .add_systems(Update, toggle_mode)
             .add_systems(
                 Update,
                 control_2d_camera.run_if(in_mode(EditorMode::Edit2D)),
             )
             .add_systems(
                 Update,
-                center_2d_camera_on_map.run_if(in_mode(EditorMode::Edit2D)),
+                center_2d_camera_on_map
+                    .after(toggle_mode)
+                    .after(control_2d_camera)
+                    .run_if(in_mode(EditorMode::Edit2D)),
             );
     }
 }
@@ -127,6 +132,8 @@ fn spawn_cameras(mut commands: Commands) {
 // ── Toggle system: Tab switches mode ─────────────────────────────
 
 fn toggle_mode(
+    state: Res<SaveState>,
+    input: Option<Res<bevy_egui::input::EguiWantsInput>>,
     keyboard: Res<ButtonInput<KeyCode>>,
     mut commands: Commands,
     mut mode_state: ResMut<ModeState>,
@@ -157,7 +164,13 @@ fn toggle_mode(
     dragged: Query<Entity, With<crate::picking::drag::BeingDragged>>,
     mut cursor: Query<&mut CursorOptions>,
 ) {
-    if !keyboard.just_pressed(KeyCode::Tab) {
+    // Inspector uses the same camera and egui handoff as Tab. Never
+    // toggle away from 2D for a jump originating there.
+    if state.locate.is_some() {
+        if mode_state.mode == EditorMode::Edit2D {
+            return;
+        }
+    } else if !keyboard.just_pressed(KeyCode::Tab) || !crate::ui::canvas_keys(input) {
         return;
     }
 
@@ -263,12 +276,26 @@ fn toggle_mode(
 
 // ── 2D camera controls (orthographic pan + smooth zoom) ──────────
 
+// Shared by the camera and plan tools. Reserve the release frame too;
+// a tool must never finish a pan as a click or an obstacle stamp.
+pub(crate) fn plan_pan(
+    mouse: &ButtonInput<MouseButton>,
+    keys: &ButtonInput<KeyCode>,
+    right_can_pan: bool,
+) -> bool {
+    mouse.pressed(MouseButton::Middle)
+        || (right_can_pan && mouse.pressed(MouseButton::Right))
+        || (keys.pressed(KeyCode::Space)
+            && (mouse.pressed(MouseButton::Left) || mouse.just_released(MouseButton::Left)))
+}
+
 fn control_2d_camera(
     mut camera: Query<(&mut Transform, &mut Projection, &mut Camera2DZoom), With<Camera2D>>,
     mouse: Res<ButtonInput<MouseButton>>,
     keys: Res<ButtonInput<KeyCode>>,
     motion: Res<AccumulatedMouseMotion>,
     scroll: Res<AccumulatedMouseScroll>,
+    picking: Option<Res<crate::picking::state::PickingState>>,
     time: Res<Time>,
     tool_state: Res<crate::tools::ToolState>,
     sector_draft: Res<crate::tools::SectorDraft>,
@@ -282,7 +309,7 @@ fn control_2d_camera(
     };
 
     // Zoom: scroll adjusts the target, actual scale eases toward it
-    if scroll.delta != Vec2::ZERO {
+    if scroll.delta != Vec2::ZERO && !picking.is_some_and(|p| p.pointer_over_egui) {
         let factor = match scroll.unit {
             MouseScrollUnit::Line => scroll.delta.y * 0.1,
             MouseScrollUnit::Pixel => scroll.delta.y * 0.002,
@@ -298,11 +325,7 @@ fn control_2d_camera(
     let right_can_pan = tool_state.tool == EditorTool::Select
         || (tool_state.tool == EditorTool::DrawSector && sector_draft.points.is_empty())
         || (tool_state.tool == EditorTool::DrawWall && wall_draft.start.is_none());
-    // Pan: middle, right, or space + left drag (Figma-style)
-    let is_panning = mouse.pressed(MouseButton::Middle)
-        || (mouse.pressed(MouseButton::Right) && right_can_pan)
-        || (keys.pressed(KeyCode::Space) && mouse.pressed(MouseButton::Left));
-    if is_panning && motion.delta != Vec2::ZERO {
+    if plan_pan(&mouse, &keys, right_can_pan) && motion.delta != Vec2::ZERO {
         // 1 screen pixel = `ortho.scale` world units (ScalingMode::WindowSize),
         // so use scale directly for 1:1 grab feel (content follows the cursor).
         // Screen-right = world +X and screen-up = world -Z now that the 2D
@@ -319,39 +342,128 @@ fn center_2d_camera_on_map(
     windows: Query<&Window>,
     map: Res<Map>,
     mut done: Local<bool>,
+    mut state: ResMut<SaveState>,
+    mut tools: ResMut<ToolState>,
 ) {
-    if *done {
+    if *done && state.locate.is_none() {
         return;
     }
-    if map.vertices.is_empty() {
-        return;
-    }
-
-    let mut min = Vec2::splat(f32::INFINITY);
-    let mut max = Vec2::splat(f32::NEG_INFINITY);
-    for &v in &map.vertices {
-        min = min.min(v);
-        max = max.max(v);
-    }
-
-    let center = (min + max) * 0.5;
-    let size = (max - min).max(Vec2::splat(1.0));
-
     let Ok((mut transform, mut projection, mut zoom)) = camera.single_mut() else {
         return;
     };
-    transform.translation.x = center.x;
-    transform.translation.z = center.y;
-
     let Projection::Orthographic(ref mut ortho) = *projection else {
         return;
     };
-    // With ScalingMode::WindowSize the visible world height is scale * window_height.
-    let viewport_height = windows.single().map(|w| w.height()).unwrap_or(1080.0);
-    let padding = 1.2;
-    let target = (size.x.max(size.y) * padding / viewport_height).clamp(0.02, 5.0);
-    ortho.scale = target;
-    zoom.target_scale = target;
-
+    let (min, max) = if let Some(target) = state.locate.take() {
+        let ids: Vec<_> = map.sectors.iter().map(|s| s.id).collect();
+        let label = target.label(&ids);
+        let Some((selection, min, max)) = locate(&map, target) else {
+            tools.message = Some(format!(
+                "{label}: no safe outline to frame. Check geometry or undo."
+            ));
+            return;
+        };
+        state.arrival = Some(selection);
+        tools.message = Some(format!("Located {label} in 2D"));
+        (min, max)
+    } else {
+        let Some(bounds) = bounds(map.vertices.iter().copied()) else {
+            return;
+        };
+        bounds
+    };
+    let center = min * 0.5 + max * 0.5;
+    let size = (max - min).max(Vec2::splat(12.));
+    transform.translation.x = center.x;
+    transform.translation.z = center.y;
+    let viewport = windows
+        .single()
+        .map(|w| Vec2::new(w.width(), w.height()))
+        .unwrap_or(Vec2::new(1920., 1080.))
+        .max(Vec2::ONE);
+    let scale = ((size / viewport).max_element() * 1.5).clamp(0.02, 5.);
+    ortho.scale = scale;
+    zoom.target_scale = scale;
     *done = true;
+}
+
+fn bounds(points: impl Iterator<Item = Vec2>) -> Option<(Vec2, Vec2)> {
+    let (lo, hi) = points.filter(|v| v.is_finite()).fold(
+        (Vec2::splat(f32::INFINITY), Vec2::splat(f32::NEG_INFINITY)),
+        |(lo, hi), p| (lo.min(p), hi.max(p)),
+    );
+    (hi - lo).is_finite().then_some((lo, hi))
+}
+
+// Never give the camera a NaN, or point an editable selection at a
+// different wall/obstacle after a failed lookup.
+fn locate(map: &Map, target: Target) -> Option<(Selection, Vec2, Vec2)> {
+    let mut selection = Selection::default();
+    let edges: &[crate::map::LineDef] = match target {
+        Target::Spawn => return Some((selection, SPAWN, SPAWN)),
+        Target::Vertex(_) => return None, // nonfinite; no physical location
+        Target::Sector(i) => {
+            selection.sector = Some(i);
+            &map.sectors.get(i)?.walls
+        }
+        Target::Wall(i, w) => {
+            let s = map.sectors.get(i)?;
+            selection.wall = Some((s.id, w));
+            std::slice::from_ref(s.walls.get(w)?)
+        }
+        Target::Obstacle(i, id) => {
+            let s = map.sectors.get(i)?;
+            selection.obstacle = Some((s.id, id));
+            &s.obstacles.iter().find(|o| o.id == id)?.edges
+        }
+    };
+    let mut points = Vec::with_capacity(edges.len() * 2);
+    for edge in edges {
+        for v in [edge.start_idx, edge.end_idx] {
+            let p = *map.vertices.get(v)?;
+            if !p.is_finite() {
+                return None;
+            }
+            points.push(p);
+        }
+    }
+    let (lo, hi) = bounds(points.into_iter())?;
+    Some((selection, lo, hi))
+}
+
+#[test]
+fn inspector_bounds_use_live_ids_and_decline_broken_geometry() {
+    let mut map = Map {
+        vertices: vec![Vec2::new(1., 4.), Vec2::new(7., 2.)],
+        ..default()
+    };
+    let edge = crate::map::LineDef {
+        end_idx: 1,
+        ..default()
+    };
+    map.sectors.push(crate::map::Sector {
+        id: 9,
+        walls: vec![edge.clone()],
+        obstacles: vec![crate::map::Obstacle {
+            id: 42,
+            edges: vec![edge],
+            ..default()
+        }],
+        ..default()
+    });
+    let (sel, lo, hi) = locate(&map, Target::Wall(0, 0)).unwrap();
+    assert_eq!(
+        (sel.wall, lo, hi),
+        (Some((9, 0)), Vec2::new(1., 2.), Vec2::new(7., 4.))
+    );
+    assert_eq!(
+        locate(&map, Target::Obstacle(0, 42)).unwrap().0.obstacle,
+        Some((9, 42))
+    );
+    assert!(locate(&map, Target::Obstacle(0, 0)).is_none());
+    map.vertices[1].x = f32::NAN;
+    assert!(locate(&map, Target::Wall(0, 0)).is_none());
+    map.vertices.clear();
+    assert!(locate(&map, Target::Sector(0)).is_none());
+    assert!(locate(&map, Target::Sector(1)).is_none());
 }
