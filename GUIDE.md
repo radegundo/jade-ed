@@ -79,8 +79,7 @@ Run the test suite:
 cargo test
 ```
 
-The suite currently has **22 tests** (18 in `map::tests`, 4 in
-`height_handles::tests`). All tests are pure unit tests — no window is opened.
+The regression suite runs without opening a window. Keep the bundled maps and texture library available.
 
 ## Controls
 
@@ -108,6 +107,14 @@ The suite currently has **22 tests** (18 in `map::tests`, 4 in
 
 Draw/stamp tools only act in 2D mode; in 3D they just show a yellow reminder in
 the toolbar.
+
+### Document history and Jade checks
+
+Use Ctrl+Z to undo, Ctrl+Shift+Z or Ctrl+Y to redo, Ctrl+S or Alt+S to save and Ctrl+L to load. While egui owns the keyboard, editing shortcuts stay with the widget. Changing tool or view clears the selection and unfinished drawing. A partially drawn polygon is not a map edit.
+
+`SavePlugin` takes the initial snapshot in PostStartup. In Last, after canvas and inspector edits, it compares the map with the last settled snapshot. Holding the primary button postpones the checkpoint until release, so snapping and numeric drags form one edit. Returning to the original value preserves redo. History stores up to 64 prior maps, including texture handles and unexportable drafts, not cameras or UI state. The clean snapshot advances only on successful save or load. Load confirmation is bound to the target path and expires on further edits. There is no on-disk undo log.
+
+Diagnostics use a compacted copy of version 1 data, with gameplay warnings mapped back to live sector IDs. Structural errors can refer to exported indices. Structural errors block saving; gameplay warnings do not. After each edit, check every sector for more than 1.6 units of clearance and keep the gold cross at (50, 50) inside a sector, outside obstacles overlapping the player vertically. Run Jade’s `--check NAME` against the saved file to verify the handoff.
 
 ## Module map
 
@@ -826,7 +833,7 @@ adjacent walls (splits both, two portals).
 
 ## Test coverage
 
-Run with `cargo test`. All tests are pure unit tests (no window, no assets).
+Run with `cargo test`. Tests run headlessly and use the bundled maps and textures.
 
 **`map::tests`** (`map.rs:1273`):
 - `sector_from_polygon_builds_defaults` — defaults, wall count, `WallId`s.

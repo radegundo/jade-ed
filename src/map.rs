@@ -66,7 +66,7 @@ fn setup_map_assets(mut commands: Commands, asset_server: Res<AssetServer>) {
 
 //------------------------------MAP DATA STRUCTURES-----------------
 
-#[derive(Resource, Default, Clone)]
+#[derive(Resource, Default, Clone, PartialEq)]
 pub struct Map {
     pub vertices: Vec<Vec2>,
     pub sectors: Vec<Sector>,
@@ -662,7 +662,7 @@ struct EdgeOverlap {
     wall: usize,
 }
 
-#[derive(Clone, Default)]
+#[derive(Clone, Default, PartialEq)]
 pub struct Sector {
     pub walls: Vec<LineDef>,
     pub obstacles: Vec<Obstacle>,
@@ -685,7 +685,7 @@ impl Sector {
     }
 }
 
-#[derive(Clone, Default)]
+#[derive(Clone, Default, PartialEq)]
 pub struct Obstacle {
     pub id: usize,
     pub edges: Vec<LineDef>,
@@ -720,7 +720,7 @@ impl WallId {
     }
 }
 
-#[derive(Clone, Default)]
+#[derive(Clone, Default, PartialEq)]
 pub struct LineDef {
     pub start_idx: usize,
     pub end_idx: usize,
@@ -751,7 +751,7 @@ fn add_vertex(pool: &mut Vec<Vec2>, pos: Vec2) -> usize {
     }
 }
 
-#[derive(Clone, Default)]
+#[derive(Clone, Default, PartialEq)]
 pub struct SideDef {
     pub textures: SideDefTextures,
     pub facing: usize,
@@ -763,7 +763,7 @@ impl SideDef {
     }
 }
 
-#[derive(Clone, Default)]
+#[derive(Clone, Default, PartialEq)]
 pub struct SideDefTextures {
     pub upper: Option<Handle<Image>>,
     pub middle: Option<Handle<Image>>,

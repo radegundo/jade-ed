@@ -111,3 +111,44 @@ impl SaveMap {
         Ok(())
     }
 }
+
+pub(crate) const SPAWN: Vec2 = Vec2::splat(50.0);
+const EYE: f32 = 1.6;
+
+// Validate indices before resolving outlines. Gameplay warnings never gate draft saves.
+pub(super) fn diagnostics(mut doc: SaveMap) -> Vec<String> {
+    let live_ids: Vec<_> = doc.sectors.iter().map(|s| s.id).collect();
+    if let Err(reason) = doc.compact_ids().and_then(|()| doc.validate()) {
+        return vec![format!("Save blocked: {reason}")];
+    }
+    let contains = |edges: &[SaveLine]| {
+        let points: Vec<_> = edges.iter().map(|e| doc.vertices[e.start_idx]).collect();
+        point_in_polygon(SPAWN, &points)
+    };
+    let mut warnings = Vec::new();
+    let mut found = false;
+    for s in &doc.sectors {
+        let clearance = s.ceiling_height - s.floor_height;
+        if clearance <= EYE {
+            warnings.push(format!(
+                "Sector {}: raise ceiling or lower floor ({clearance} clearance; need > 1.6).",
+                live_ids[s.id]
+            ));
+        }
+        if contains(&s.walls) {
+            found = true;
+            for o in &s.obstacles {
+                if o.bottom < s.floor_height + EYE && o.top > s.floor_height && contains(&o.edges) {
+                    warnings.push(format!(
+                        "Sector {}: move obstacle {} clear of spawn (50, 50).",
+                        live_ids[s.id], o.id
+                    ));
+                }
+            }
+        }
+    }
+    if !found {
+        warnings.push("Draw a sector around spawn (50, 50), the gold cross in 2D.".into());
+    }
+    warnings
+}

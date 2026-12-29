@@ -13,6 +13,15 @@ impl Plugin for MapGizmosPlugin {
 /// Draw wall lines and vertex markers in 2D mode. These are pure gizmos drawn
 /// from Map data every frame — no entities involved.
 fn draw_map_gizmos(mut gizmos: Gizmos, map: Res<Map>) {
+    let spawn = crate::save::SPAWN;
+    let center = Vec3::new(spawn.x, 0.05, spawn.y);
+    for axis in [Vec3::X, Vec3::Z] {
+        gizmos.line(
+            center - axis * 2.0,
+            center + axis * 2.0,
+            Color::srgb(1.0, 0.72, 0.05),
+        );
+    }
     // Walls: solid = gray, portal (has back side) = blue
     for sector in &map.sectors {
         for wall in &sector.walls {

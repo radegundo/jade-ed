@@ -1,0 +1,2150 @@
+{
+  "version": 1,
+  "vertices": [
+    [
+      -10,
+      -10
+    ],
+    [
+      30,
+      -10
+    ],
+    [
+      30,
+      3
+    ],
+    [
+      30,
+      17
+    ],
+    [
+      30,
+      30
+    ],
+    [
+      17,
+      30
+    ],
+    [
+      3,
+      30
+    ],
+    [
+      -10,
+      30
+    ],
+    [
+      -5,
+      -5
+    ],
+    [
+      5,
+      -5
+    ],
+    [
+      5,
+      5
+    ],
+    [
+      -5,
+      5
+    ],
+    [
+      70,
+      -10
+    ],
+    [
+      70,
+      3
+    ],
+    [
+      70,
+      17
+    ],
+    [
+      70,
+      30
+    ],
+    [
+      57,
+      30
+    ],
+    [
+      43,
+      30
+    ],
+    [
+      45,
+      5
+    ],
+    [
+      55,
+      5
+    ],
+    [
+      55,
+      15
+    ],
+    [
+      45,
+      15
+    ],
+    [
+      110,
+      -10
+    ],
+    [
+      110,
+      30
+    ],
+    [
+      97,
+      30
+    ],
+    [
+      83,
+      30
+    ],
+    [
+      95,
+      -5
+    ],
+    [
+      105,
+      -5
+    ],
+    [
+      105,
+      5
+    ],
+    [
+      95,
+      5
+    ],
+    [
+      30,
+      43
+    ],
+    [
+      30,
+      57
+    ],
+    [
+      30,
+      70
+    ],
+    [
+      17,
+      70
+    ],
+    [
+      3,
+      70
+    ],
+    [
+      -10,
+      70
+    ],
+    [
+      5,
+      45
+    ],
+    [
+      15,
+      45
+    ],
+    [
+      15,
+      55
+    ],
+    [
+      5,
+      55
+    ],
+    [
+      70,
+      43
+    ],
+    [
+      70,
+      57
+    ],
+    [
+      70,
+      70
+    ],
+    [
+      57,
+      70
+    ],
+    [
+      43,
+      70
+    ],
+    [
+      36,
+      36
+    ],
+    [
+      40,
+      36
+    ],
+    [
+      40,
+      40
+    ],
+    [
+      36,
+      40
+    ],
+    [
+      36,
+      60
+    ],
+    [
+      40,
+      60
+    ],
+    [
+      40,
+      64
+    ],
+    [
+      36,
+      64
+    ],
+    [
+      60,
+      36
+    ],
+    [
+      64,
+      36
+    ],
+    [
+      64,
+      40
+    ],
+    [
+      60,
+      40
+    ],
+    [
+      60,
+      60
+    ],
+    [
+      64,
+      60
+    ],
+    [
+      64,
+      64
+    ],
+    [
+      60,
+      64
+    ],
+    [
+      110,
+      70
+    ],
+    [
+      97,
+      70
+    ],
+    [
+      83,
+      70
+    ],
+    [
+      85,
+      45
+    ],
+    [
+      95,
+      45
+    ],
+    [
+      95,
+      55
+    ],
+    [
+      85,
+      55
+    ],
+    [
+      30,
+      83
+    ],
+    [
+      30,
+      97
+    ],
+    [
+      30,
+      110
+    ],
+    [
+      -10,
+      110
+    ],
+    [
+      -5,
+      95
+    ],
+    [
+      5,
+      95
+    ],
+    [
+      5,
+      105
+    ],
+    [
+      -5,
+      105
+    ],
+    [
+      70,
+      83
+    ],
+    [
+      70,
+      97
+    ],
+    [
+      70,
+      110
+    ],
+    [
+      45,
+      85
+    ],
+    [
+      55,
+      85
+    ],
+    [
+      55,
+      95
+    ],
+    [
+      45,
+      95
+    ],
+    [
+      110,
+      110
+    ],
+    [
+      95,
+      95
+    ],
+    [
+      105,
+      95
+    ],
+    [
+      105,
+      105
+    ],
+    [
+      95,
+      105
+    ]
+  ],
+  "sectors": [
+    {
+      "walls": [
+        {
+          "start_idx": 0,
+          "end_idx": 1,
+          "front": {
+            "upper": null,
+            "middle": "jade/iris.png",
+            "lower": null,
+            "facing": 0
+          },
+          "back": null
+        },
+        {
+          "start_idx": 1,
+          "end_idx": 2,
+          "front": {
+            "upper": null,
+            "middle": "jade/iris.png",
+            "lower": null,
+            "facing": 0
+          },
+          "back": null
+        },
+        {
+          "start_idx": 2,
+          "end_idx": 3,
+          "front": {
+            "upper": "jade/gate.png",
+            "middle": null,
+            "lower": "jade/gate.png",
+            "facing": 0
+          },
+          "back": {
+            "upper": "jade/gate.png",
+            "middle": null,
+            "lower": "jade/gate.png",
+            "facing": 1
+          }
+        },
+        {
+          "start_idx": 3,
+          "end_idx": 4,
+          "front": {
+            "upper": null,
+            "middle": "jade/iris.png",
+            "lower": null,
+            "facing": 0
+          },
+          "back": null
+        },
+        {
+          "start_idx": 4,
+          "end_idx": 5,
+          "front": {
+            "upper": null,
+            "middle": "jade/iris.png",
+            "lower": null,
+            "facing": 0
+          },
+          "back": null
+        },
+        {
+          "start_idx": 5,
+          "end_idx": 6,
+          "front": {
+            "upper": "jade/gate.png",
+            "middle": null,
+            "lower": "jade/gate.png",
+            "facing": 0
+          },
+          "back": {
+            "upper": "jade/gate.png",
+            "middle": null,
+            "lower": "jade/gate.png",
+            "facing": 3
+          }
+        },
+        {
+          "start_idx": 6,
+          "end_idx": 7,
+          "front": {
+            "upper": null,
+            "middle": "jade/iris.png",
+            "lower": null,
+            "facing": 0
+          },
+          "back": null
+        },
+        {
+          "start_idx": 7,
+          "end_idx": 0,
+          "front": {
+            "upper": null,
+            "middle": "jade/iris.png",
+            "lower": null,
+            "facing": 0
+          },
+          "back": null
+        }
+      ],
+      "obstacles": [
+        {
+          "id": 0,
+          "edges": [
+            {
+              "start_idx": 8,
+              "end_idx": 9,
+              "front": {
+                "upper": null,
+                "middle": "jade/iris.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 9,
+              "end_idx": 10,
+              "front": {
+                "upper": null,
+                "middle": "jade/iris.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 10,
+              "end_idx": 11,
+              "front": {
+                "upper": null,
+                "middle": "jade/iris.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 11,
+              "end_idx": 8,
+              "front": {
+                "upper": null,
+                "middle": "jade/iris.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            }
+          ],
+          "bottom": 4,
+          "top": 8,
+          "side_texture": "jade/iris.png",
+          "top_texture": "jade/floor.png",
+          "bottom_texture": "jade/roof.png"
+        }
+      ],
+      "floor_height": 4,
+      "ceiling_height": 16,
+      "floor_texture": "jade/floor.png",
+      "ceiling_texture": "jade/roof.png",
+      "id": 0
+    },
+    {
+      "walls": [
+        {
+          "start_idx": 1,
+          "end_idx": 12,
+          "front": {
+            "upper": null,
+            "middle": "jade/iris.png",
+            "lower": null,
+            "facing": 1
+          },
+          "back": null
+        },
+        {
+          "start_idx": 12,
+          "end_idx": 13,
+          "front": {
+            "upper": null,
+            "middle": "jade/iris.png",
+            "lower": null,
+            "facing": 1
+          },
+          "back": null
+        },
+        {
+          "start_idx": 13,
+          "end_idx": 14,
+          "front": {
+            "upper": "jade/gate.png",
+            "middle": null,
+            "lower": "jade/gate.png",
+            "facing": 1
+          },
+          "back": {
+            "upper": "jade/gate.png",
+            "middle": null,
+            "lower": "jade/gate.png",
+            "facing": 2
+          }
+        },
+        {
+          "start_idx": 14,
+          "end_idx": 15,
+          "front": {
+            "upper": null,
+            "middle": "jade/iris.png",
+            "lower": null,
+            "facing": 1
+          },
+          "back": null
+        },
+        {
+          "start_idx": 15,
+          "end_idx": 16,
+          "front": {
+            "upper": null,
+            "middle": "jade/iris.png",
+            "lower": null,
+            "facing": 1
+          },
+          "back": null
+        },
+        {
+          "start_idx": 16,
+          "end_idx": 17,
+          "front": {
+            "upper": "jade/gate.png",
+            "middle": null,
+            "lower": "jade/gate.png",
+            "facing": 1
+          },
+          "back": {
+            "upper": "jade/gate.png",
+            "middle": null,
+            "lower": "jade/gate.png",
+            "facing": 4
+          }
+        },
+        {
+          "start_idx": 17,
+          "end_idx": 4,
+          "front": {
+            "upper": null,
+            "middle": "jade/iris.png",
+            "lower": null,
+            "facing": 1
+          },
+          "back": null
+        },
+        {
+          "start_idx": 4,
+          "end_idx": 3,
+          "front": {
+            "upper": null,
+            "middle": "jade/iris.png",
+            "lower": null,
+            "facing": 1
+          },
+          "back": null
+        },
+        {
+          "start_idx": 3,
+          "end_idx": 2,
+          "front": {
+            "upper": "jade/gate.png",
+            "middle": null,
+            "lower": "jade/gate.png",
+            "facing": 1
+          },
+          "back": {
+            "upper": "jade/gate.png",
+            "middle": null,
+            "lower": "jade/gate.png",
+            "facing": 0
+          }
+        },
+        {
+          "start_idx": 2,
+          "end_idx": 1,
+          "front": {
+            "upper": null,
+            "middle": "jade/iris.png",
+            "lower": null,
+            "facing": 1
+          },
+          "back": null
+        }
+      ],
+      "obstacles": [
+        {
+          "id": 0,
+          "edges": [
+            {
+              "start_idx": 18,
+              "end_idx": 19,
+              "front": {
+                "upper": null,
+                "middle": "jade/iris.png",
+                "lower": null,
+                "facing": 1
+              },
+              "back": null
+            },
+            {
+              "start_idx": 19,
+              "end_idx": 20,
+              "front": {
+                "upper": null,
+                "middle": "jade/iris.png",
+                "lower": null,
+                "facing": 1
+              },
+              "back": null
+            },
+            {
+              "start_idx": 20,
+              "end_idx": 21,
+              "front": {
+                "upper": null,
+                "middle": "jade/iris.png",
+                "lower": null,
+                "facing": 1
+              },
+              "back": null
+            },
+            {
+              "start_idx": 21,
+              "end_idx": 18,
+              "front": {
+                "upper": null,
+                "middle": "jade/iris.png",
+                "lower": null,
+                "facing": 1
+              },
+              "back": null
+            }
+          ],
+          "bottom": 8,
+          "top": 11,
+          "side_texture": "jade/iris.png",
+          "top_texture": "jade/floor.png",
+          "bottom_texture": "jade/roof.png"
+        }
+      ],
+      "floor_height": 2,
+      "ceiling_height": 14,
+      "floor_texture": "jade/floor.png",
+      "ceiling_texture": "jade/roof.png",
+      "id": 1
+    },
+    {
+      "walls": [
+        {
+          "start_idx": 12,
+          "end_idx": 22,
+          "front": {
+            "upper": null,
+            "middle": "jade/iris.png",
+            "lower": null,
+            "facing": 2
+          },
+          "back": null
+        },
+        {
+          "start_idx": 22,
+          "end_idx": 23,
+          "front": {
+            "upper": null,
+            "middle": "jade/iris.png",
+            "lower": null,
+            "facing": 2
+          },
+          "back": null
+        },
+        {
+          "start_idx": 23,
+          "end_idx": 24,
+          "front": {
+            "upper": null,
+            "middle": "jade/iris.png",
+            "lower": null,
+            "facing": 2
+          },
+          "back": null
+        },
+        {
+          "start_idx": 24,
+          "end_idx": 25,
+          "front": {
+            "upper": "jade/gate.png",
+            "middle": null,
+            "lower": "jade/gate.png",
+            "facing": 2
+          },
+          "back": {
+            "upper": "jade/gate.png",
+            "middle": null,
+            "lower": "jade/gate.png",
+            "facing": 5
+          }
+        },
+        {
+          "start_idx": 25,
+          "end_idx": 15,
+          "front": {
+            "upper": null,
+            "middle": "jade/iris.png",
+            "lower": null,
+            "facing": 2
+          },
+          "back": null
+        },
+        {
+          "start_idx": 15,
+          "end_idx": 14,
+          "front": {
+            "upper": null,
+            "middle": "jade/iris.png",
+            "lower": null,
+            "facing": 2
+          },
+          "back": null
+        },
+        {
+          "start_idx": 14,
+          "end_idx": 13,
+          "front": {
+            "upper": "jade/gate.png",
+            "middle": null,
+            "lower": "jade/gate.png",
+            "facing": 2
+          },
+          "back": {
+            "upper": "jade/gate.png",
+            "middle": null,
+            "lower": "jade/gate.png",
+            "facing": 1
+          }
+        },
+        {
+          "start_idx": 13,
+          "end_idx": 12,
+          "front": {
+            "upper": null,
+            "middle": "jade/iris.png",
+            "lower": null,
+            "facing": 2
+          },
+          "back": null
+        }
+      ],
+      "obstacles": [
+        {
+          "id": 0,
+          "edges": [
+            {
+              "start_idx": 26,
+              "end_idx": 27,
+              "front": {
+                "upper": null,
+                "middle": "jade/iris.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 27,
+              "end_idx": 28,
+              "front": {
+                "upper": null,
+                "middle": "jade/iris.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 28,
+              "end_idx": 29,
+              "front": {
+                "upper": null,
+                "middle": "jade/iris.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 29,
+              "end_idx": 26,
+              "front": {
+                "upper": null,
+                "middle": "jade/iris.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            }
+          ],
+          "bottom": 4,
+          "top": 8,
+          "side_texture": "jade/iris.png",
+          "top_texture": "jade/floor.png",
+          "bottom_texture": "jade/roof.png"
+        }
+      ],
+      "floor_height": 4,
+      "ceiling_height": 16,
+      "floor_texture": "jade/floor.png",
+      "ceiling_texture": "jade/roof.png",
+      "id": 2
+    },
+    {
+      "walls": [
+        {
+          "start_idx": 7,
+          "end_idx": 6,
+          "front": {
+            "upper": null,
+            "middle": "jade/lagoon.png",
+            "lower": null,
+            "facing": 3
+          },
+          "back": null
+        },
+        {
+          "start_idx": 6,
+          "end_idx": 5,
+          "front": {
+            "upper": "jade/gate.png",
+            "middle": null,
+            "lower": "jade/gate.png",
+            "facing": 3
+          },
+          "back": {
+            "upper": "jade/gate.png",
+            "middle": null,
+            "lower": "jade/gate.png",
+            "facing": 0
+          }
+        },
+        {
+          "start_idx": 5,
+          "end_idx": 4,
+          "front": {
+            "upper": null,
+            "middle": "jade/lagoon.png",
+            "lower": null,
+            "facing": 3
+          },
+          "back": null
+        },
+        {
+          "start_idx": 4,
+          "end_idx": 30,
+          "front": {
+            "upper": null,
+            "middle": "jade/lagoon.png",
+            "lower": null,
+            "facing": 3
+          },
+          "back": null
+        },
+        {
+          "start_idx": 30,
+          "end_idx": 31,
+          "front": {
+            "upper": "jade/gate.png",
+            "middle": null,
+            "lower": "jade/gate.png",
+            "facing": 3
+          },
+          "back": {
+            "upper": "jade/gate.png",
+            "middle": null,
+            "lower": "jade/gate.png",
+            "facing": 4
+          }
+        },
+        {
+          "start_idx": 31,
+          "end_idx": 32,
+          "front": {
+            "upper": null,
+            "middle": "jade/lagoon.png",
+            "lower": null,
+            "facing": 3
+          },
+          "back": null
+        },
+        {
+          "start_idx": 32,
+          "end_idx": 33,
+          "front": {
+            "upper": null,
+            "middle": "jade/lagoon.png",
+            "lower": null,
+            "facing": 3
+          },
+          "back": null
+        },
+        {
+          "start_idx": 33,
+          "end_idx": 34,
+          "front": {
+            "upper": "jade/gate.png",
+            "middle": null,
+            "lower": "jade/gate.png",
+            "facing": 3
+          },
+          "back": {
+            "upper": "jade/gate.png",
+            "middle": null,
+            "lower": "jade/gate.png",
+            "facing": 6
+          }
+        },
+        {
+          "start_idx": 34,
+          "end_idx": 35,
+          "front": {
+            "upper": null,
+            "middle": "jade/lagoon.png",
+            "lower": null,
+            "facing": 3
+          },
+          "back": null
+        },
+        {
+          "start_idx": 35,
+          "end_idx": 7,
+          "front": {
+            "upper": null,
+            "middle": "jade/lagoon.png",
+            "lower": null,
+            "facing": 3
+          },
+          "back": null
+        }
+      ],
+      "obstacles": [
+        {
+          "id": 0,
+          "edges": [
+            {
+              "start_idx": 36,
+              "end_idx": 37,
+              "front": {
+                "upper": null,
+                "middle": "jade/lagoon.png",
+                "lower": null,
+                "facing": 3
+              },
+              "back": null
+            },
+            {
+              "start_idx": 37,
+              "end_idx": 38,
+              "front": {
+                "upper": null,
+                "middle": "jade/lagoon.png",
+                "lower": null,
+                "facing": 3
+              },
+              "back": null
+            },
+            {
+              "start_idx": 38,
+              "end_idx": 39,
+              "front": {
+                "upper": null,
+                "middle": "jade/lagoon.png",
+                "lower": null,
+                "facing": 3
+              },
+              "back": null
+            },
+            {
+              "start_idx": 39,
+              "end_idx": 36,
+              "front": {
+                "upper": null,
+                "middle": "jade/lagoon.png",
+                "lower": null,
+                "facing": 3
+              },
+              "back": null
+            }
+          ],
+          "bottom": 8,
+          "top": 11,
+          "side_texture": "jade/lagoon.png",
+          "top_texture": "jade/floor.png",
+          "bottom_texture": "jade/roof.png"
+        }
+      ],
+      "floor_height": 2,
+      "ceiling_height": 14,
+      "floor_texture": "jade/floor.png",
+      "ceiling_texture": "jade/roof.png",
+      "id": 3
+    },
+    {
+      "walls": [
+        {
+          "start_idx": 4,
+          "end_idx": 17,
+          "front": {
+            "upper": null,
+            "middle": "jade/lagoon.png",
+            "lower": null,
+            "facing": 4
+          },
+          "back": null
+        },
+        {
+          "start_idx": 17,
+          "end_idx": 16,
+          "front": {
+            "upper": "jade/gate.png",
+            "middle": null,
+            "lower": "jade/gate.png",
+            "facing": 4
+          },
+          "back": {
+            "upper": "jade/gate.png",
+            "middle": null,
+            "lower": "jade/gate.png",
+            "facing": 1
+          }
+        },
+        {
+          "start_idx": 16,
+          "end_idx": 15,
+          "front": {
+            "upper": null,
+            "middle": "jade/lagoon.png",
+            "lower": null,
+            "facing": 4
+          },
+          "back": null
+        },
+        {
+          "start_idx": 15,
+          "end_idx": 40,
+          "front": {
+            "upper": null,
+            "middle": "jade/lagoon.png",
+            "lower": null,
+            "facing": 4
+          },
+          "back": null
+        },
+        {
+          "start_idx": 40,
+          "end_idx": 41,
+          "front": {
+            "upper": "jade/gate.png",
+            "middle": null,
+            "lower": "jade/gate.png",
+            "facing": 4
+          },
+          "back": {
+            "upper": "jade/gate.png",
+            "middle": null,
+            "lower": "jade/gate.png",
+            "facing": 5
+          }
+        },
+        {
+          "start_idx": 41,
+          "end_idx": 42,
+          "front": {
+            "upper": null,
+            "middle": "jade/lagoon.png",
+            "lower": null,
+            "facing": 4
+          },
+          "back": null
+        },
+        {
+          "start_idx": 42,
+          "end_idx": 43,
+          "front": {
+            "upper": null,
+            "middle": "jade/lagoon.png",
+            "lower": null,
+            "facing": 4
+          },
+          "back": null
+        },
+        {
+          "start_idx": 43,
+          "end_idx": 44,
+          "front": {
+            "upper": "jade/gate.png",
+            "middle": null,
+            "lower": "jade/gate.png",
+            "facing": 4
+          },
+          "back": {
+            "upper": "jade/gate.png",
+            "middle": null,
+            "lower": "jade/gate.png",
+            "facing": 7
+          }
+        },
+        {
+          "start_idx": 44,
+          "end_idx": 32,
+          "front": {
+            "upper": null,
+            "middle": "jade/lagoon.png",
+            "lower": null,
+            "facing": 4
+          },
+          "back": null
+        },
+        {
+          "start_idx": 32,
+          "end_idx": 31,
+          "front": {
+            "upper": null,
+            "middle": "jade/lagoon.png",
+            "lower": null,
+            "facing": 4
+          },
+          "back": null
+        },
+        {
+          "start_idx": 31,
+          "end_idx": 30,
+          "front": {
+            "upper": "jade/gate.png",
+            "middle": null,
+            "lower": "jade/gate.png",
+            "facing": 4
+          },
+          "back": {
+            "upper": "jade/gate.png",
+            "middle": null,
+            "lower": "jade/gate.png",
+            "facing": 3
+          }
+        },
+        {
+          "start_idx": 30,
+          "end_idx": 4,
+          "front": {
+            "upper": null,
+            "middle": "jade/lagoon.png",
+            "lower": null,
+            "facing": 4
+          },
+          "back": null
+        }
+      ],
+      "obstacles": [
+        {
+          "id": 0,
+          "edges": [
+            {
+              "start_idx": 45,
+              "end_idx": 46,
+              "front": {
+                "upper": null,
+                "middle": "jade/lagoon.png",
+                "lower": null,
+                "facing": 4
+              },
+              "back": null
+            },
+            {
+              "start_idx": 46,
+              "end_idx": 47,
+              "front": {
+                "upper": null,
+                "middle": "jade/lagoon.png",
+                "lower": null,
+                "facing": 4
+              },
+              "back": null
+            },
+            {
+              "start_idx": 47,
+              "end_idx": 48,
+              "front": {
+                "upper": null,
+                "middle": "jade/lagoon.png",
+                "lower": null,
+                "facing": 4
+              },
+              "back": null
+            },
+            {
+              "start_idx": 48,
+              "end_idx": 45,
+              "front": {
+                "upper": null,
+                "middle": "jade/lagoon.png",
+                "lower": null,
+                "facing": 4
+              },
+              "back": null
+            }
+          ],
+          "bottom": 0,
+          "top": 18,
+          "side_texture": "jade/lagoon.png",
+          "top_texture": "jade/floor.png",
+          "bottom_texture": "jade/roof.png"
+        },
+        {
+          "id": 1,
+          "edges": [
+            {
+              "start_idx": 49,
+              "end_idx": 50,
+              "front": {
+                "upper": null,
+                "middle": "jade/lagoon.png",
+                "lower": null,
+                "facing": 4
+              },
+              "back": null
+            },
+            {
+              "start_idx": 50,
+              "end_idx": 51,
+              "front": {
+                "upper": null,
+                "middle": "jade/lagoon.png",
+                "lower": null,
+                "facing": 4
+              },
+              "back": null
+            },
+            {
+              "start_idx": 51,
+              "end_idx": 52,
+              "front": {
+                "upper": null,
+                "middle": "jade/lagoon.png",
+                "lower": null,
+                "facing": 4
+              },
+              "back": null
+            },
+            {
+              "start_idx": 52,
+              "end_idx": 49,
+              "front": {
+                "upper": null,
+                "middle": "jade/lagoon.png",
+                "lower": null,
+                "facing": 4
+              },
+              "back": null
+            }
+          ],
+          "bottom": 0,
+          "top": 18,
+          "side_texture": "jade/lagoon.png",
+          "top_texture": "jade/floor.png",
+          "bottom_texture": "jade/roof.png"
+        },
+        {
+          "id": 2,
+          "edges": [
+            {
+              "start_idx": 53,
+              "end_idx": 54,
+              "front": {
+                "upper": null,
+                "middle": "jade/lagoon.png",
+                "lower": null,
+                "facing": 4
+              },
+              "back": null
+            },
+            {
+              "start_idx": 54,
+              "end_idx": 55,
+              "front": {
+                "upper": null,
+                "middle": "jade/lagoon.png",
+                "lower": null,
+                "facing": 4
+              },
+              "back": null
+            },
+            {
+              "start_idx": 55,
+              "end_idx": 56,
+              "front": {
+                "upper": null,
+                "middle": "jade/lagoon.png",
+                "lower": null,
+                "facing": 4
+              },
+              "back": null
+            },
+            {
+              "start_idx": 56,
+              "end_idx": 53,
+              "front": {
+                "upper": null,
+                "middle": "jade/lagoon.png",
+                "lower": null,
+                "facing": 4
+              },
+              "back": null
+            }
+          ],
+          "bottom": 0,
+          "top": 18,
+          "side_texture": "jade/lagoon.png",
+          "top_texture": "jade/floor.png",
+          "bottom_texture": "jade/roof.png"
+        },
+        {
+          "id": 3,
+          "edges": [
+            {
+              "start_idx": 57,
+              "end_idx": 58,
+              "front": {
+                "upper": null,
+                "middle": "jade/lagoon.png",
+                "lower": null,
+                "facing": 4
+              },
+              "back": null
+            },
+            {
+              "start_idx": 58,
+              "end_idx": 59,
+              "front": {
+                "upper": null,
+                "middle": "jade/lagoon.png",
+                "lower": null,
+                "facing": 4
+              },
+              "back": null
+            },
+            {
+              "start_idx": 59,
+              "end_idx": 60,
+              "front": {
+                "upper": null,
+                "middle": "jade/lagoon.png",
+                "lower": null,
+                "facing": 4
+              },
+              "back": null
+            },
+            {
+              "start_idx": 60,
+              "end_idx": 57,
+              "front": {
+                "upper": null,
+                "middle": "jade/lagoon.png",
+                "lower": null,
+                "facing": 4
+              },
+              "back": null
+            }
+          ],
+          "bottom": 0,
+          "top": 18,
+          "side_texture": "jade/lagoon.png",
+          "top_texture": "jade/floor.png",
+          "bottom_texture": "jade/roof.png"
+        }
+      ],
+      "floor_height": 0,
+      "ceiling_height": 18,
+      "floor_texture": "jade/floor.png",
+      "ceiling_texture": "jade/roof.png",
+      "id": 4
+    },
+    {
+      "walls": [
+        {
+          "start_idx": 15,
+          "end_idx": 25,
+          "front": {
+            "upper": null,
+            "middle": "jade/kiln.png",
+            "lower": null,
+            "facing": 5
+          },
+          "back": null
+        },
+        {
+          "start_idx": 25,
+          "end_idx": 24,
+          "front": {
+            "upper": "jade/gate.png",
+            "middle": null,
+            "lower": "jade/gate.png",
+            "facing": 5
+          },
+          "back": {
+            "upper": "jade/gate.png",
+            "middle": null,
+            "lower": "jade/gate.png",
+            "facing": 2
+          }
+        },
+        {
+          "start_idx": 24,
+          "end_idx": 23,
+          "front": {
+            "upper": null,
+            "middle": "jade/kiln.png",
+            "lower": null,
+            "facing": 5
+          },
+          "back": null
+        },
+        {
+          "start_idx": 23,
+          "end_idx": 61,
+          "front": {
+            "upper": null,
+            "middle": "jade/kiln.png",
+            "lower": null,
+            "facing": 5
+          },
+          "back": null
+        },
+        {
+          "start_idx": 61,
+          "end_idx": 62,
+          "front": {
+            "upper": null,
+            "middle": "jade/kiln.png",
+            "lower": null,
+            "facing": 5
+          },
+          "back": null
+        },
+        {
+          "start_idx": 62,
+          "end_idx": 63,
+          "front": {
+            "upper": "jade/gate.png",
+            "middle": null,
+            "lower": "jade/gate.png",
+            "facing": 5
+          },
+          "back": {
+            "upper": "jade/gate.png",
+            "middle": null,
+            "lower": "jade/gate.png",
+            "facing": 8
+          }
+        },
+        {
+          "start_idx": 63,
+          "end_idx": 42,
+          "front": {
+            "upper": null,
+            "middle": "jade/kiln.png",
+            "lower": null,
+            "facing": 5
+          },
+          "back": null
+        },
+        {
+          "start_idx": 42,
+          "end_idx": 41,
+          "front": {
+            "upper": null,
+            "middle": "jade/kiln.png",
+            "lower": null,
+            "facing": 5
+          },
+          "back": null
+        },
+        {
+          "start_idx": 41,
+          "end_idx": 40,
+          "front": {
+            "upper": "jade/gate.png",
+            "middle": null,
+            "lower": "jade/gate.png",
+            "facing": 5
+          },
+          "back": {
+            "upper": "jade/gate.png",
+            "middle": null,
+            "lower": "jade/gate.png",
+            "facing": 4
+          }
+        },
+        {
+          "start_idx": 40,
+          "end_idx": 15,
+          "front": {
+            "upper": null,
+            "middle": "jade/kiln.png",
+            "lower": null,
+            "facing": 5
+          },
+          "back": null
+        }
+      ],
+      "obstacles": [
+        {
+          "id": 0,
+          "edges": [
+            {
+              "start_idx": 64,
+              "end_idx": 65,
+              "front": {
+                "upper": null,
+                "middle": "jade/kiln.png",
+                "lower": null,
+                "facing": 5
+              },
+              "back": null
+            },
+            {
+              "start_idx": 65,
+              "end_idx": 66,
+              "front": {
+                "upper": null,
+                "middle": "jade/kiln.png",
+                "lower": null,
+                "facing": 5
+              },
+              "back": null
+            },
+            {
+              "start_idx": 66,
+              "end_idx": 67,
+              "front": {
+                "upper": null,
+                "middle": "jade/kiln.png",
+                "lower": null,
+                "facing": 5
+              },
+              "back": null
+            },
+            {
+              "start_idx": 67,
+              "end_idx": 64,
+              "front": {
+                "upper": null,
+                "middle": "jade/kiln.png",
+                "lower": null,
+                "facing": 5
+              },
+              "back": null
+            }
+          ],
+          "bottom": 8,
+          "top": 11,
+          "side_texture": "jade/kiln.png",
+          "top_texture": "jade/floor.png",
+          "bottom_texture": "jade/roof.png"
+        }
+      ],
+      "floor_height": 2,
+      "ceiling_height": 14,
+      "floor_texture": "jade/floor.png",
+      "ceiling_texture": "jade/roof.png",
+      "id": 5
+    },
+    {
+      "walls": [
+        {
+          "start_idx": 35,
+          "end_idx": 34,
+          "front": {
+            "upper": null,
+            "middle": "jade/lagoon.png",
+            "lower": null,
+            "facing": 6
+          },
+          "back": null
+        },
+        {
+          "start_idx": 34,
+          "end_idx": 33,
+          "front": {
+            "upper": "jade/gate.png",
+            "middle": null,
+            "lower": "jade/gate.png",
+            "facing": 6
+          },
+          "back": {
+            "upper": "jade/gate.png",
+            "middle": null,
+            "lower": "jade/gate.png",
+            "facing": 3
+          }
+        },
+        {
+          "start_idx": 33,
+          "end_idx": 32,
+          "front": {
+            "upper": null,
+            "middle": "jade/lagoon.png",
+            "lower": null,
+            "facing": 6
+          },
+          "back": null
+        },
+        {
+          "start_idx": 32,
+          "end_idx": 68,
+          "front": {
+            "upper": null,
+            "middle": "jade/lagoon.png",
+            "lower": null,
+            "facing": 6
+          },
+          "back": null
+        },
+        {
+          "start_idx": 68,
+          "end_idx": 69,
+          "front": {
+            "upper": "jade/gate.png",
+            "middle": null,
+            "lower": "jade/gate.png",
+            "facing": 6
+          },
+          "back": {
+            "upper": "jade/gate.png",
+            "middle": null,
+            "lower": "jade/gate.png",
+            "facing": 7
+          }
+        },
+        {
+          "start_idx": 69,
+          "end_idx": 70,
+          "front": {
+            "upper": null,
+            "middle": "jade/lagoon.png",
+            "lower": null,
+            "facing": 6
+          },
+          "back": null
+        },
+        {
+          "start_idx": 70,
+          "end_idx": 71,
+          "front": {
+            "upper": null,
+            "middle": "jade/lagoon.png",
+            "lower": null,
+            "facing": 6
+          },
+          "back": null
+        },
+        {
+          "start_idx": 71,
+          "end_idx": 35,
+          "front": {
+            "upper": null,
+            "middle": "jade/lagoon.png",
+            "lower": null,
+            "facing": 6
+          },
+          "back": null
+        }
+      ],
+      "obstacles": [
+        {
+          "id": 0,
+          "edges": [
+            {
+              "start_idx": 72,
+              "end_idx": 73,
+              "front": {
+                "upper": null,
+                "middle": "jade/lagoon.png",
+                "lower": null,
+                "facing": 6
+              },
+              "back": null
+            },
+            {
+              "start_idx": 73,
+              "end_idx": 74,
+              "front": {
+                "upper": null,
+                "middle": "jade/lagoon.png",
+                "lower": null,
+                "facing": 6
+              },
+              "back": null
+            },
+            {
+              "start_idx": 74,
+              "end_idx": 75,
+              "front": {
+                "upper": null,
+                "middle": "jade/lagoon.png",
+                "lower": null,
+                "facing": 6
+              },
+              "back": null
+            },
+            {
+              "start_idx": 75,
+              "end_idx": 72,
+              "front": {
+                "upper": null,
+                "middle": "jade/lagoon.png",
+                "lower": null,
+                "facing": 6
+              },
+              "back": null
+            }
+          ],
+          "bottom": 4,
+          "top": 8,
+          "side_texture": "jade/lagoon.png",
+          "top_texture": "jade/floor.png",
+          "bottom_texture": "jade/roof.png"
+        }
+      ],
+      "floor_height": 4,
+      "ceiling_height": 16,
+      "floor_texture": "jade/floor.png",
+      "ceiling_texture": "jade/roof.png",
+      "id": 6
+    },
+    {
+      "walls": [
+        {
+          "start_idx": 32,
+          "end_idx": 44,
+          "front": {
+            "upper": null,
+            "middle": "jade/kiln.png",
+            "lower": null,
+            "facing": 7
+          },
+          "back": null
+        },
+        {
+          "start_idx": 44,
+          "end_idx": 43,
+          "front": {
+            "upper": "jade/gate.png",
+            "middle": null,
+            "lower": "jade/gate.png",
+            "facing": 7
+          },
+          "back": {
+            "upper": "jade/gate.png",
+            "middle": null,
+            "lower": "jade/gate.png",
+            "facing": 4
+          }
+        },
+        {
+          "start_idx": 43,
+          "end_idx": 42,
+          "front": {
+            "upper": null,
+            "middle": "jade/kiln.png",
+            "lower": null,
+            "facing": 7
+          },
+          "back": null
+        },
+        {
+          "start_idx": 42,
+          "end_idx": 76,
+          "front": {
+            "upper": null,
+            "middle": "jade/kiln.png",
+            "lower": null,
+            "facing": 7
+          },
+          "back": null
+        },
+        {
+          "start_idx": 76,
+          "end_idx": 77,
+          "front": {
+            "upper": "jade/gate.png",
+            "middle": null,
+            "lower": "jade/gate.png",
+            "facing": 7
+          },
+          "back": {
+            "upper": "jade/gate.png",
+            "middle": null,
+            "lower": "jade/gate.png",
+            "facing": 8
+          }
+        },
+        {
+          "start_idx": 77,
+          "end_idx": 78,
+          "front": {
+            "upper": null,
+            "middle": "jade/kiln.png",
+            "lower": null,
+            "facing": 7
+          },
+          "back": null
+        },
+        {
+          "start_idx": 78,
+          "end_idx": 70,
+          "front": {
+            "upper": null,
+            "middle": "jade/kiln.png",
+            "lower": null,
+            "facing": 7
+          },
+          "back": null
+        },
+        {
+          "start_idx": 70,
+          "end_idx": 69,
+          "front": {
+            "upper": null,
+            "middle": "jade/kiln.png",
+            "lower": null,
+            "facing": 7
+          },
+          "back": null
+        },
+        {
+          "start_idx": 69,
+          "end_idx": 68,
+          "front": {
+            "upper": "jade/gate.png",
+            "middle": null,
+            "lower": "jade/gate.png",
+            "facing": 7
+          },
+          "back": {
+            "upper": "jade/gate.png",
+            "middle": null,
+            "lower": "jade/gate.png",
+            "facing": 6
+          }
+        },
+        {
+          "start_idx": 68,
+          "end_idx": 32,
+          "front": {
+            "upper": null,
+            "middle": "jade/kiln.png",
+            "lower": null,
+            "facing": 7
+          },
+          "back": null
+        }
+      ],
+      "obstacles": [
+        {
+          "id": 0,
+          "edges": [
+            {
+              "start_idx": 79,
+              "end_idx": 80,
+              "front": {
+                "upper": null,
+                "middle": "jade/kiln.png",
+                "lower": null,
+                "facing": 7
+              },
+              "back": null
+            },
+            {
+              "start_idx": 80,
+              "end_idx": 81,
+              "front": {
+                "upper": null,
+                "middle": "jade/kiln.png",
+                "lower": null,
+                "facing": 7
+              },
+              "back": null
+            },
+            {
+              "start_idx": 81,
+              "end_idx": 82,
+              "front": {
+                "upper": null,
+                "middle": "jade/kiln.png",
+                "lower": null,
+                "facing": 7
+              },
+              "back": null
+            },
+            {
+              "start_idx": 82,
+              "end_idx": 79,
+              "front": {
+                "upper": null,
+                "middle": "jade/kiln.png",
+                "lower": null,
+                "facing": 7
+              },
+              "back": null
+            }
+          ],
+          "bottom": 8,
+          "top": 11,
+          "side_texture": "jade/kiln.png",
+          "top_texture": "jade/floor.png",
+          "bottom_texture": "jade/roof.png"
+        }
+      ],
+      "floor_height": 2,
+      "ceiling_height": 14,
+      "floor_texture": "jade/floor.png",
+      "ceiling_texture": "jade/roof.png",
+      "id": 7
+    },
+    {
+      "walls": [
+        {
+          "start_idx": 42,
+          "end_idx": 63,
+          "front": {
+            "upper": null,
+            "middle": "jade/kiln.png",
+            "lower": null,
+            "facing": 8
+          },
+          "back": null
+        },
+        {
+          "start_idx": 63,
+          "end_idx": 62,
+          "front": {
+            "upper": "jade/gate.png",
+            "middle": null,
+            "lower": "jade/gate.png",
+            "facing": 8
+          },
+          "back": {
+            "upper": "jade/gate.png",
+            "middle": null,
+            "lower": "jade/gate.png",
+            "facing": 5
+          }
+        },
+        {
+          "start_idx": 62,
+          "end_idx": 61,
+          "front": {
+            "upper": null,
+            "middle": "jade/kiln.png",
+            "lower": null,
+            "facing": 8
+          },
+          "back": null
+        },
+        {
+          "start_idx": 61,
+          "end_idx": 83,
+          "front": {
+            "upper": null,
+            "middle": "jade/kiln.png",
+            "lower": null,
+            "facing": 8
+          },
+          "back": null
+        },
+        {
+          "start_idx": 83,
+          "end_idx": 78,
+          "front": {
+            "upper": null,
+            "middle": "jade/kiln.png",
+            "lower": null,
+            "facing": 8
+          },
+          "back": null
+        },
+        {
+          "start_idx": 78,
+          "end_idx": 77,
+          "front": {
+            "upper": null,
+            "middle": "jade/kiln.png",
+            "lower": null,
+            "facing": 8
+          },
+          "back": null
+        },
+        {
+          "start_idx": 77,
+          "end_idx": 76,
+          "front": {
+            "upper": "jade/gate.png",
+            "middle": null,
+            "lower": "jade/gate.png",
+            "facing": 8
+          },
+          "back": {
+            "upper": "jade/gate.png",
+            "middle": null,
+            "lower": "jade/gate.png",
+            "facing": 7
+          }
+        },
+        {
+          "start_idx": 76,
+          "end_idx": 42,
+          "front": {
+            "upper": null,
+            "middle": "jade/kiln.png",
+            "lower": null,
+            "facing": 8
+          },
+          "back": null
+        }
+      ],
+      "obstacles": [
+        {
+          "id": 0,
+          "edges": [
+            {
+              "start_idx": 84,
+              "end_idx": 85,
+              "front": {
+                "upper": null,
+                "middle": "jade/kiln.png",
+                "lower": null,
+                "facing": 8
+              },
+              "back": null
+            },
+            {
+              "start_idx": 85,
+              "end_idx": 86,
+              "front": {
+                "upper": null,
+                "middle": "jade/kiln.png",
+                "lower": null,
+                "facing": 8
+              },
+              "back": null
+            },
+            {
+              "start_idx": 86,
+              "end_idx": 87,
+              "front": {
+                "upper": null,
+                "middle": "jade/kiln.png",
+                "lower": null,
+                "facing": 8
+              },
+              "back": null
+            },
+            {
+              "start_idx": 87,
+              "end_idx": 84,
+              "front": {
+                "upper": null,
+                "middle": "jade/kiln.png",
+                "lower": null,
+                "facing": 8
+              },
+              "back": null
+            }
+          ],
+          "bottom": 4,
+          "top": 8,
+          "side_texture": "jade/kiln.png",
+          "top_texture": "jade/floor.png",
+          "bottom_texture": "jade/roof.png"
+        }
+      ],
+      "floor_height": 4,
+      "ceiling_height": 16,
+      "floor_texture": "jade/floor.png",
+      "ceiling_texture": "jade/roof.png",
+      "id": 8
+    }
+  ]
+}

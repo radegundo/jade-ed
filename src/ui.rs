@@ -1,12 +1,215 @@
 use crate::map::{Map, SideDefTextures};
 use crate::mode::{EditorMode, ModeState};
-use crate::save::{SaveState, map_path};
-use crate::textures::{TextureCatalog, ThumbnailCache, load_repeat};
+use crate::save::{Action, MAPS_DIR, SaveState, map_path};
+use crate::textures::{ORIGINALS, TextureCatalog, ThumbnailCache, load_repeat};
 use crate::tools::{EditorTool, Selection, ToolState};
 use bevy::prelude::*;
 use bevy_egui::{EguiContexts, EguiGlobalSettings, EguiPlugin, EguiPrimaryContextPass, egui};
 
 pub struct UiPlugin;
+
+pub fn canvas_keys(input: Option<Res<bevy_egui::input::EguiWantsInput>>) -> bool {
+    !input.is_some_and(|i| i.wants_any_keyboard_input())
+}
+
+const SCENES: [(&str, &str, egui::Color32); 3] = [
+    (
+        "atrium",
+        "Atrium · Teal loop",
+        egui::Color32::from_rgb(47, 201, 177),
+    ),
+    (
+        "foundry",
+        "Foundry · Orange zigzag",
+        egui::Color32::from_rgb(247, 147, 63),
+    ),
+    (
+        "tidal",
+        "Tidal · Blue forked docks",
+        egui::Color32::from_rgb(78, 162, 255),
+    ),
+];
+
+fn choose_map(ui: &mut egui::Ui, state: &mut SaveState, name: &str) {
+    name.clone_into(&mut state.map_name);
+    state.confirm = None;
+    state.overwrite = None;
+    state.pending = Some(Action::Load);
+    ui.close();
+}
+
+fn map_menu(ui: &mut egui::Ui, state: &mut SaveState) {
+    ui.menu_button(egui::RichText::new("Open map").strong(), |ui| {
+        ui.set_min_width(210.0);
+        ui.small("JADE ORIGINALS");
+        for (name, title, color) in SCENES {
+            ui.horizontal(|ui| {
+                let (rect, _) = ui.allocate_exact_size(egui::vec2(5.0, 18.0), egui::Sense::hover());
+                ui.painter().rect_filled(rect, 2.0, color);
+                if ui.button(title).clicked() {
+                    choose_map(ui, state, name);
+                }
+            });
+        }
+        ui.separator();
+        if ui.button("Test · Practice map").clicked() {
+            choose_map(ui, state, "test");
+        }
+        ui.separator();
+        ui.small("SAVED MAPS");
+        let Ok(entries) = std::fs::read_dir(MAPS_DIR) else {
+            ui.label("Map folder unavailable");
+            return;
+        };
+        let mut names = Vec::new();
+        for entry in entries.flatten() {
+            let path = entry.path();
+            if let Some(name) = path.file_stem().and_then(|s| s.to_str())
+                && name != "test"
+                && !SCENES.iter().any(|scene| scene.0 == name)
+                && path == std::path::Path::new(&map_path(name))
+                && path.is_file()
+            {
+                names.push(name.to_owned());
+            }
+        }
+        names.sort();
+        if names.is_empty() {
+            ui.weak("No other maps yet");
+        }
+        egui::ScrollArea::vertical()
+            .max_height(160.0)
+            .show(ui, |ui| {
+                for name in names {
+                    if ui.button(name.as_str()).clicked() {
+                        choose_map(ui, state, &name);
+                    }
+                }
+            });
+    });
+}
+
+fn height_field(ui: &mut egui::Ui, label: &str, value: &mut f32) -> egui::Response {
+    ui.label(label);
+    let response = ui.add(
+        egui::DragValue::new(value)
+            .speed(0.25)
+            .update_while_editing(false),
+    );
+    // egui checks focus loss again next frame. Don't let a cancelled draft commit then.
+    if response.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Escape)) {
+        ui.data_mut(|d| d.remove::<String>(response.id));
+    }
+    response
+}
+
+fn edit_heights(ui: &mut egui::Ui, labels: [&str; 2], low: f32, high: f32) -> Option<(f32, f32)> {
+    let mut bounds = (low, high);
+    ui.horizontal_wrapped(|ui| {
+        height_field(ui, labels[0], &mut bounds.0);
+        height_field(ui, labels[1], &mut bounds.1);
+    });
+    valid_change((low, high), bounds)
+}
+
+fn valid_change(old: (f32, f32), new: (f32, f32)) -> Option<(f32, f32)> {
+    (new != old && new.0.is_finite() && new.1.is_finite() && new.0 < new.1).then_some(new)
+}
+
+fn document_bar(ui: &mut egui::Ui, state: &mut SaveState, map: &Map) {
+    ui.horizontal_wrapped(|ui| {
+        if ui
+            .add_enabled(state.can_undo(), egui::Button::new("Undo"))
+            .on_hover_text("Ctrl+Z")
+            .clicked()
+        {
+            state.pending = Some(Action::Undo);
+        }
+        if ui
+            .add_enabled(state.can_redo(), egui::Button::new("Redo"))
+            .on_hover_text("Ctrl+Shift+Z / Ctrl+Y")
+            .clicked()
+        {
+            state.pending = Some(Action::Redo);
+        }
+        if state.dirty(map) {
+            ui.colored_label(egui::Color32::GOLD, "Unsaved changes");
+        } else {
+            ui.label("No changes");
+        }
+        ui.small(format!(
+            "{} sectors · {} vertices",
+            map.sectors.len(),
+            map.vertices.len()
+        ));
+    });
+    ui.horizontal_wrapped(|ui| {
+        map_menu(ui, state);
+        ui.label("Map name:");
+        if ui
+            .add(
+                egui::TextEdit::singleline(&mut state.map_name)
+                    .hint_text("unnamed")
+                    .desired_width(120.0),
+            )
+            .changed()
+        {
+            state.confirm = None;
+            state.overwrite = None;
+        }
+        if ui.button("Save").on_hover_text("Ctrl+S / Alt+S").clicked() {
+            state.pending = Some(Action::Save);
+        }
+        if ui.button("Load").on_hover_text("Ctrl+L").clicked() {
+            state.pending = Some(Action::Load);
+        }
+    });
+    ui.small(map_path(&state.map_name));
+    if let Some(path) = &state.confirm {
+        ui.colored_label(
+            egui::Color32::GOLD,
+            format!("Discard edits and history to load {path}?"),
+        );
+        ui.horizontal(|ui| {
+            if ui.button("Keep editing").clicked() {
+                state.confirm = None;
+            }
+            if ui.button("Discard and load").clicked() {
+                state.pending = Some(Action::DiscardAndLoad);
+            }
+        });
+    }
+    if let Some(path) = &state.overwrite {
+        ui.separator();
+        ui.colored_label(egui::Color32::GOLD, "Replace existing file?");
+        ui.label(path.as_str());
+        ui.horizontal_wrapped(|ui| {
+            if ui.button("Cancel").clicked() {
+                state.overwrite = None;
+            }
+            if ui.button("Replace").clicked() {
+                state.pending = Some(Action::Overwrite);
+            }
+        });
+        ui.separator();
+    }
+    if state.warnings.is_empty() {
+        ui.small("Jade · geometry, spawn and clearance checks passed");
+    } else {
+        ui.colored_label(
+            egui::Color32::GOLD,
+            format!("Jade · {} issues", state.warnings.len()),
+        );
+        egui::ScrollArea::vertical()
+            .max_height(90.0)
+            .show(ui, |ui| {
+                for warning in &state.warnings {
+                    ui.label(warning);
+                }
+            });
+    }
+    ui.separator();
+}
 
 impl Plugin for UiPlugin {
     fn build(&self, app: &mut App) {
@@ -229,6 +432,7 @@ fn editor_ui(
     };
 
     egui::Window::new("Jade-ed").show(ctx, |ui| {
+        document_bar(ui,&mut save_state,&map);
         let mode_label = match mode.mode {
             EditorMode::View3D => "3D View (Tab for 2D)",
             EditorMode::Edit2D => "2D Edit (Tab for 3D)",
@@ -236,7 +440,7 @@ fn editor_ui(
         ui.label(mode_label);
         ui.separator();
 
-        ui.horizontal(|ui| {
+        ui.horizontal_wrapped(|ui| {
             ui.label("Tool:");
             ui.radio_value(&mut tool_state.tool, EditorTool::Select, "Select");
             ui.radio_value(&mut tool_state.tool, EditorTool::DrawSector, "Draw Sector");
@@ -269,21 +473,12 @@ fn editor_ui(
         if let Some(idx) = selection.sector && idx < map.sectors.len() {
             let id = map.sectors[idx].id;
             ui.label(format!("Sector {id} heights"));
-            let s = &mut map.sectors[idx];
-            ui.horizontal(|ui| {
-                ui.label("Floor:");
-                ui.add(egui::DragValue::new(&mut s.floor_height).speed(0.25));
-            });
-            ui.horizontal(|ui| {
-                ui.label("Ceiling:");
-                ui.add(egui::DragValue::new(&mut s.ceiling_height).speed(0.25));
-            });
-            // Keep floor <= ceiling after direct numeric edits.
-            if s.floor_height > s.ceiling_height {
-                s.floor_height = s.ceiling_height;
-            }
-            if s.ceiling_height < s.floor_height {
-                s.ceiling_height = s.floor_height;
+            let s = &map.sectors[idx];
+            if let Some(bounds) = ui.push_id(("s", id), |ui| {
+                edit_heights(ui, ["Floor:", "Ceiling:"], s.floor_height, s.ceiling_height)
+            }).inner {
+                let target = &mut map.sectors[idx];
+                (target.floor_height, target.ceiling_height) = bounds;
             }
         }
         if
@@ -292,20 +487,12 @@ fn editor_ui(
             let Some(oi) = map.sectors[si].obstacles.iter().position(|o| o.id == oid)
         {
             ui.label(format!("Obstacle {oid} heights"));
-            let o = &mut map.sectors[si].obstacles[oi];
-            ui.horizontal(|ui| {
-                ui.label("Bottom:");
-                ui.add(egui::DragValue::new(&mut o.bottom).speed(0.25));
-            });
-            ui.horizontal(|ui| {
-                ui.label("Top:");
-                ui.add(egui::DragValue::new(&mut o.top).speed(0.25));
-            });
-            if o.bottom > o.top {
-                o.bottom = o.top;
-            }
-            if o.top < o.bottom {
-                o.top = o.bottom;
+            let o = &map.sectors[si].obstacles[oi];
+            if let Some(bounds) = ui.push_id(("o", sid, oid), |ui| {
+                edit_heights(ui, ["Bottom:", "Top:"], o.bottom, o.top)
+            }).inner {
+                let target = &mut map.sectors[si].obstacles[oi];
+                (target.bottom, target.top) = bounds;
             }
         }
         if
@@ -343,25 +530,6 @@ fn editor_ui(
             ui.colored_label(egui::Color32::LIGHT_BLUE, message);
         }
 
-        ui.horizontal(|ui| {
-            ui.label("Map name:");
-            ui.add(
-                egui::TextEdit::singleline(&mut save_state.map_name)
-                    .hint_text("unnamed")
-                    .desired_width(120.0),
-            );
-            if ui.button("Save").clicked() {
-                save_state.save_pending = true;
-            }
-            if ui.button("Load").clicked() {
-                save_state.load_pending = true;
-            }
-        });
-        ui.label(
-            egui::RichText::new(map_path(&save_state.map_name))
-                .small()
-                .color(egui::Color32::GRAY),
-        );
     });
 
     texture_browser_ui(
@@ -381,7 +549,7 @@ fn editor_ui(
 
 fn texture_browser_ui(
     ctx: &egui::Context,
-    map: &mut Map,
+    map: &mut ResMut<Map>,
     selection: &Selection,
     tool_state: &mut ToolState,
     asset_server: &AssetServer,
@@ -391,6 +559,10 @@ fn texture_browser_ui(
     browser: &mut TextureBrowserState,
 ) {
     egui::Window::new("Textures")
+        .default_pos(egui::pos2(
+            (ctx.content_rect().right() - 390.0).max(0.0),
+            16.0,
+        ))
         .default_width(360.0)
         .show(ctx, |ui| {
             let uv = egui::Rect::from_min_max(egui::Pos2::ZERO, egui::Pos2::new(1.0, 1.0));
@@ -429,6 +601,18 @@ fn texture_browser_ui(
             ui.separator();
 
             // ── Browser controls ────────────────────────────────
+            if let Some(originals) = catalog.category_paths(ORIGINALS)
+                && ui
+                    .selectable_label(
+                        browser.category.as_deref() == Some(ORIGINALS),
+                        egui::RichText::new(format!("{ORIGINALS} · {} materials", originals.len()))
+                            .strong(),
+                    )
+                    .clicked()
+            {
+                browser.category = Some(ORIGINALS.into());
+                browser.filter.clear();
+            }
             egui::ComboBox::from_id_salt("tex_category")
                 .selected_text(
                     browser
@@ -502,6 +686,13 @@ fn texture_browser_ui(
                                         egui::Color32::from_gray(35),
                                     );
                                 }
+                                response.widget_info(|| {
+                                    egui::WidgetInfo::labeled(
+                                        egui::WidgetType::Button,
+                                        ui.is_enabled(),
+                                        path.as_str(),
+                                    )
+                                });
                                 response.clone().on_hover_text(path.as_str());
                                 if response.clicked() {
                                     pending = Some(path.to_string());
@@ -532,6 +723,91 @@ fn texture_browser_ui(
 mod tests {
     use super::*;
     use crate::map::MapAssets;
+
+    #[test]
+    fn height_edits_preserve_the_other_bound_and_reject_invalid_pairs() {
+        let old = (10.0, 20.0);
+        for value in [f32::NAN, f32::INFINITY, f32::NEG_INFINITY] {
+            assert_eq!(valid_change(old, (value, 20.0)), None);
+            assert_eq!(valid_change(old, (10.0, value)), None);
+        }
+        for pair in [old, (10.0, 2.0), (10.0, 10.0), (25.0, 20.0), (20.0, 20.0)] {
+            assert_eq!(valid_change(old, pair), None);
+        }
+        for pair in [(10.0, 25.0), (15.0, 20.0)] {
+            assert_eq!(valid_change(old, pair), Some(pair));
+        }
+    }
+
+    #[test]
+    fn typing_ceiling_commits_once_on_enter_or_blur_and_never_on_escape() {
+        use egui::{Event, Key, PointerButton, Pos2, RawInput};
+        for finish in [Some(Key::Enter), None, Some(Key::Escape)] {
+            let ctx = egui::Context::default();
+            let mut pos = Pos2::ZERO;
+            let mut bounds = (10.0, 20.0);
+            let mut changes = Vec::new();
+            for frame in 0..10 {
+                let events = match frame {
+                    1 | 2 => vec![
+                        Event::PointerMoved(pos),
+                        Event::PointerButton {
+                            pos,
+                            button: PointerButton::Primary,
+                            pressed: frame == 1,
+                            modifiers: default(),
+                        },
+                    ],
+                    4 => vec![Event::Text("2".into())],
+                    5 => vec![Event::Text("5".into())],
+                    6 => match finish {
+                        Some(key) => vec![Event::Key {
+                            key,
+                            physical_key: None,
+                            pressed: true,
+                            repeat: false,
+                            modifiers: default(),
+                        }],
+                        None => vec![Event::PointerButton {
+                            pos: egui::pos2(200.0, 200.0),
+                            button: PointerButton::Primary,
+                            pressed: true,
+                            modifiers: default(),
+                        }],
+                    },
+                    7 if finish.is_none() => vec![Event::PointerButton {
+                        pos: egui::pos2(200.0, 200.0),
+                        button: PointerButton::Primary,
+                        pressed: false,
+                        modifiers: default(),
+                    }],
+                    _ => vec![],
+                };
+                let _ = ctx.run_ui(
+                    RawInput {
+                        events,
+                        ..default()
+                    },
+                    |ui| {
+                        let mut high = bounds.1;
+                        pos = height_field(ui, "Ceiling:", &mut high).rect.center();
+                        if let Some(pair) = valid_change(bounds, (bounds.0, high)) {
+                            bounds = pair;
+                            changes.push(pair);
+                        }
+                    },
+                );
+                if frame < 6 {
+                    assert_eq!(bounds, (10.0, 20.0));
+                }
+            }
+            if finish == Some(Key::Escape) {
+                assert!(changes.is_empty());
+            } else {
+                assert_eq!(changes, [(10.0, 25.0)]);
+            }
+        }
+    }
 
     fn assets() -> MapAssets {
         MapAssets {

@@ -96,10 +96,10 @@ impl Plugin for ToolsPlugin {
             .add_systems(
                 Update,
                 (
-                    draw_sector_tool.run_if(
+                    draw_sector_tool.run_if(crate::ui::canvas_keys).run_if(
                         tool_is(EditorTool::DrawSector).and_then(in_mode(EditorMode::Edit2D)),
                     ),
-                    draw_wall_tool.run_if(
+                    draw_wall_tool.run_if(crate::ui::canvas_keys).run_if(
                         tool_is(EditorTool::DrawWall).and_then(in_mode(EditorMode::Edit2D)),
                     ),
                     obstacle_stamp_tool.run_if(
@@ -114,8 +114,8 @@ impl Plugin for ToolsPlugin {
                     sync_wall_handles,
                     move_dragged_obstacles,
                     select_click.run_if(tool_is(EditorTool::Select)),
-                    delete_selected,
-                    nudge_selected_height,
+                    delete_selected.run_if(crate::ui::canvas_keys),
+                    nudge_selected_height.run_if(crate::ui::canvas_keys),
                     draw_tool_gizmos,
                 )
                     .run_if(in_mode(EditorMode::Edit2D)),
@@ -759,6 +759,44 @@ fn draw_tool_gizmos(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn focused_input_keeps_backspace_out_of_geometry() {
+        use bevy_egui::{
+            EguiContext, egui,
+            input::{EguiWantsInput, write_egui_wants_input_system},
+        };
+        let mut app = App::new();
+        let mut context = EguiContext::default();
+        context.get_mut().begin_pass(default());
+        let id = egui::Id::new("map name");
+        context.get_mut().memory_mut(|m| m.request_focus(id));
+        let entity = app.world_mut().spawn(context).id();
+        let mut keys = ButtonInput::default();
+        keys.press(KeyCode::Backspace);
+        app.init_resource::<EguiWantsInput>()
+            .init_resource::<ToolState>()
+            .insert_resource(keys)
+            .insert_resource(Selection {
+                sector: Some(0),
+                ..default()
+            })
+            .insert_resource(Map {
+                sectors: vec![default()],
+                ..default()
+            })
+            .add_systems(PreUpdate, write_egui_wants_input_system)
+            .add_systems(Update, delete_selected.run_if(crate::ui::canvas_keys));
+        app.update();
+        assert_eq!(app.world().resource::<Map>().sectors.len(), 1);
+        app.world_mut()
+            .get_mut::<EguiContext>(entity)
+            .unwrap()
+            .get_mut()
+            .memory_mut(|m| m.surrender_focus(id));
+        app.update();
+        assert!(app.world().resource::<Map>().sectors.is_empty());
+    }
 
     #[test]
     fn wall_handle_aligns_with_wall_direction() {

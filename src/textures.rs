@@ -1,6 +1,6 @@
 //! Texture catalog + thumbnail infrastructure.
 //!
-//! Scans `assets/TEXTURES` for paintable textures, provides a single Repeat-sampler
+//! Scans `assets/jade` and `assets/TEXTURES` for paintable textures, provides a single Repeat-sampler
 //! loader for tiling, and manages a bounded LRU cache of egui thumbnails so the
 //! texture browser can lazily preview thousands of textures without loading them
 //! all into GPU memory at once.
@@ -16,6 +16,8 @@ use std::collections::{HashMap, HashSet, VecDeque};
 
 /// Folder (relative to the crate root) containing the texture pack.
 pub const TEXTURES_DIR: &str = "assets/TEXTURES";
+
+pub const ORIGINALS: &str = "Jade originals";
 
 /// Upper bound on the number of thumbnails uploaded to egui at once.
 const THUMB_CAP: usize = 256;
@@ -39,41 +41,44 @@ impl TextureCatalog {
     }
 }
 
-/// One-time scan of `assets/TEXTURES`: every subdirectory becomes a category.
+/// Keep the original materials first, then the legacy pack in alphabetical order.
 fn scan_texture_catalog() -> TextureCatalog {
     const EXTS: [&str; 6] = ["jpg", "jpeg", "png", "webp", "gif", "bmp"];
-    let mut categories = Vec::new();
-    let mut paths = Vec::new();
-
-    let Ok(entries) = std::fs::read_dir(TEXTURES_DIR) else {
-        return TextureCatalog::default();
-    };
-    let mut dirs: Vec<String> = entries
-        .filter_map(|e| e.ok())
-        .filter(|e| e.file_type().map(|t| t.is_dir()).unwrap_or(false))
-        .map(|e| e.file_name().to_string_lossy().into_owned())
-        .collect();
-    dirs.sort();
-
-    for dir in dirs {
+    let mut catalog = TextureCatalog::default();
+    let mut add_category = |label: String, folder: &str, extensions: &[&str]| {
         let mut files = Vec::new();
-        if let Ok(entries) = std::fs::read_dir(format!("{TEXTURES_DIR}/{dir}")) {
-            for e in entries.filter_map(|e| e.ok()) {
-                let name = e.file_name().to_string_lossy().into_owned();
-                let ext = name.rsplit('.').next().unwrap_or("").to_ascii_lowercase();
-                if EXTS.contains(&ext.as_str()) {
-                    files.push(format!("TEXTURES/{dir}/{name}"));
+        if let Ok(entries) = std::fs::read_dir(format!("assets/{folder}")) {
+            for entry in entries.flatten() {
+                let path = entry.path();
+                if path.is_file()
+                    && let Some(ext) = path.extension().and_then(|e| e.to_str())
+                    && extensions.iter().any(|e| ext.eq_ignore_ascii_case(e))
+                    && let Some(name) = entry.file_name().to_str()
+                {
+                    files.push(format!("{folder}/{name}"));
                 }
             }
         }
         files.sort();
         if !files.is_empty() {
-            categories.push(dir);
-            paths.push(files);
+            catalog.categories.push(label);
+            catalog.paths.push(files);
+        }
+    };
+    add_category(ORIGINALS.into(), "jade", &["png"]);
+    if let Ok(entries) = std::fs::read_dir(TEXTURES_DIR) {
+        let mut dirs: Vec<_> = entries
+            .flatten()
+            .filter(|e| e.file_type().is_ok_and(|t| t.is_dir()))
+            .filter_map(|e| e.file_name().into_string().ok())
+            .collect();
+        dirs.sort();
+        for dir in dirs {
+            let folder = format!("TEXTURES/{dir}");
+            add_category(dir, &folder, &EXTS);
         }
     }
-
-    TextureCatalog { categories, paths }
+    catalog
 }
 
 //------------------------------LOADING-------------------------------
@@ -256,6 +261,10 @@ mod tests {
                 paths.windows(2).all(|w| w[0] < w[1]),
                 "category {cat} not sorted"
             );
+            if cat == ORIGINALS {
+                assert!(paths.iter().all(|p| p.starts_with("jade/") && p.to_ascii_lowercase().ends_with(".png")));
+                continue;
+            }
             for p in paths {
                 assert!(
                     p.starts_with(&format!("TEXTURES/{cat}/")),
@@ -269,9 +278,57 @@ mod tests {
     fn catalog_categories_are_sorted() {
         let catalog = scan_texture_catalog();
         assert!(
-            catalog.categories.windows(2).all(|w| w[0] < w[1]),
+            catalog
+                .categories
+                .iter()
+                .filter(|c| *c != ORIGINALS)
+                .is_sorted_by(|a, b| a < b),
             "categories must be sorted"
         );
+    }
+
+    #[test]
+    fn originals_lead_the_browser_without_hiding_legacy_materials() {
+        let catalog = scan_texture_catalog();
+        // A legacy-only fixture must remain usable without the original pack.
+        let mut originals: Vec<_> = std::fs::read_dir("assets/jade")
+            .into_iter()
+            .flatten()
+            .flatten()
+            .map(|entry| entry.path())
+            .filter(|path| {
+                path.is_file()
+                    && path
+                        .extension()
+                        .and_then(|ext| ext.to_str())
+                        .is_some_and(|ext| ext.eq_ignore_ascii_case("png"))
+            })
+            .map(|path| {
+                path.strip_prefix("assets")
+                    .unwrap()
+                    .to_string_lossy()
+                    .replace('\\', "/")
+            })
+            .collect();
+        originals.sort();
+        if originals.is_empty() {
+            assert!(catalog.category_paths(ORIGINALS).is_none());
+        } else {
+            assert_eq!(
+                catalog.categories.first().map(String::as_str),
+                Some(ORIGINALS)
+            );
+            assert_eq!(catalog.category_paths(ORIGINALS), Some(&originals));
+        }
+        if std::path::Path::new("assets/TEXTURES/BAMBOO/BAM70001.jpg").is_file() {
+            assert!(
+                catalog
+                    .category_paths("BAMBOO")
+                    .unwrap()
+                    .iter()
+                    .any(|p| p == "TEXTURES/BAMBOO/BAM70001.jpg")
+            );
+        }
     }
 
     #[test]

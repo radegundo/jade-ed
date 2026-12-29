@@ -21,7 +21,9 @@ impl Plugin for CameraPlugin {
     fn build(&self, app: &mut App) {
         app.add_systems(
             Update,
-            control_fly_camera.run_if(in_mode(EditorMode::View3D)),
+            control_fly_camera
+                .run_if(crate::ui::canvas_keys)
+                .run_if(in_mode(EditorMode::View3D)),
         );
     }
 }
@@ -105,7 +107,16 @@ fn control_fly_camera(
     if keys.pressed(KeyCode::KeyW) {
         movement += forward;
     }
-    if keys.pressed(KeyCode::KeyS) {
+    if keys.pressed(KeyCode::KeyS)
+        && !keys.any_pressed([
+            KeyCode::ControlLeft,
+            KeyCode::ControlRight,
+            KeyCode::SuperLeft,
+            KeyCode::SuperRight,
+            KeyCode::AltLeft,
+            KeyCode::AltRight,
+        ])
+    {
         movement -= forward;
     }
     if keys.pressed(KeyCode::KeyA) {

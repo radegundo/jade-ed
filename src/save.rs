@@ -18,29 +18,61 @@ use crate::textures::load_repeat;
 //------------------------------MAP SAVE PLUGIN----------------------
 
 mod validation;
+pub(crate) use validation::SPAWN;
+mod history;
+use crate::height_handles::ObstacleDrag;
+use crate::picking::{
+    drag::{BeingDragged, DragState},
+    visuals::Selected,
+};
+use crate::tools::{ObstacleStamp, SectorDraft, Selection, ToolState, WallDraft};
+use history::History;
 pub struct SavePlugin;
 
 impl Plugin for SavePlugin {
     fn build(&self, app: &mut App) {
         app.init_resource::<SaveState>();
-        app.add_systems(Update, (save_map_system, load_map_system));
+        app.add_systems(PostStartup, initialize);
+        app.add_systems(Update, shortcuts.run_if(crate::ui::canvas_keys));
+        // Include changes made by egui as well as Update and release-time snapping.
+        app.add_systems(Last, (settle_document, reset_interaction).chain());
     }
 }
 
 //-------------------------------SAVE STATE---------------------------
 
-/// The map being worked on and any pending save/load request. The egui toolbar
-/// and the keyboard shortcuts only *flag* an operation here; the actual file
-/// I/O happens in the `Update` systems so loading can swap the `Map` resource
-/// through deferred `Commands` instead of mid-frame.
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub enum Action {
+    Undo,
+    Redo,
+    Save,
+    Load,
+    DiscardAndLoad,
+    Overwrite,
+}
+
 #[derive(Resource, Default)]
 pub struct SaveState {
-    /// Name of the current map; becomes `assets/maps/<name>.json`.
     pub map_name: String,
-    /// Set by the UI/keyboard to request a save on the next frame.
-    pub save_pending: bool,
-    /// Set by the UI/keyboard to request a load on the next frame.
-    pub load_pending: bool,
+    pub pending: Option<Action>,
+    pub confirm: Option<String>,
+    pub overwrite: Option<String>,
+    current_path: Option<String>,
+    history: Option<History<Map>>,
+    reset: bool,
+    pub warnings: Vec<String>,
+}
+
+impl SaveState {
+    pub fn dirty(&self, map: &Map) -> bool {
+        self.history.as_ref().is_some_and(|h| h.dirty(map))
+    }
+    pub fn can_undo(&self) -> bool {
+        self.history.as_ref().is_some_and(History::can_undo)
+    }
+    pub fn can_redo(&self) -> bool {
+        self.history.as_ref().is_some_and(History::can_redo)
+    }
 }
 
 //------------------------------FILES / PATHS-------------------------
@@ -296,52 +328,128 @@ pub fn load_map_from_file(path: &str, server: &AssetServer) -> Result<Map, Strin
 
 //------------------------------SYSTEMS-------------------------------
 
-/// Save on Alt+S or a toolbar "Save" click. The name is taken from
-/// [`SaveState::map_name`] at the moment the operation runs.
-fn save_map_system(
-    map: Res<Map>,
-    asset_server: Res<AssetServer>,
-    keyboard: Res<ButtonInput<KeyCode>>,
-    mut tools: ResMut<crate::tools::ToolState>,
+fn initialize(server: Res<AssetServer>, map: Res<Map>, mut state: ResMut<SaveState>) {
+    state.warnings = validation::diagnostics(to_save(&map, &server));
+    state.history = Some(History::new(&map));
+}
+
+fn shortcuts(keys: Res<ButtonInput<KeyCode>>, mut state: ResMut<SaveState>) {
+    use KeyCode::*;
+    let ctrl = keys.any_pressed([ControlLeft, ControlRight, SuperLeft, SuperRight]);
+    let shift = keys.any_pressed([ShiftLeft, ShiftRight]);
+    let action = if ctrl && keys.just_pressed(KeyZ) {
+        if shift { Action::Redo } else { Action::Undo }
+    } else if ctrl && keys.just_pressed(KeyY) {
+        Action::Redo
+    } else if ctrl && keys.just_pressed(KeyL) {
+        Action::Load
+    } else if (ctrl || keys.any_pressed([AltLeft, AltRight])) && keys.just_pressed(KeyS) {
+        Action::Save
+    } else {
+        return;
+    };
+    state.pending = Some(action);
+}
+
+fn settle_document(
+    mut map: ResMut<Map>,
+    server: Res<AssetServer>,
+    mouse: Res<ButtonInput<MouseButton>>,
+    mut tools: ResMut<ToolState>,
     mut state: ResMut<SaveState>,
 ) {
-    if keyboard.just_pressed(KeyCode::KeyS) && keyboard.pressed(KeyCode::AltLeft) {
-        state.save_pending = true;
+    let state = &mut *state;
+    let Some(history) = state.history.as_mut() else {
+        return;
+    };
+    let held = mouse.pressed(MouseButton::Left);
+    if history.observe(&map, held) {
+        state.confirm = None;
+        state.overwrite = None;
+        state.warnings = validation::diagnostics(to_save(&map, &server));
     }
-    if !std::mem::take(&mut state.save_pending) {
+    if held {
         return;
     }
+    let Some(action) = state.pending.take() else {
+        return;
+    };
     let path = map_path(&state.map_name);
-    match save_map_to_file(&map, &asset_server, &path) {
-        Ok(()) => tools.message = Some(format!("Saved {path}")),
-        Err(e) => tools.message = Some(format!("Failed to save map: {e}")),
+    let confirmed = state.confirm.take().as_ref() == Some(&path);
+    let replace = state.overwrite.take().as_ref() == Some(&path);
+    match action {
+        Action::Undo | Action::Redo => {
+            let undo = action == Action::Undo;
+            let restored = if undo { history.undo() } else { history.redo() };
+            if let Some(snapshot) = restored {
+                *map = snapshot;
+                state.reset = true;
+                state.warnings = validation::diagnostics(to_save(&map, &server));
+                tools.message = Some(if undo { "Undone" } else { "Redone" }.into());
+            }
+        }
+        Action::Overwrite if !replace => {}
+        Action::Save
+            if state.current_path.as_ref() != Some(&path)
+                && std::fs::symlink_metadata(&path).is_ok() =>
+        {
+            state.overwrite = Some(path);
+        }
+        Action::Save | Action::Overwrite => match save_map_to_file(&map, &server, &path) {
+            Ok(()) => {
+                state.current_path = Some(path.clone());
+                history.mark_saved();
+                tools.message = Some(format!("Saved {path}"));
+            }
+            Err(e) => tools.message = Some(format!("Failed to save map: {e}")),
+        },
+        Action::Load | Action::DiscardAndLoad => {
+            if history.dirty(&map) && !(confirmed && action == Action::DiscardAndLoad) {
+                state.confirm = Some(path);
+                return;
+            }
+            match load_map_from_file(&path, &server) {
+                Ok(next) => {
+                    state.current_path = Some(path.clone());
+                    *history = History::new(&next);
+                    *map = next;
+                    state.reset = true;
+                    state.warnings = validation::diagnostics(to_save(&map, &server));
+                    tools.message = Some(format!("Loaded {path}"));
+                }
+                Err(e) => tools.message = Some(format!("Failed to load map: {e}")),
+            }
+        }
     }
 }
 
-/// Load on Ctrl+L or a toolbar "Load" click. Replaces the `Map` resource via
-/// deferred `Commands`, so other systems never observe a half-swapped map.
-fn load_map_system(
+fn reset_interaction(
     mut commands: Commands,
-    asset_server: Res<AssetServer>,
-    keyboard: Res<ButtonInput<KeyCode>>,
-    mut tools: ResMut<crate::tools::ToolState>,
     mut state: ResMut<SaveState>,
+    tools: Res<ToolState>,
+    mode: Res<crate::mode::ModeState>,
+    mut previous: Local<Option<(crate::tools::EditorTool, crate::mode::EditorMode)>>,
+    selected: Query<Entity, With<Selected>>,
+    dragged: Query<Entity, With<BeingDragged>>,
 ) {
-    if keyboard.just_pressed(KeyCode::KeyL) && keyboard.pressed(KeyCode::ControlLeft) {
-        state.load_pending = true;
-    }
-    if !std::mem::take(&mut state.load_pending) {
+    let now = (tools.tool, mode.mode);
+    let changed = previous.replace(now).is_some_and(|old| old != now);
+    if !std::mem::take(&mut state.reset) && !changed {
         return;
     }
-    let path = map_path(&state.map_name);
-    match load_map_from_file(&path, &asset_server) {
-        Ok(map) => {
-            tools.message = Some(format!("Loaded {path}"));
-            commands.insert_resource(crate::tools::Selection::default());
-            commands.insert_resource(map);
-        }
-        Err(e) => tools.message = Some(format!("Failed to load map: {e}")),
+    commands.insert_resource(Selection::default());
+    commands.insert_resource(SectorDraft::default());
+    commands.insert_resource(WallDraft::default());
+    commands.insert_resource(ObstacleStamp::default());
+    commands.insert_resource(DragState::default());
+    commands.insert_resource(ObstacleDrag::default());
+    for e in &selected {
+        commands.entity(e).remove::<Selected>();
+    }
+    for e in &dragged {
+        commands.entity(e).remove::<BeingDragged>();
     }
 }
+
 #[cfg(test)]
 mod tests;

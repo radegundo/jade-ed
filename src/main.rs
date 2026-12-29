@@ -14,6 +14,7 @@ mod textures;
 mod tools;
 mod ui;
 mod viewport;
+mod warmup;
 
 fn main() {
     App::new()
@@ -34,6 +35,7 @@ fn main() {
                     ..default()
                 }),
         )
+        .add_plugins(warmup::install)
         .add_plugins(editor::EditorPlugin)
         .run();
 }

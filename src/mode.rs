@@ -50,7 +50,7 @@ impl Plugin for ModePlugin {
     fn build(&self, app: &mut App) {
         app.init_resource::<ModeState>()
             .add_systems(Startup, spawn_cameras)
-            .add_systems(Update, toggle_mode)
+            .add_systems(Update, toggle_mode.run_if(crate::ui::canvas_keys))
             .add_systems(
                 Update,
                 control_2d_camera.run_if(in_mode(EditorMode::Edit2D)),
