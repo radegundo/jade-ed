@@ -1,10 +1,6 @@
 # jade-ed — Architecture Guide
 
-A comprehensive walkthrough of the `jade-ed` codebase: every module, the data
-model, how the two modes work, how picking/dragging is wired, how the tools
-mutate the map, and how to extend the editor. Line references point at the
-current source; where a comment in the code contradicts this document, trust
-the code (the guide was written against `git@4d51d32`).
+A guide to the `jade-ed` data model, cameras, editing tools and renderer. The historical line numbers below are landmarks, not a stable API. Search by function name for the current implementation.
 
 ## Table of contents
 
@@ -57,7 +53,12 @@ src/
   tools.rs            Draw sector/wall/obstacle tools, selection, delete
   height_handles.rs   3D height editing (sector/obstacle handles, body drag)
   map_preview.rs      3D preview: map data -> textured meshes/materials
-  ui.rs               egui "Editor" toolbar window
+  surface.rs          Face orientation, UVs, triangulation and filtering
+  lighting.rs         Light fields, fog and matching portal splits
+  textures.rs         Material catalog and context-aware thumbnails
+  save.rs             Safe file operations, history, validation and inspector
+  warmup.rs           Preview startup
+  ui.rs               Jade-ed toolbar, map picker and palette
 ```
 
 Dependencies (`Cargo.toml`): `bevy` 0.19 (features `dynamic_linking`,
@@ -66,20 +67,18 @@ Dependencies (`Cargo.toml`): `bevy` 0.19 (features `dynamic_linking`,
 ## Running the project
 
 ```sh
-cargo run
+cargo run --locked
 ```
 
-Run with `cargo run` from the project root. Launching the built binary directly
-(`./target/debug/jade-ed`) fails because `dynamic_linking` requires the
-`libbevy_dylib` shared library to be found.
+Run from the project root. Cargo supplies the library search path for the dynamically linked development build. An independently packaged build can use a different linkage mode.
 
 Run the test suite:
 
 ```sh
-cargo test
+cargo test --locked
 ```
 
-The regression suite runs without opening a window. Keep the bundled maps and texture library available.
+The regression suite runs without opening a window. Keep the bundled maps and the original JPEG test fixture in place (see [Development](README.md#development)).
 
 ## Controls
 
@@ -129,7 +128,7 @@ feature plugin in one tuple:
 ```
 ViewportPlugin   ScenePlugin   UiPlugin   OwnPickingPlugin
 ModePlugin       MapPlugin     MapHandlesPlugin   MapGizmosPlugin
-MapPreviewPlugin HeightHandlesPlugin   ToolsPlugin
+MapPreviewPlugin HeightHandlesPlugin ToolsPlugin SavePlugin TexturePlugin
 ```
 
 System ordering concerns: `MapPlugin` seeds the map at `Startup`
@@ -144,12 +143,8 @@ structures, the builders, the runtime editing API, and all unit tests.
 
 ### Coordinate conventions
 
-- The map lives on the **XZ plane**; a `Vec2` is `(x, z)`. The 2D camera looks
-  straight down `-Y`; the 3D fly camera walks on `y = 0` (the floor of most
-  sectors).
-- Sectors are wound **counter-clockwise** (`ensure_ccw`, `map.rs:586`), so the
-  sector interior is always to the **left** of the wall traversal. Portal walls
-  in the two adjacent sectors traverse the shared edge in opposite directions.
+- Treat the file’s `Vec2` as `(x, y)`. In plan view use `(x, 0, y)`. In the fly preview use `(x, height, -y)` so that the same sign reads left to right in Jade and Jade-ed. `flip_depth` also converts the fly camera’s stored position and movement. When working on hit tests, convert the 3D ray back to map space once.
+- The sector tool constructs counter-clockwise outlines. A loaded outline may have different winding. Look up the interior side before orienting a quad. Reciprocal portal walls run in opposite directions.
 - World units == map units; a sector at `(0,0)-(100,100)` is 100 units square.
   The draw tools snap to a 1-unit grid and to existing vertices within a
   1-unit radius.
@@ -277,37 +272,19 @@ controls.
 
 ### Camera spawning
 
-`spawn_cameras` (`mode.rs:73`, `Startup`):
+`spawn_cameras` creates two scene cameras and a small UI pass at startup:
 
-- The **3D camera** starts active with a `FlyCamera`-derived transform, an
-  `EguiContext`, and `PrimaryEguiContext` (the egui host at startup).
-- The **2D camera** starts hidden with an orthographic projection
-  (`ScalingMode::WindowSize`, `scale` 0.15), a `Camera2DZoom`,
-  an `EguiContext`, and `EguiContextSettings
-  { capture_pointer_input: false }`. It looks straight down with **up = `-Z`**
-  (un-mirrored: screen-right = world `+X`, screen-up = world `-Z`), so it has
-  the same handedness as the map data.
+- The **3D camera** starts active at the `FlyCamera` transform. `NoIndirectDrawing` avoids intermittent missing rooms observed on Iris Xe. Frustum checks stay on.
+- The **plan camera** looks straight down, with `+X` to the right and `-Z` up. It starts hidden and uses an orthographic projection and `Camera2DZoom`.
+- A **transparent overlay** owns `PrimaryEguiContext` in both views. It draws after the active scene without clearing the picture or drawing world meshes. See [A stable host for both views](#a-stable-host-for-both-views).
 
-Both cameras keep an `EguiContext` **permanently** — the rationale is in
-[Two cameras, one egui context](#two-cameras-one-egui-context).
+### Toggling (`toggle_mode`)
 
-### Toggling (`toggle_mode`, `mode.rs:123`)
+In `PreUpdate`, after input is collected and before egui focus traversal:
 
-On Tab:
-
-1. Restores the cursor (`CursorGrabMode::None`, visible) so a locked 3D
-   look-drag can't strand it hidden.
-2. Flips `ModeState`.
-3. Sets `Camera.is_active` + `Visibility` on both cameras.
-4. Sets `EguiContextSettings.capture_pointer_input` on both cameras (true on
-   the winner, false on the loser).
-5. Moves `PrimaryEguiContext` + `EguiMultipassSchedule` to the active camera
-   (removing them from the inactive one). `EguiContext` itself is never
-   added/removed (see design decisions).
-6. Toggles `Visibility` for all `VisibleIn2D` / `VisibleIn3D` entities.
-7. **Clears drag state** (`DragState` and `ObstacleDrag`) and strips
-   `BeingDragged` from any entity, so a mid-drag Tab can't cause cross-mode
-   ghost dragging.
+1. On the canvas, consume Tab for the view switch. A focused text field keeps normal keyboard navigation. A jump from the inspector can also request the plan view.
+2. Release any grabbed cursor, switch `ModeState` and update both scene cameras and the visible entity groups. The UI host stays active.
+3. Clear `DragState`, `ObstacleDrag` and any `BeingDragged` markers so a drag cannot move something in the other view. Drawing and handle systems now see the new mode at the start of `Update`.
 
 ### 2D camera controls (`control_2d_camera`, `mode.rs:227`)
 
@@ -321,11 +298,9 @@ On Tab:
   The camera moves opposite the cursor so the content follows it.
   Panning cancels a pending stamp or selection click, even if Space comes up first.
 
-### Framing (`center_2d_camera_on_map`, `mode.rs:312`)
+### Framing (`center_2d_camera_on_map`)
 
-Runs once (via a `Local<bool>`) when the map is first available: frames the
-map's bounding box with 1.2× padding, choosing the ortho scale so the map fills
-the viewport height.
+Frame the first plan, consume `fit_plan` on opening a document, or frame a requested inspector target. Fit both axes, leaving space for the default inspector and material palette. Do not recenter for every mouse drag or later Tab: that would erase the user’s pan. On a safe playable load the 3D fly camera starts above spawn, facing +X. A draft can still be inspected without forcing the camera to an unsafe spawn.
 
 ## The 3D fly camera (`viewport.rs`)
 
@@ -337,7 +312,7 @@ the viewport height.
 state (`viewport.rs:135`):
 
 ```rust
-transform.translation = fly.position;
+transform.translation = crate::mode::flip_depth(fly.position);
 transform.rotation = Quat::from_axis_angle(Vec3::Y, fly.yaw)
                    * Quat::from_axis_angle(Vec3::X, fly.pitch);
 ```
@@ -358,9 +333,7 @@ transform.rotation = Quat::from_axis_angle(Vec3::Y, fly.yaw)
 
 ## Lighting (`scene.rs`)
 
-`ScenePlugin` spawns a single `DirectionalLight` (illuminance 5000) shining
-down the `(-1,-2,-1)` direction (`scene.rs:11`). This plus Bevy's ambient light
-is the entire lighting setup — the 3D preview relies on it.
+`ScenePlugin` supplies a directional light (illuminance 5000) pointing along `(-1, -2, -1)`. The original Jade materials instead use baked vertex colors from `lighting.rs` on unlit materials, with distance fog on the preview camera. This preserves the local glow around a light panel without adding overlapping decals.
 
 ## Mouse picking (`picking/`)
 
@@ -607,52 +580,18 @@ pillars between them.
 
 ## The 3D preview (`map_preview.rs`)
 
-`update_3d_preview` (`map_preview.rs:21`) regenerates the 3D preview whenever
-`Map` or `ModeState` changes (full regeneration: despawn everything, respawn).
-When not in 3D mode it still despawns stale entities but spawns nothing.
+`update_3d_preview` responds to map or mode changes. It removes the previous preview entities; in plan mode no replacement 3D geometry is needed. In 3D, it builds the doorway endpoint heights for the whole document and a light field for each sector.
 
-### Per-texture materials
+1. `build_sector_meshes` groups planes and obstacle prisms by texture. Horizontal faces use `surface::triangulate_polygon` so a concave outline does not fill the space outside a bend. A box touching the floor or ceiling does not add a second cap against that surface.
+2. Each wall region has its own `PickableWall { sector_id, wall_index }` entity. It **does not** appear in the texture batch too. Partition faces belong to their respective rooms; a door has just one set of steps with an open middle. See [Portal rendering](#portal-rendering).
+3. `LightField::bake_wall` splits vertical sides at adjacent floor and ceiling heights before refining the faces for lighting. Sharing endpoints and split points avoids tiny holes at oblique angles. UVs follow the original face through subdivision.
+4. `present` converts only the final mesh. The camera, 3D handles and 3D picking rays use the same depth convention. Plan coordinates and the saved document do not change between modes.
 
-Mesh data is grouped into **buckets keyed by texture handle**
-(`build_sector_meshes`, `map_preview.rs:157`). Each bucket gets a material from
-a `material_cache: Local<HashMap<Handle<Image>, Handle<StandardMaterial>>>`
-with `base_color_texture: Some(image)`, `base_color: WHITE`,
-`perceptual_roughness: 0.9`, and `cull_mode: None` (double-sided). Preview
-entities are tagged `VisibleIn3D` and `Pickable::IGNORE` so they never race with
-2D picking or the despawn/respawn cycle.
-
-### Mesh construction
-
-`MeshData` (`map_preview.rs:79`) accumulates `positions`, `normals`, `uvs`, and
-`indices`; `into_mesh` (`map_preview.rs:129`) packs them into a triangle-list
-`Mesh`. Helpers: `add_polygon` (fan-triangulation, `map_preview.rs:89`),
-`add_wall_quad` (`map_preview.rs:107`).
-
-`build_sector_meshes` builds, per sector:
-
-- **Floor** — outline polygon at `floor_height`, front face up (`Vec3::Y`).
-- **Ceiling** — outline polygon at `ceiling_height` with the vertex order
-  **reversed** and an up-facing normal. See [Inward-facing ceiling](#inward-facing-ceiling).
-- **Wall quads** — one quad per solid wall, from `floor_height` to
-  `ceiling_height`, using `interior_normal` (perpendicular to the wall pointing
-  into the sector, `map_preview.rs:150`).
-- **Portal steps** — for lines with a `back_side_def`, only the *owner* sector
-  (the one with the **lower id**, `map_preview.rs:182`) renders, and only the
-  floor/ceiling **step** regions where the two sectors' heights differ — the
-  lower/upper texture slots between `floor_lo..floor_hi` and `ceil_lo..ceil_hi`.
-  The middle of the doorway stays open.
-- **Obstacles** — top cap (`Vec3::Y`), bottom cap (`Vec3::NEG_Y`), and side
-  quads, each with its own texture.
-
-UVs are scaled `world_pos * 0.1` (one texture tile per 10 units).
+When checking a material, look along the partition from either room. Switch to plan and back, then load another map. The palette should remain populated and a framed picture should keep its direction and its single border.
 
 ## The egui toolbar (`ui.rs`)
 
-`UiPlugin` (`ui.rs:9`) adds `EguiPlugin`, disables bevy_egui's automatic primary
-context creation (`auto_create_primary_context = false`, because
-`ModePlugin::toggle_mode` moves the primary context between cameras), and runs
-`editor_ui` on `EguiPrimaryContextPass` (so it follows whichever camera is
-active).
+`UiPlugin` adds `EguiPlugin`, disables automatic primary context creation and runs `editor_ui` on `EguiPrimaryContextPass`. The dedicated overlay owns the only primary context.
 
 `editor_ui` shows the Jade-ed window and a separate texture browser. The main window contains:
 
@@ -673,38 +612,15 @@ the 3D handles and `[`/`]` nudging edit.
 
 ## Application wiring (`main.rs` / `editor.rs`)
 
-`main.rs` configures the primary window (1920×1080, `AutoVsync`, title
-"My Bevy App"), adds `DefaultPlugins` and `editor::EditorPlugin`, and declares
-the module tree. `editor.rs` is the composition root — `EditorPlugin` adds all
-feature plugins in one tuple (`editor.rs:18`).
+`main.rs` configures the 1920×1080 **Jade-ed · Sector Editor** window with `AutoVsync` and synchronous pipeline compilation. It installs material filtering, startup warmup and the editor plugin. `editor.rs` composes the features, including document history and the texture browser.
 
 ## Design decisions
 
-### Two cameras, one egui context
+### A stable host for both views
 
-Both cameras exist permanently; `toggle_mode` flips `Camera.is_active` and
-`Visibility`. Systems are gated with `in_mode(...)` run conditions so e.g. the
-fly camera only runs in 3D and handle sync/drag only run in 2D. This keeps all
-editor state (camera transforms, picking) alive across switches.
+A window or a texture thumbnail should not vanish when you press Tab. Moving the UI between cameras could leave a frame with no panels. The two scene cameras now alternate underneath one persistent egui overlay. `ThumbnailCache` also checks the context before reusing a handle: the same numeric texture ID can mean different things in different contexts.
 
-egui renders only for cameras with an `EguiContext`, so **both** cameras keep
-one permanently. `toggle_mode` moves only `PrimaryEguiContext` +
-`EguiMultipassSchedule` to the now-active camera and removes them from the
-inactive one. Commands apply atomically at the next sync point, so no frame
-ever sees two primary contexts. `EguiContext` itself is **never** added or
-removed: bevy_egui's `WindowToEguiContextMap` is only cleaned in the next
-PreUpdate, so add/remove makes `capture_pointer_input_system` (PostUpdate)
-panic on a stale map entry.
-
-Because the inactive camera still has a stale `EguiContext`, `toggle_mode` also
-sets `EguiContextSettings.capture_pointer_input = false` on the losing camera.
-If the inactive camera captured, its `EguiContext` would report it as a
-full-screen pointer hit (cameras have no `Pickable`, so they block everything
-below), which sits above the mesh hits in picking order — the vertex handles
-would become unhoverable and undraggable.
-
-`toggle_mode` also clears both drag resources and strips `BeingDragged`, so a
-mid-drag Tab can't cause cross-mode ghost dragging.
+A second issue was ordering: drawing the grid before the plan systems saw the switch could leave it empty for a frame. Switching in `PreUpdate` makes the outlines and handles eligible together. The fly transform and plan zoom survive each switch.
 
 ### Indexed vertices + `add_vertex` dedup
 
@@ -714,42 +630,19 @@ returns an existing index for an identical `Vec2`. `rebuild_vertices`
 (`map.rs:388`) re-dedups after deletions so removed geometry doesn't leave
 orphan pooled vertices.
 
-### Double-sided materials
+### Choosing which face to draw
 
-Preview materials use `cull_mode: None`. In Bevy 0.19, back faces of a
-double-sided material get their normals flipped in the shader, so interiors are
-lit consistently even when you stand inside a sector. Winding still decides
-which side is the "front" for texture orientation.
+Two coincident solid sections with different finishes must not compete for the same pixels. Each partition faces into its own room, and only its front face can be drawn or picked. A free-standing wall and a single-owner portal step remain visible and selectable from either side. Materials are cached by `(image, partition)` so the first use of a texture cannot set the policy for the whole map.
 
 ### Texture tiling
 
-Preview UVs are scaled to world units — `uv = world_pos * 0.1`, one texture
-tile per 10 units. The image loader defaults to `ClampToEdge`, which painted
-only the first tile and clamped everything else to the border colour. The fix
-loads every map texture with a **Repeat** sampler:
+`surface.rs` uses a 16-unit world grid on horizontal faces. It rounds each dimension of a wall to a whole number of tiles, approximately one every 12 units, with V increasing from the top down. A `jade/panel_...` wall gets one picture, fitted before lighting subdivision. Use a separate wall for each section of a panorama, ordered left to right **as seen from inside the room**.
 
-```rust
-let repeat = |s: &mut ImageLoaderSettings| {
-    s.sampler = ImageSampler::Descriptor(ImageSamplerDescriptor {
-        address_mode_u: ImageAddressMode::Repeat,
-        address_mode_v: ImageAddressMode::Repeat,
-        ..default()
-    });
-};
-asset_server.load_builder().with_settings(repeat).load("floor_texture.png")
-```
-
-(`map.rs:41`.) `load_builder().with_settings(...)` is the Bevy 0.19 replacement
-for the deprecated `load_with_settings`.
+The original opaque square power-of-two sRGB materials use linear-light mipmaps and anisotropic repeat sampling. This is a render setting, not a change to the PNGs on disk. Imported textures keep their own loading path.
 
 ### Inward-facing ceiling
 
-A polygon's front face follows its winding, and viewing a double-sided polygon
-from the back mirrors its texture. The ceiling is built with the outline
-reversed so its front face points **down into the room** (unmirrored when seen
-from inside), while keeping an **up-facing normal** so it still catches the top
-light (`map_preview.rs:170`). Winding and normal are independent attributes, so
-the ceiling reads correctly from inside *and* stays lit.
+The floor and ceiling use the same planar UV coordinates, with opposing normals. `present` converts depth, normals and triangle winding together. Do not reverse the document to compensate for a mirrored preview: that would also change wall identity and the order of the portal endpoints.
 
 ### Portal rendering
 
@@ -761,12 +654,11 @@ A portal line exists in both sectors' wall lists. Rendering it twice (as a
 solid wall) would block the doorway; rendering it from both sectors would
 double-draw. `build_sector_meshes` handles it by:
 
-1. Only the sector with the **lower id** builds the portal (`map_preview.rs:182`).
-2. It draws only the **step regions** — the vertical bands where the shared
-   floor/ceiling heights differ (`floor_lo..floor_hi` and `ceil_lo..ceil_hi`) —
-   using the lower/upper texture slots.
+1. Only the sector with the **lower id** builds the portal. The lower ID need not be the lower floor.
+2. The upper and lower textures cover the differences between the ceiling and floor heights. The middle stays open.
+3. For an eligible `jade/flight_rail.png` or `jade/flight_matinee.png` lower finish, [Flight](src/stairs.rs) replaces the vertical face with treads, risers and two closed sides. It does not overlay a second mesh. The whole flight keeps the same wall selection and the same gate.
 
-So a door between two sectors shows floor/ceiling steps but an open middle.
+The run projects into the low room by twice the rise. The supported rise is 3–12 units and the width is 4–48. Leave at least two units of clearance above the landing, a clear approach and room beside both sides. A diagonal, an obstruction or another uphill flight in the low room can force a return to a single step. In plan, the cyan arrow points up; the arrow and crossbars are guides, not new vertices. Amber edges mark low obstacles. Dashed blue edges indicate overhead objects relative to the room floor. Always walk the saved map in Jade to check clearance.
 
 ### Click vs drag disambiguation
 
@@ -845,7 +737,7 @@ adjacent walls (splits both, two portals).
 
 ## Test coverage
 
-Run with `cargo test`. Tests run headlessly and use the bundled maps and textures.
+Run with `cargo test --locked`. Tests run headlessly. Use the full texture fixture listed in the [README](README.md#development) for the JPEG decode test. Rendering checks cover selectable partitions, winding and reading direction, concave outlines, portal joins and cap placement. Separate camera and palette tests cover opening a second map, retaining a user pan, and uploading each thumbnail to the right egui context.
 
 **`map::tests`** (`map.rs:1273`):
 - `sector_from_polygon_builds_defaults` — defaults, wall count, `WallId`s.

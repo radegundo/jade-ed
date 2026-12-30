@@ -4,7 +4,7 @@ use bevy::prelude::*;
 /// Updated once per frame in PreUpdate.
 #[derive(Resource, Default, Debug)]
 pub struct PickingState {
-    /// Ray from camera through mouse cursor. None if off-window.
+    /// Ray through cursor in editor coordinates (x, height, map y) in both modes.
     pub camera_ray: Option<Ray3d>,
 
     /// Where ray hits y=0 ground plane.

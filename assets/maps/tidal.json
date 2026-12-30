@@ -864,6 +864,574 @@
     [
       132,
       40
+    ],
+    [
+      32.0,
+      56.0
+    ],
+    [
+      32.0,
+      44.0
+    ],
+    [
+      56.0,
+      68.0
+    ],
+    [
+      44.0,
+      68.0
+    ],
+    [
+      44.0,
+      32.0
+    ],
+    [
+      56.0,
+      32.0
+    ],
+    [
+      80.72,
+      44.7
+    ],
+    [
+      81.28,
+      44.7
+    ],
+    [
+      81.28,
+      55.3
+    ],
+    [
+      80.72,
+      55.3
+    ],
+    [
+      90.72,
+      44.7
+    ],
+    [
+      91.28,
+      44.7
+    ],
+    [
+      91.28,
+      55.3
+    ],
+    [
+      90.72,
+      55.3
+    ],
+    [
+      104.0,
+      80.0
+    ],
+    [
+      104.0,
+      92.0
+    ],
+    [
+      71.96,
+      77.16
+    ],
+    [
+      100.04,
+      77.16
+    ],
+    [
+      100.4,
+      77.52
+    ],
+    [
+      100.4,
+      78.48
+    ],
+    [
+      100.04,
+      78.84
+    ],
+    [
+      71.96,
+      78.84
+    ],
+    [
+      71.6,
+      78.48
+    ],
+    [
+      71.6,
+      77.52
+    ],
+    [
+      71.96,
+      93.16
+    ],
+    [
+      100.04,
+      93.16
+    ],
+    [
+      100.4,
+      93.52
+    ],
+    [
+      100.4,
+      94.48
+    ],
+    [
+      100.04,
+      94.84
+    ],
+    [
+      71.96,
+      94.84
+    ],
+    [
+      71.6,
+      94.48
+    ],
+    [
+      71.6,
+      93.52
+    ],
+    [
+      68.0,
+      20.0
+    ],
+    [
+      68.0,
+      8.0
+    ],
+    [
+      71.96,
+      5.16
+    ],
+    [
+      100.04,
+      5.16
+    ],
+    [
+      100.4,
+      5.5200000000000005
+    ],
+    [
+      100.4,
+      6.4799999999999995
+    ],
+    [
+      100.04,
+      6.84
+    ],
+    [
+      71.96,
+      6.84
+    ],
+    [
+      71.6,
+      6.4799999999999995
+    ],
+    [
+      71.6,
+      5.5200000000000005
+    ],
+    [
+      71.96,
+      21.16
+    ],
+    [
+      100.04,
+      21.16
+    ],
+    [
+      100.4,
+      21.52
+    ],
+    [
+      100.4,
+      22.48
+    ],
+    [
+      100.04,
+      22.84
+    ],
+    [
+      71.96,
+      22.84
+    ],
+    [
+      71.6,
+      22.48
+    ],
+    [
+      71.6,
+      21.52
+    ],
+    [
+      92.0,
+      140.0
+    ],
+    [
+      80.0,
+      140.0
+    ],
+    [
+      77.97,
+      129.68
+    ],
+    [
+      78.93,
+      129.68
+    ],
+    [
+      79.37,
+      130.12
+    ],
+    [
+      79.37,
+      132.07999999999998
+    ],
+    [
+      78.93,
+      132.51999999999998
+    ],
+    [
+      77.97,
+      132.51999999999998
+    ],
+    [
+      77.53,
+      132.07999999999998
+    ],
+    [
+      77.53,
+      130.12
+    ],
+    [
+      93.07,
+      129.68
+    ],
+    [
+      94.03,
+      129.68
+    ],
+    [
+      94.47,
+      130.12
+    ],
+    [
+      94.47,
+      132.07999999999998
+    ],
+    [
+      94.03,
+      132.51999999999998
+    ],
+    [
+      93.07,
+      132.51999999999998
+    ],
+    [
+      92.63,
+      132.07999999999998
+    ],
+    [
+      92.63,
+      130.12
+    ],
+    [
+      80.0,
+      -40.0
+    ],
+    [
+      92.0,
+      -40.0
+    ],
+    [
+      77.97,
+      -32.52
+    ],
+    [
+      78.93,
+      -32.52
+    ],
+    [
+      79.37,
+      -32.080000000000005
+    ],
+    [
+      79.37,
+      -30.12
+    ],
+    [
+      78.93,
+      -29.68
+    ],
+    [
+      77.97,
+      -29.68
+    ],
+    [
+      77.53,
+      -30.12
+    ],
+    [
+      77.53,
+      -32.080000000000005
+    ],
+    [
+      93.07,
+      -32.52
+    ],
+    [
+      94.03,
+      -32.52
+    ],
+    [
+      94.47,
+      -32.080000000000005
+    ],
+    [
+      94.47,
+      -30.12
+    ],
+    [
+      94.03,
+      -29.68
+    ],
+    [
+      93.07,
+      -29.68
+    ],
+    [
+      92.63,
+      -30.12
+    ],
+    [
+      92.63,
+      -32.080000000000005
+    ],
+    [
+      128.0,
+      140.0
+    ],
+    [
+      116.0,
+      140.0
+    ],
+    [
+      140.0,
+      116.0
+    ],
+    [
+      140.0,
+      128.0
+    ],
+    [
+      116.72,
+      116.7
+    ],
+    [
+      117.28,
+      116.7
+    ],
+    [
+      117.28,
+      127.3
+    ],
+    [
+      116.72,
+      127.3
+    ],
+    [
+      126.72,
+      116.7
+    ],
+    [
+      127.28,
+      116.7
+    ],
+    [
+      127.28,
+      127.3
+    ],
+    [
+      126.72,
+      127.3
+    ],
+    [
+      140.0,
+      -28.0
+    ],
+    [
+      140.0,
+      -16.0
+    ],
+    [
+      116.0,
+      -40.0
+    ],
+    [
+      128.0,
+      -40.0
+    ],
+    [
+      116.72,
+      -27.3
+    ],
+    [
+      117.28,
+      -27.3
+    ],
+    [
+      117.28,
+      -16.7
+    ],
+    [
+      116.72,
+      -16.7
+    ],
+    [
+      126.72,
+      -27.3
+    ],
+    [
+      127.28,
+      -27.3
+    ],
+    [
+      127.28,
+      -16.7
+    ],
+    [
+      126.72,
+      -16.7
+    ],
+    [
+      164.0,
+      68.0
+    ],
+    [
+      152.0,
+      68.0
+    ],
+    [
+      176.0,
+      44.0
+    ],
+    [
+      176.0,
+      56.0
+    ],
+    [
+      152.72,
+      44.7
+    ],
+    [
+      153.28,
+      44.7
+    ],
+    [
+      153.28,
+      55.3
+    ],
+    [
+      152.72,
+      55.3
+    ],
+    [
+      162.72,
+      44.7
+    ],
+    [
+      163.28,
+      44.7
+    ],
+    [
+      163.28,
+      55.3
+    ],
+    [
+      162.72,
+      55.3
+    ],
+    [
+      128.0,
+      68.0
+    ],
+    [
+      116.0,
+      68.0
+    ],
+    [
+      116.0,
+      32.0
+    ],
+    [
+      128.0,
+      32.0
+    ],
+    [
+      113.52,
+      35.6
+    ],
+    [
+      114.48,
+      35.6
+    ],
+    [
+      114.84,
+      35.96
+    ],
+    [
+      114.84,
+      64.04
+    ],
+    [
+      114.48,
+      64.4
+    ],
+    [
+      113.52,
+      64.4
+    ],
+    [
+      113.16,
+      64.04
+    ],
+    [
+      113.16,
+      35.96
+    ],
+    [
+      129.52,
+      35.6
+    ],
+    [
+      130.48,
+      35.6
+    ],
+    [
+      130.84,
+      35.96
+    ],
+    [
+      130.84,
+      64.04
+    ],
+    [
+      130.48,
+      64.4
+    ],
+    [
+      129.52,
+      64.4
+    ],
+    [
+      129.16,
+      64.04
+    ],
+    [
+      129.16,
+      35.96
     ]
   ],
   "sectors": [
@@ -871,10 +1439,32 @@
       "walls": [
         {
           "start_idx": 0,
+          "end_idx": 220,
+          "front": {
+            "upper": null,
+            "middle": "jade/abyss2_2_mint.png",
+            "lower": null,
+            "facing": 0
+          },
+          "back": null
+        },
+        {
+          "start_idx": 220,
+          "end_idx": 221,
+          "front": {
+            "upper": null,
+            "middle": "jade/abyss2_1_mint.png",
+            "lower": null,
+            "facing": 0
+          },
+          "back": null
+        },
+        {
+          "start_idx": 221,
           "end_idx": 1,
           "front": {
             "upper": null,
-            "middle": "jade/porthole.png",
+            "middle": "jade/abyss2_0_mint.png",
             "lower": null,
             "facing": 0
           },
@@ -885,7 +1475,7 @@
           "end_idx": 2,
           "front": {
             "upper": null,
-            "middle": "jade/porthole.png",
+            "middle": "jade/hull_twin.png",
             "lower": null,
             "facing": 0
           },
@@ -895,15 +1485,15 @@
           "start_idx": 2,
           "end_idx": 3,
           "front": {
-            "upper": "jade/glaze.png",
+            "upper": "jade/rail_east.png",
             "middle": null,
-            "lower": "jade/glaze.png",
+            "lower": "jade/rail_east.png",
             "facing": 0
           },
           "back": {
-            "upper": "jade/glaze.png",
+            "upper": "jade/rail_east.png",
             "middle": null,
-            "lower": "jade/glaze.png",
+            "lower": "jade/rail_east.png",
             "facing": 1
           }
         },
@@ -912,7 +1502,7 @@
           "end_idx": 4,
           "front": {
             "upper": null,
-            "middle": "jade/porthole.png",
+            "middle": "jade/hull_twin.png",
             "lower": null,
             "facing": 0
           },
@@ -920,10 +1510,32 @@
         },
         {
           "start_idx": 4,
+          "end_idx": 218,
+          "front": {
+            "upper": null,
+            "middle": "jade/abyss1_2_blue.png",
+            "lower": null,
+            "facing": 0
+          },
+          "back": null
+        },
+        {
+          "start_idx": 218,
+          "end_idx": 219,
+          "front": {
+            "upper": null,
+            "middle": "jade/abyss1_1_blue.png",
+            "lower": null,
+            "facing": 0
+          },
+          "back": null
+        },
+        {
+          "start_idx": 219,
           "end_idx": 5,
           "front": {
             "upper": null,
-            "middle": "jade/porthole.png",
+            "middle": "jade/abyss1_0_blue.png",
             "lower": null,
             "facing": 0
           },
@@ -931,10 +1543,32 @@
         },
         {
           "start_idx": 5,
+          "end_idx": 216,
+          "front": {
+            "upper": null,
+            "middle": "jade/abyss0_2_mint.png",
+            "lower": null,
+            "facing": 0
+          },
+          "back": null
+        },
+        {
+          "start_idx": 216,
+          "end_idx": 217,
+          "front": {
+            "upper": null,
+            "middle": "jade/abyss0_1_mint.png",
+            "lower": null,
+            "facing": 0
+          },
+          "back": null
+        },
+        {
+          "start_idx": 217,
           "end_idx": 0,
           "front": {
             "upper": null,
-            "middle": "jade/porthole.png",
+            "middle": "jade/abyss0_0_mint.png",
             "lower": null,
             "facing": 0
           },
@@ -950,7 +1584,7 @@
               "end_idx": 7,
               "front": {
                 "upper": null,
-                "middle": "jade/glaze.png",
+                "middle": "jade/buoy_east_gold.png",
                 "lower": null,
                 "facing": 0
               },
@@ -961,7 +1595,7 @@
               "end_idx": 8,
               "front": {
                 "upper": null,
-                "middle": "jade/glaze.png",
+                "middle": "jade/buoy_east_gold.png",
                 "lower": null,
                 "facing": 0
               },
@@ -972,7 +1606,7 @@
               "end_idx": 9,
               "front": {
                 "upper": null,
-                "middle": "jade/glaze.png",
+                "middle": "jade/buoy_east_gold.png",
                 "lower": null,
                 "facing": 0
               },
@@ -983,7 +1617,7 @@
               "end_idx": 6,
               "front": {
                 "upper": null,
-                "middle": "jade/glaze.png",
+                "middle": "jade/buoy_east_gold.png",
                 "lower": null,
                 "facing": 0
               },
@@ -992,9 +1626,9 @@
           ],
           "bottom": 0,
           "top": 12,
-          "side_texture": "jade/glaze.png",
-          "top_texture": "jade/deck.png",
-          "bottom_texture": "jade/roof.png"
+          "side_texture": "jade/buoy_east_gold.png",
+          "top_texture": "jade/hull_crown.png",
+          "bottom_texture": "jade/hull_crown.png"
         },
         {
           "id": 1,
@@ -1004,7 +1638,7 @@
               "end_idx": 11,
               "front": {
                 "upper": null,
-                "middle": "jade/deck.png",
+                "middle": "jade/hull_cargo.png",
                 "lower": null,
                 "facing": 0
               },
@@ -1015,7 +1649,7 @@
               "end_idx": 12,
               "front": {
                 "upper": null,
-                "middle": "jade/deck.png",
+                "middle": "jade/hull_cargo.png",
                 "lower": null,
                 "facing": 0
               },
@@ -1026,7 +1660,7 @@
               "end_idx": 13,
               "front": {
                 "upper": null,
-                "middle": "jade/deck.png",
+                "middle": "jade/hull_cargo.png",
                 "lower": null,
                 "facing": 0
               },
@@ -1037,7 +1671,7 @@
               "end_idx": 10,
               "front": {
                 "upper": null,
-                "middle": "jade/deck.png",
+                "middle": "jade/hull_cargo.png",
                 "lower": null,
                 "facing": 0
               },
@@ -1046,9 +1680,9 @@
           ],
           "bottom": 0,
           "top": 5,
-          "side_texture": "jade/deck.png",
-          "top_texture": "jade/deck.png",
-          "bottom_texture": "jade/roof.png"
+          "side_texture": "jade/hull_cargo.png",
+          "top_texture": "jade/hull_crown.png",
+          "bottom_texture": "jade/hull_crown.png"
         },
         {
           "id": 2,
@@ -1058,7 +1692,7 @@
               "end_idx": 15,
               "front": {
                 "upper": null,
-                "middle": "jade/glaze.png",
+                "middle": "jade/buoy_east_gold.png",
                 "lower": null,
                 "facing": 0
               },
@@ -1069,7 +1703,7 @@
               "end_idx": 16,
               "front": {
                 "upper": null,
-                "middle": "jade/glaze.png",
+                "middle": "jade/buoy_east_gold.png",
                 "lower": null,
                 "facing": 0
               },
@@ -1080,7 +1714,7 @@
               "end_idx": 17,
               "front": {
                 "upper": null,
-                "middle": "jade/glaze.png",
+                "middle": "jade/buoy_east_gold.png",
                 "lower": null,
                 "facing": 0
               },
@@ -1091,7 +1725,7 @@
               "end_idx": 14,
               "front": {
                 "upper": null,
-                "middle": "jade/glaze.png",
+                "middle": "jade/buoy_east_gold.png",
                 "lower": null,
                 "facing": 0
               },
@@ -1100,9 +1734,9 @@
           ],
           "bottom": 0,
           "top": 12,
-          "side_texture": "jade/glaze.png",
-          "top_texture": "jade/deck.png",
-          "bottom_texture": "jade/roof.png"
+          "side_texture": "jade/buoy_east_gold.png",
+          "top_texture": "jade/hull_crown.png",
+          "bottom_texture": "jade/hull_crown.png"
         },
         {
           "id": 3,
@@ -1112,7 +1746,7 @@
               "end_idx": 19,
               "front": {
                 "upper": null,
-                "middle": "jade/deck.png",
+                "middle": "jade/hull_cargo.png",
                 "lower": null,
                 "facing": 0
               },
@@ -1123,7 +1757,7 @@
               "end_idx": 20,
               "front": {
                 "upper": null,
-                "middle": "jade/deck.png",
+                "middle": "jade/hull_cargo.png",
                 "lower": null,
                 "facing": 0
               },
@@ -1134,7 +1768,7 @@
               "end_idx": 21,
               "front": {
                 "upper": null,
-                "middle": "jade/deck.png",
+                "middle": "jade/hull_cargo.png",
                 "lower": null,
                 "facing": 0
               },
@@ -1145,7 +1779,7 @@
               "end_idx": 18,
               "front": {
                 "upper": null,
-                "middle": "jade/deck.png",
+                "middle": "jade/hull_cargo.png",
                 "lower": null,
                 "facing": 0
               },
@@ -1154,15 +1788,15 @@
           ],
           "bottom": 0,
           "top": 5,
-          "side_texture": "jade/deck.png",
-          "top_texture": "jade/deck.png",
-          "bottom_texture": "jade/roof.png"
+          "side_texture": "jade/hull_cargo.png",
+          "top_texture": "jade/hull_crown.png",
+          "bottom_texture": "jade/hull_crown.png"
         }
       ],
       "floor_height": 0,
-      "ceiling_height": 18,
-      "floor_texture": "jade/deck.png",
-      "ceiling_texture": "jade/roof.png",
+      "ceiling_height": 15,
+      "floor_texture": "jade/teak_amber.png",
+      "ceiling_texture": "jade/hull_crown.png",
       "id": 0
     },
     {
@@ -1172,7 +1806,7 @@
           "end_idx": 22,
           "front": {
             "upper": null,
-            "middle": "jade/porthole.png",
+            "middle": "jade/hull_port.png",
             "lower": null,
             "facing": 1
           },
@@ -1182,15 +1816,15 @@
           "start_idx": 22,
           "end_idx": 23,
           "front": {
-            "upper": "jade/glaze.png",
+            "upper": "jade/rail_east.png",
             "middle": null,
-            "lower": "jade/glaze.png",
+            "lower": "jade/rail_east.png",
             "facing": 1
           },
           "back": {
-            "upper": "jade/glaze.png",
+            "upper": "jade/rail_east.png",
             "middle": null,
-            "lower": "jade/glaze.png",
+            "lower": "jade/rail_east.png",
             "facing": 3
           }
         },
@@ -1199,7 +1833,7 @@
           "end_idx": 24,
           "front": {
             "upper": null,
-            "middle": "jade/porthole.png",
+            "middle": "jade/hull_port.png",
             "lower": null,
             "facing": 1
           },
@@ -1210,7 +1844,7 @@
           "end_idx": 25,
           "front": {
             "upper": null,
-            "middle": "jade/porthole.png",
+            "middle": "jade/hull_east.png",
             "lower": null,
             "facing": 1
           },
@@ -1220,15 +1854,15 @@
           "start_idx": 25,
           "end_idx": 26,
           "front": {
-            "upper": "jade/glaze.png",
+            "upper": "jade/rail_east.png",
             "middle": null,
-            "lower": "jade/glaze.png",
+            "lower": "jade/rail_east.png",
             "facing": 1
           },
           "back": {
-            "upper": "jade/glaze.png",
+            "upper": "jade/rail_east.png",
             "middle": null,
-            "lower": "jade/glaze.png",
+            "lower": "jade/rail_east.png",
             "facing": 9
           }
         },
@@ -1237,7 +1871,7 @@
           "end_idx": 27,
           "front": {
             "upper": null,
-            "middle": "jade/porthole.png",
+            "middle": "jade/hull_east.png",
             "lower": null,
             "facing": 1
           },
@@ -1248,7 +1882,7 @@
           "end_idx": 28,
           "front": {
             "upper": null,
-            "middle": "jade/porthole.png",
+            "middle": "jade/hull_starboard.png",
             "lower": null,
             "facing": 1
           },
@@ -1258,15 +1892,15 @@
           "start_idx": 28,
           "end_idx": 29,
           "front": {
-            "upper": "jade/glaze.png",
+            "upper": "jade/rail_east.png",
             "middle": null,
-            "lower": "jade/glaze.png",
+            "lower": "jade/rail_east.png",
             "facing": 1
           },
           "back": {
-            "upper": "jade/glaze.png",
+            "upper": "jade/rail_east.png",
             "middle": null,
-            "lower": "jade/glaze.png",
+            "lower": "jade/rail_east.png",
             "facing": 2
           }
         },
@@ -1275,7 +1909,7 @@
           "end_idx": 4,
           "front": {
             "upper": null,
-            "middle": "jade/porthole.png",
+            "middle": "jade/hull_starboard.png",
             "lower": null,
             "facing": 1
           },
@@ -1286,7 +1920,7 @@
           "end_idx": 3,
           "front": {
             "upper": null,
-            "middle": "jade/porthole.png",
+            "middle": "jade/hull_twin.png",
             "lower": null,
             "facing": 1
           },
@@ -1296,15 +1930,15 @@
           "start_idx": 3,
           "end_idx": 2,
           "front": {
-            "upper": "jade/glaze.png",
+            "upper": "jade/rail_east.png",
             "middle": null,
-            "lower": "jade/glaze.png",
+            "lower": "jade/rail_east.png",
             "facing": 1
           },
           "back": {
-            "upper": "jade/glaze.png",
+            "upper": "jade/rail_east.png",
             "middle": null,
-            "lower": "jade/glaze.png",
+            "lower": "jade/rail_east.png",
             "facing": 0
           }
         },
@@ -1313,7 +1947,7 @@
           "end_idx": 1,
           "front": {
             "upper": null,
-            "middle": "jade/porthole.png",
+            "middle": "jade/hull_twin.png",
             "lower": null,
             "facing": 1
           },
@@ -1329,7 +1963,7 @@
               "end_idx": 31,
               "front": {
                 "upper": null,
-                "middle": "jade/glaze.png",
+                "middle": "jade/buoy_starboard_gold.png",
                 "lower": null,
                 "facing": 1
               },
@@ -1340,7 +1974,7 @@
               "end_idx": 32,
               "front": {
                 "upper": null,
-                "middle": "jade/glaze.png",
+                "middle": "jade/buoy_starboard_gold.png",
                 "lower": null,
                 "facing": 1
               },
@@ -1351,7 +1985,7 @@
               "end_idx": 33,
               "front": {
                 "upper": null,
-                "middle": "jade/glaze.png",
+                "middle": "jade/buoy_starboard_gold.png",
                 "lower": null,
                 "facing": 1
               },
@@ -1362,7 +1996,7 @@
               "end_idx": 30,
               "front": {
                 "upper": null,
-                "middle": "jade/glaze.png",
+                "middle": "jade/buoy_starboard_gold.png",
                 "lower": null,
                 "facing": 1
               },
@@ -1371,9 +2005,9 @@
           ],
           "bottom": 0,
           "top": 12,
-          "side_texture": "jade/glaze.png",
-          "top_texture": "jade/deck.png",
-          "bottom_texture": "jade/roof.png"
+          "side_texture": "jade/buoy_starboard_gold.png",
+          "top_texture": "jade/hull_crown.png",
+          "bottom_texture": "jade/hull_crown.png"
         },
         {
           "id": 1,
@@ -1383,7 +2017,7 @@
               "end_idx": 35,
               "front": {
                 "upper": null,
-                "middle": "jade/deck.png",
+                "middle": "jade/hull_cargo.png",
                 "lower": null,
                 "facing": 1
               },
@@ -1394,7 +2028,7 @@
               "end_idx": 36,
               "front": {
                 "upper": null,
-                "middle": "jade/deck.png",
+                "middle": "jade/hull_cargo.png",
                 "lower": null,
                 "facing": 1
               },
@@ -1405,7 +2039,7 @@
               "end_idx": 37,
               "front": {
                 "upper": null,
-                "middle": "jade/deck.png",
+                "middle": "jade/hull_cargo.png",
                 "lower": null,
                 "facing": 1
               },
@@ -1416,7 +2050,7 @@
               "end_idx": 34,
               "front": {
                 "upper": null,
-                "middle": "jade/deck.png",
+                "middle": "jade/hull_cargo.png",
                 "lower": null,
                 "facing": 1
               },
@@ -1425,9 +2059,9 @@
           ],
           "bottom": 0,
           "top": 5,
-          "side_texture": "jade/deck.png",
-          "top_texture": "jade/deck.png",
-          "bottom_texture": "jade/roof.png"
+          "side_texture": "jade/hull_cargo.png",
+          "top_texture": "jade/hull_crown.png",
+          "bottom_texture": "jade/hull_crown.png"
         },
         {
           "id": 2,
@@ -1437,7 +2071,7 @@
               "end_idx": 39,
               "front": {
                 "upper": null,
-                "middle": "jade/glaze.png",
+                "middle": "jade/buoy_starboard_gold.png",
                 "lower": null,
                 "facing": 1
               },
@@ -1448,7 +2082,7 @@
               "end_idx": 40,
               "front": {
                 "upper": null,
-                "middle": "jade/glaze.png",
+                "middle": "jade/buoy_starboard_gold.png",
                 "lower": null,
                 "facing": 1
               },
@@ -1459,7 +2093,7 @@
               "end_idx": 41,
               "front": {
                 "upper": null,
-                "middle": "jade/glaze.png",
+                "middle": "jade/buoy_starboard_gold.png",
                 "lower": null,
                 "facing": 1
               },
@@ -1470,7 +2104,7 @@
               "end_idx": 38,
               "front": {
                 "upper": null,
-                "middle": "jade/glaze.png",
+                "middle": "jade/buoy_starboard_gold.png",
                 "lower": null,
                 "facing": 1
               },
@@ -1479,9 +2113,9 @@
           ],
           "bottom": 0,
           "top": 12,
-          "side_texture": "jade/glaze.png",
-          "top_texture": "jade/deck.png",
-          "bottom_texture": "jade/roof.png"
+          "side_texture": "jade/buoy_starboard_gold.png",
+          "top_texture": "jade/hull_crown.png",
+          "bottom_texture": "jade/hull_crown.png"
         },
         {
           "id": 3,
@@ -1491,7 +2125,7 @@
               "end_idx": 43,
               "front": {
                 "upper": null,
-                "middle": "jade/deck.png",
+                "middle": "jade/hull_cargo.png",
                 "lower": null,
                 "facing": 1
               },
@@ -1502,7 +2136,7 @@
               "end_idx": 44,
               "front": {
                 "upper": null,
-                "middle": "jade/deck.png",
+                "middle": "jade/hull_cargo.png",
                 "lower": null,
                 "facing": 1
               },
@@ -1513,7 +2147,7 @@
               "end_idx": 45,
               "front": {
                 "upper": null,
-                "middle": "jade/deck.png",
+                "middle": "jade/hull_cargo.png",
                 "lower": null,
                 "facing": 1
               },
@@ -1524,7 +2158,7 @@
               "end_idx": 42,
               "front": {
                 "upper": null,
-                "middle": "jade/deck.png",
+                "middle": "jade/hull_cargo.png",
                 "lower": null,
                 "facing": 1
               },
@@ -1533,9 +2167,9 @@
           ],
           "bottom": 0,
           "top": 5,
-          "side_texture": "jade/deck.png",
-          "top_texture": "jade/deck.png",
-          "bottom_texture": "jade/roof.png"
+          "side_texture": "jade/hull_cargo.png",
+          "top_texture": "jade/hull_crown.png",
+          "bottom_texture": "jade/hull_crown.png"
         },
         {
           "id": 4,
@@ -1545,7 +2179,7 @@
               "end_idx": 47,
               "front": {
                 "upper": null,
-                "middle": "jade/glaze.png",
+                "middle": "jade/rail_east.png",
                 "lower": null,
                 "facing": 1
               },
@@ -1556,7 +2190,7 @@
               "end_idx": 48,
               "front": {
                 "upper": null,
-                "middle": "jade/glaze.png",
+                "middle": "jade/rail_east.png",
                 "lower": null,
                 "facing": 1
               },
@@ -1567,7 +2201,7 @@
               "end_idx": 49,
               "front": {
                 "upper": null,
-                "middle": "jade/glaze.png",
+                "middle": "jade/rail_east.png",
                 "lower": null,
                 "facing": 1
               },
@@ -1578,7 +2212,7 @@
               "end_idx": 46,
               "front": {
                 "upper": null,
-                "middle": "jade/glaze.png",
+                "middle": "jade/rail_east.png",
                 "lower": null,
                 "facing": 1
               },
@@ -1587,15 +2221,123 @@
           ],
           "bottom": 8,
           "top": 10,
-          "side_texture": "jade/glaze.png",
-          "top_texture": "jade/deck.png",
-          "bottom_texture": "jade/roof.png"
+          "side_texture": "jade/rail_east.png",
+          "top_texture": "jade/hull_crown.png",
+          "bottom_texture": "jade/hull_crown.png"
+        },
+        {
+          "id": 5,
+          "edges": [
+            {
+              "start_idx": 222,
+              "end_idx": 223,
+              "front": {
+                "upper": null,
+                "middle": "jade/hull_cargo.png",
+                "lower": null,
+                "facing": 1
+              },
+              "back": null
+            },
+            {
+              "start_idx": 223,
+              "end_idx": 224,
+              "front": {
+                "upper": null,
+                "middle": "jade/hull_cargo.png",
+                "lower": null,
+                "facing": 1
+              },
+              "back": null
+            },
+            {
+              "start_idx": 224,
+              "end_idx": 225,
+              "front": {
+                "upper": null,
+                "middle": "jade/hull_cargo.png",
+                "lower": null,
+                "facing": 1
+              },
+              "back": null
+            },
+            {
+              "start_idx": 225,
+              "end_idx": 222,
+              "front": {
+                "upper": null,
+                "middle": "jade/hull_cargo.png",
+                "lower": null,
+                "facing": 1
+              },
+              "back": null
+            }
+          ],
+          "bottom": 10.18,
+          "top": 17,
+          "side_texture": "jade/hull_cargo.png",
+          "top_texture": "jade/hull_crown.png",
+          "bottom_texture": "jade/hull_crown.png"
+        },
+        {
+          "id": 6,
+          "edges": [
+            {
+              "start_idx": 226,
+              "end_idx": 227,
+              "front": {
+                "upper": null,
+                "middle": "jade/hull_cargo.png",
+                "lower": null,
+                "facing": 1
+              },
+              "back": null
+            },
+            {
+              "start_idx": 227,
+              "end_idx": 228,
+              "front": {
+                "upper": null,
+                "middle": "jade/hull_cargo.png",
+                "lower": null,
+                "facing": 1
+              },
+              "back": null
+            },
+            {
+              "start_idx": 228,
+              "end_idx": 229,
+              "front": {
+                "upper": null,
+                "middle": "jade/hull_cargo.png",
+                "lower": null,
+                "facing": 1
+              },
+              "back": null
+            },
+            {
+              "start_idx": 229,
+              "end_idx": 226,
+              "front": {
+                "upper": null,
+                "middle": "jade/hull_cargo.png",
+                "lower": null,
+                "facing": 1
+              },
+              "back": null
+            }
+          ],
+          "bottom": 10.18,
+          "top": 17,
+          "side_texture": "jade/hull_cargo.png",
+          "top_texture": "jade/hull_crown.png",
+          "bottom_texture": "jade/hull_crown.png"
         }
       ],
       "floor_height": 0,
-      "ceiling_height": 18,
-      "floor_texture": "jade/deck.png",
-      "ceiling_texture": "jade/roof.png",
+      "ceiling_height": 17,
+      "floor_texture": "jade/teak_amber.png",
+      "ceiling_texture": "jade/hull_crown.png",
       "id": 1
     },
     {
@@ -1605,7 +2347,7 @@
           "end_idx": 29,
           "front": {
             "upper": null,
-            "middle": "jade/porthole.png",
+            "middle": "jade/hull_starboard.png",
             "lower": null,
             "facing": 2
           },
@@ -1615,15 +2357,15 @@
           "start_idx": 29,
           "end_idx": 28,
           "front": {
-            "upper": "jade/glaze.png",
+            "upper": "jade/rail_starboard.png",
             "middle": null,
-            "lower": "jade/glaze.png",
+            "lower": "jade/rail_starboard.png",
             "facing": 2
           },
           "back": {
-            "upper": "jade/glaze.png",
+            "upper": "jade/rail_starboard.png",
             "middle": null,
-            "lower": "jade/glaze.png",
+            "lower": "jade/rail_starboard.png",
             "facing": 1
           }
         },
@@ -1632,7 +2374,7 @@
           "end_idx": 27,
           "front": {
             "upper": null,
-            "middle": "jade/porthole.png",
+            "middle": "jade/hull_starboard.png",
             "lower": null,
             "facing": 2
           },
@@ -1640,10 +2382,32 @@
         },
         {
           "start_idx": 27,
+          "end_idx": 230,
+          "front": {
+            "upper": null,
+            "middle": "jade/abyss2_2_mint.png",
+            "lower": null,
+            "facing": 2
+          },
+          "back": null
+        },
+        {
+          "start_idx": 230,
+          "end_idx": 231,
+          "front": {
+            "upper": null,
+            "middle": "jade/abyss2_1_mint.png",
+            "lower": null,
+            "facing": 2
+          },
+          "back": null
+        },
+        {
+          "start_idx": 231,
           "end_idx": 50,
           "front": {
             "upper": null,
-            "middle": "jade/porthole.png",
+            "middle": "jade/abyss2_0_mint.png",
             "lower": null,
             "facing": 2
           },
@@ -1654,7 +2418,7 @@
           "end_idx": 51,
           "front": {
             "upper": null,
-            "middle": "jade/porthole.png",
+            "middle": "jade/hull_starboard.png",
             "lower": null,
             "facing": 2
           },
@@ -1664,15 +2428,15 @@
           "start_idx": 51,
           "end_idx": 52,
           "front": {
-            "upper": "jade/glaze.png",
+            "upper": "jade/rail_starboard.png",
             "middle": null,
-            "lower": "jade/glaze.png",
+            "lower": "jade/rail_starboard.png",
             "facing": 2
           },
           "back": {
-            "upper": "jade/glaze.png",
+            "upper": "jade/rail_starboard.png",
             "middle": null,
-            "lower": "jade/glaze.png",
+            "lower": "jade/rail_starboard.png",
             "facing": 4
           }
         },
@@ -1681,7 +2445,7 @@
           "end_idx": 53,
           "front": {
             "upper": null,
-            "middle": "jade/porthole.png",
+            "middle": "jade/hull_starboard.png",
             "lower": null,
             "facing": 2
           },
@@ -1692,7 +2456,7 @@
           "end_idx": 4,
           "front": {
             "upper": null,
-            "middle": "jade/porthole.png",
+            "middle": "jade/hull_twin.png",
             "lower": null,
             "facing": 2
           },
@@ -1708,7 +2472,7 @@
               "end_idx": 55,
               "front": {
                 "upper": null,
-                "middle": "jade/glaze.png",
+                "middle": "jade/buoy_starboard_gold.png",
                 "lower": null,
                 "facing": 2
               },
@@ -1719,7 +2483,7 @@
               "end_idx": 56,
               "front": {
                 "upper": null,
-                "middle": "jade/glaze.png",
+                "middle": "jade/buoy_starboard_gold.png",
                 "lower": null,
                 "facing": 2
               },
@@ -1730,7 +2494,7 @@
               "end_idx": 57,
               "front": {
                 "upper": null,
-                "middle": "jade/glaze.png",
+                "middle": "jade/buoy_starboard_gold.png",
                 "lower": null,
                 "facing": 2
               },
@@ -1741,7 +2505,7 @@
               "end_idx": 54,
               "front": {
                 "upper": null,
-                "middle": "jade/glaze.png",
+                "middle": "jade/buoy_starboard_gold.png",
                 "lower": null,
                 "facing": 2
               },
@@ -1750,9 +2514,9 @@
           ],
           "bottom": 1,
           "top": 13,
-          "side_texture": "jade/glaze.png",
-          "top_texture": "jade/deck.png",
-          "bottom_texture": "jade/roof.png"
+          "side_texture": "jade/buoy_starboard_gold.png",
+          "top_texture": "jade/hull_crown.png",
+          "bottom_texture": "jade/hull_crown.png"
         },
         {
           "id": 1,
@@ -1762,7 +2526,7 @@
               "end_idx": 59,
               "front": {
                 "upper": null,
-                "middle": "jade/deck.png",
+                "middle": "jade/hull_cargo.png",
                 "lower": null,
                 "facing": 2
               },
@@ -1773,7 +2537,7 @@
               "end_idx": 60,
               "front": {
                 "upper": null,
-                "middle": "jade/deck.png",
+                "middle": "jade/hull_cargo.png",
                 "lower": null,
                 "facing": 2
               },
@@ -1784,7 +2548,7 @@
               "end_idx": 61,
               "front": {
                 "upper": null,
-                "middle": "jade/deck.png",
+                "middle": "jade/hull_cargo.png",
                 "lower": null,
                 "facing": 2
               },
@@ -1795,7 +2559,7 @@
               "end_idx": 58,
               "front": {
                 "upper": null,
-                "middle": "jade/deck.png",
+                "middle": "jade/hull_cargo.png",
                 "lower": null,
                 "facing": 2
               },
@@ -1804,9 +2568,9 @@
           ],
           "bottom": 1,
           "top": 6,
-          "side_texture": "jade/deck.png",
-          "top_texture": "jade/deck.png",
-          "bottom_texture": "jade/roof.png"
+          "side_texture": "jade/hull_cargo.png",
+          "top_texture": "jade/hull_crown.png",
+          "bottom_texture": "jade/hull_crown.png"
         },
         {
           "id": 2,
@@ -1816,7 +2580,7 @@
               "end_idx": 63,
               "front": {
                 "upper": null,
-                "middle": "jade/glaze.png",
+                "middle": "jade/buoy_starboard_gold.png",
                 "lower": null,
                 "facing": 2
               },
@@ -1827,7 +2591,7 @@
               "end_idx": 64,
               "front": {
                 "upper": null,
-                "middle": "jade/glaze.png",
+                "middle": "jade/buoy_starboard_gold.png",
                 "lower": null,
                 "facing": 2
               },
@@ -1838,7 +2602,7 @@
               "end_idx": 65,
               "front": {
                 "upper": null,
-                "middle": "jade/glaze.png",
+                "middle": "jade/buoy_starboard_gold.png",
                 "lower": null,
                 "facing": 2
               },
@@ -1849,7 +2613,7 @@
               "end_idx": 62,
               "front": {
                 "upper": null,
-                "middle": "jade/glaze.png",
+                "middle": "jade/buoy_starboard_gold.png",
                 "lower": null,
                 "facing": 2
               },
@@ -1858,9 +2622,9 @@
           ],
           "bottom": 1,
           "top": 13,
-          "side_texture": "jade/glaze.png",
-          "top_texture": "jade/deck.png",
-          "bottom_texture": "jade/roof.png"
+          "side_texture": "jade/buoy_starboard_gold.png",
+          "top_texture": "jade/hull_crown.png",
+          "bottom_texture": "jade/hull_crown.png"
         },
         {
           "id": 3,
@@ -1870,7 +2634,7 @@
               "end_idx": 67,
               "front": {
                 "upper": null,
-                "middle": "jade/deck.png",
+                "middle": "jade/hull_cargo.png",
                 "lower": null,
                 "facing": 2
               },
@@ -1881,7 +2645,7 @@
               "end_idx": 68,
               "front": {
                 "upper": null,
-                "middle": "jade/deck.png",
+                "middle": "jade/hull_cargo.png",
                 "lower": null,
                 "facing": 2
               },
@@ -1892,7 +2656,7 @@
               "end_idx": 69,
               "front": {
                 "upper": null,
-                "middle": "jade/deck.png",
+                "middle": "jade/hull_cargo.png",
                 "lower": null,
                 "facing": 2
               },
@@ -1903,7 +2667,7 @@
               "end_idx": 66,
               "front": {
                 "upper": null,
-                "middle": "jade/deck.png",
+                "middle": "jade/hull_cargo.png",
                 "lower": null,
                 "facing": 2
               },
@@ -1912,15 +2676,211 @@
           ],
           "bottom": 1,
           "top": 6,
-          "side_texture": "jade/deck.png",
-          "top_texture": "jade/deck.png",
-          "bottom_texture": "jade/roof.png"
+          "side_texture": "jade/hull_cargo.png",
+          "top_texture": "jade/hull_crown.png",
+          "bottom_texture": "jade/hull_crown.png"
+        },
+        {
+          "id": 4,
+          "edges": [
+            {
+              "start_idx": 232,
+              "end_idx": 233,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_starboard.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 233,
+              "end_idx": 234,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_starboard.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 234,
+              "end_idx": 235,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_starboard.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 235,
+              "end_idx": 236,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_starboard.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 236,
+              "end_idx": 237,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_starboard.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 237,
+              "end_idx": 238,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_starboard.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 238,
+              "end_idx": 239,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_starboard.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 239,
+              "end_idx": 232,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_starboard.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            }
+          ],
+          "bottom": 11.9,
+          "top": 14,
+          "side_texture": "jade/rail_starboard.png",
+          "top_texture": "jade/hull_crown.png",
+          "bottom_texture": "jade/hull_crown.png"
+        },
+        {
+          "id": 5,
+          "edges": [
+            {
+              "start_idx": 240,
+              "end_idx": 241,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_starboard.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 241,
+              "end_idx": 242,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_starboard.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 242,
+              "end_idx": 243,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_starboard.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 243,
+              "end_idx": 244,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_starboard.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 244,
+              "end_idx": 245,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_starboard.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 245,
+              "end_idx": 246,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_starboard.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 246,
+              "end_idx": 247,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_starboard.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 247,
+              "end_idx": 240,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_starboard.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            }
+          ],
+          "bottom": 11.9,
+          "top": 14,
+          "side_texture": "jade/rail_starboard.png",
+          "top_texture": "jade/hull_crown.png",
+          "bottom_texture": "jade/hull_crown.png"
         }
       ],
       "floor_height": 1,
-      "ceiling_height": 19,
-      "floor_texture": "jade/deck.png",
-      "ceiling_texture": "jade/roof.png",
+      "ceiling_height": 14,
+      "floor_texture": "jade/teak_deep.png",
+      "ceiling_texture": "jade/hull_crown.png",
       "id": 2
     },
     {
@@ -1930,7 +2890,7 @@
           "end_idx": 71,
           "front": {
             "upper": null,
-            "middle": "jade/porthole.png",
+            "middle": "jade/hull_twin.png",
             "lower": null,
             "facing": 3
           },
@@ -1940,15 +2900,15 @@
           "start_idx": 71,
           "end_idx": 72,
           "front": {
-            "upper": "jade/glaze.png",
+            "upper": "jade/rail_port.png",
             "middle": null,
-            "lower": "jade/glaze.png",
+            "lower": "jade/rail_port.png",
             "facing": 3
           },
           "back": {
-            "upper": "jade/glaze.png",
+            "upper": "jade/rail_port.png",
             "middle": null,
-            "lower": "jade/glaze.png",
+            "lower": "jade/rail_port.png",
             "facing": 5
           }
         },
@@ -1957,7 +2917,7 @@
           "end_idx": 73,
           "front": {
             "upper": null,
-            "middle": "jade/porthole.png",
+            "middle": "jade/hull_twin.png",
             "lower": null,
             "facing": 3
           },
@@ -1968,7 +2928,7 @@
           "end_idx": 24,
           "front": {
             "upper": null,
-            "middle": "jade/glaze.png",
+            "middle": "jade/hull_port.png",
             "lower": null,
             "facing": 3
           },
@@ -1979,7 +2939,7 @@
           "end_idx": 23,
           "front": {
             "upper": null,
-            "middle": "jade/porthole.png",
+            "middle": "jade/hull_twin.png",
             "lower": null,
             "facing": 3
           },
@@ -1989,15 +2949,15 @@
           "start_idx": 23,
           "end_idx": 22,
           "front": {
-            "upper": "jade/glaze.png",
+            "upper": "jade/rail_port.png",
             "middle": null,
-            "lower": "jade/glaze.png",
+            "lower": "jade/rail_port.png",
             "facing": 3
           },
           "back": {
-            "upper": "jade/glaze.png",
+            "upper": "jade/rail_port.png",
             "middle": null,
-            "lower": "jade/glaze.png",
+            "lower": "jade/rail_port.png",
             "facing": 1
           }
         },
@@ -2006,7 +2966,7 @@
           "end_idx": 1,
           "front": {
             "upper": null,
-            "middle": "jade/porthole.png",
+            "middle": "jade/hull_twin.png",
             "lower": null,
             "facing": 3
           },
@@ -2014,10 +2974,32 @@
         },
         {
           "start_idx": 1,
+          "end_idx": 248,
+          "front": {
+            "upper": null,
+            "middle": "jade/abyss1_2_blue.png",
+            "lower": null,
+            "facing": 3
+          },
+          "back": null
+        },
+        {
+          "start_idx": 248,
+          "end_idx": 249,
+          "front": {
+            "upper": null,
+            "middle": "jade/abyss1_1_blue.png",
+            "lower": null,
+            "facing": 3
+          },
+          "back": null
+        },
+        {
+          "start_idx": 249,
           "end_idx": 70,
           "front": {
             "upper": null,
-            "middle": "jade/porthole.png",
+            "middle": "jade/abyss1_0_blue.png",
             "lower": null,
             "facing": 3
           },
@@ -2033,7 +3015,7 @@
               "end_idx": 75,
               "front": {
                 "upper": null,
-                "middle": "jade/glaze.png",
+                "middle": "jade/buoy_port_gold.png",
                 "lower": null,
                 "facing": 3
               },
@@ -2044,7 +3026,7 @@
               "end_idx": 76,
               "front": {
                 "upper": null,
-                "middle": "jade/glaze.png",
+                "middle": "jade/buoy_port_gold.png",
                 "lower": null,
                 "facing": 3
               },
@@ -2055,7 +3037,7 @@
               "end_idx": 77,
               "front": {
                 "upper": null,
-                "middle": "jade/glaze.png",
+                "middle": "jade/buoy_port_gold.png",
                 "lower": null,
                 "facing": 3
               },
@@ -2066,7 +3048,7 @@
               "end_idx": 74,
               "front": {
                 "upper": null,
-                "middle": "jade/glaze.png",
+                "middle": "jade/buoy_port_gold.png",
                 "lower": null,
                 "facing": 3
               },
@@ -2075,9 +3057,9 @@
           ],
           "bottom": 1,
           "top": 13,
-          "side_texture": "jade/glaze.png",
-          "top_texture": "jade/deck.png",
-          "bottom_texture": "jade/roof.png"
+          "side_texture": "jade/buoy_port_gold.png",
+          "top_texture": "jade/hull_crown.png",
+          "bottom_texture": "jade/hull_crown.png"
         },
         {
           "id": 1,
@@ -2087,7 +3069,7 @@
               "end_idx": 79,
               "front": {
                 "upper": null,
-                "middle": "jade/deck.png",
+                "middle": "jade/hull_cargo.png",
                 "lower": null,
                 "facing": 3
               },
@@ -2098,7 +3080,7 @@
               "end_idx": 80,
               "front": {
                 "upper": null,
-                "middle": "jade/deck.png",
+                "middle": "jade/hull_cargo.png",
                 "lower": null,
                 "facing": 3
               },
@@ -2109,7 +3091,7 @@
               "end_idx": 81,
               "front": {
                 "upper": null,
-                "middle": "jade/deck.png",
+                "middle": "jade/hull_cargo.png",
                 "lower": null,
                 "facing": 3
               },
@@ -2120,7 +3102,7 @@
               "end_idx": 78,
               "front": {
                 "upper": null,
-                "middle": "jade/deck.png",
+                "middle": "jade/hull_cargo.png",
                 "lower": null,
                 "facing": 3
               },
@@ -2129,9 +3111,9 @@
           ],
           "bottom": 1,
           "top": 6,
-          "side_texture": "jade/deck.png",
-          "top_texture": "jade/deck.png",
-          "bottom_texture": "jade/roof.png"
+          "side_texture": "jade/hull_cargo.png",
+          "top_texture": "jade/hull_crown.png",
+          "bottom_texture": "jade/hull_crown.png"
         },
         {
           "id": 2,
@@ -2141,7 +3123,7 @@
               "end_idx": 83,
               "front": {
                 "upper": null,
-                "middle": "jade/glaze.png",
+                "middle": "jade/buoy_port_gold.png",
                 "lower": null,
                 "facing": 3
               },
@@ -2152,7 +3134,7 @@
               "end_idx": 84,
               "front": {
                 "upper": null,
-                "middle": "jade/glaze.png",
+                "middle": "jade/buoy_port_gold.png",
                 "lower": null,
                 "facing": 3
               },
@@ -2163,7 +3145,7 @@
               "end_idx": 85,
               "front": {
                 "upper": null,
-                "middle": "jade/glaze.png",
+                "middle": "jade/buoy_port_gold.png",
                 "lower": null,
                 "facing": 3
               },
@@ -2174,7 +3156,7 @@
               "end_idx": 82,
               "front": {
                 "upper": null,
-                "middle": "jade/glaze.png",
+                "middle": "jade/buoy_port_gold.png",
                 "lower": null,
                 "facing": 3
               },
@@ -2183,9 +3165,9 @@
           ],
           "bottom": 1,
           "top": 13,
-          "side_texture": "jade/glaze.png",
-          "top_texture": "jade/deck.png",
-          "bottom_texture": "jade/roof.png"
+          "side_texture": "jade/buoy_port_gold.png",
+          "top_texture": "jade/hull_crown.png",
+          "bottom_texture": "jade/hull_crown.png"
         },
         {
           "id": 3,
@@ -2195,7 +3177,7 @@
               "end_idx": 87,
               "front": {
                 "upper": null,
-                "middle": "jade/deck.png",
+                "middle": "jade/hull_cargo.png",
                 "lower": null,
                 "facing": 3
               },
@@ -2206,7 +3188,7 @@
               "end_idx": 88,
               "front": {
                 "upper": null,
-                "middle": "jade/deck.png",
+                "middle": "jade/hull_cargo.png",
                 "lower": null,
                 "facing": 3
               },
@@ -2217,7 +3199,7 @@
               "end_idx": 89,
               "front": {
                 "upper": null,
-                "middle": "jade/deck.png",
+                "middle": "jade/hull_cargo.png",
                 "lower": null,
                 "facing": 3
               },
@@ -2228,7 +3210,7 @@
               "end_idx": 86,
               "front": {
                 "upper": null,
-                "middle": "jade/deck.png",
+                "middle": "jade/hull_cargo.png",
                 "lower": null,
                 "facing": 3
               },
@@ -2237,15 +3219,211 @@
           ],
           "bottom": 1,
           "top": 6,
-          "side_texture": "jade/deck.png",
-          "top_texture": "jade/deck.png",
-          "bottom_texture": "jade/roof.png"
+          "side_texture": "jade/hull_cargo.png",
+          "top_texture": "jade/hull_crown.png",
+          "bottom_texture": "jade/hull_crown.png"
+        },
+        {
+          "id": 4,
+          "edges": [
+            {
+              "start_idx": 250,
+              "end_idx": 251,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_port.png",
+                "lower": null,
+                "facing": 3
+              },
+              "back": null
+            },
+            {
+              "start_idx": 251,
+              "end_idx": 252,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_port.png",
+                "lower": null,
+                "facing": 3
+              },
+              "back": null
+            },
+            {
+              "start_idx": 252,
+              "end_idx": 253,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_port.png",
+                "lower": null,
+                "facing": 3
+              },
+              "back": null
+            },
+            {
+              "start_idx": 253,
+              "end_idx": 254,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_port.png",
+                "lower": null,
+                "facing": 3
+              },
+              "back": null
+            },
+            {
+              "start_idx": 254,
+              "end_idx": 255,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_port.png",
+                "lower": null,
+                "facing": 3
+              },
+              "back": null
+            },
+            {
+              "start_idx": 255,
+              "end_idx": 256,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_port.png",
+                "lower": null,
+                "facing": 3
+              },
+              "back": null
+            },
+            {
+              "start_idx": 256,
+              "end_idx": 257,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_port.png",
+                "lower": null,
+                "facing": 3
+              },
+              "back": null
+            },
+            {
+              "start_idx": 257,
+              "end_idx": 250,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_port.png",
+                "lower": null,
+                "facing": 3
+              },
+              "back": null
+            }
+          ],
+          "bottom": 11.9,
+          "top": 14,
+          "side_texture": "jade/rail_port.png",
+          "top_texture": "jade/hull_crown.png",
+          "bottom_texture": "jade/hull_crown.png"
+        },
+        {
+          "id": 5,
+          "edges": [
+            {
+              "start_idx": 258,
+              "end_idx": 259,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_port.png",
+                "lower": null,
+                "facing": 3
+              },
+              "back": null
+            },
+            {
+              "start_idx": 259,
+              "end_idx": 260,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_port.png",
+                "lower": null,
+                "facing": 3
+              },
+              "back": null
+            },
+            {
+              "start_idx": 260,
+              "end_idx": 261,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_port.png",
+                "lower": null,
+                "facing": 3
+              },
+              "back": null
+            },
+            {
+              "start_idx": 261,
+              "end_idx": 262,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_port.png",
+                "lower": null,
+                "facing": 3
+              },
+              "back": null
+            },
+            {
+              "start_idx": 262,
+              "end_idx": 263,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_port.png",
+                "lower": null,
+                "facing": 3
+              },
+              "back": null
+            },
+            {
+              "start_idx": 263,
+              "end_idx": 264,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_port.png",
+                "lower": null,
+                "facing": 3
+              },
+              "back": null
+            },
+            {
+              "start_idx": 264,
+              "end_idx": 265,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_port.png",
+                "lower": null,
+                "facing": 3
+              },
+              "back": null
+            },
+            {
+              "start_idx": 265,
+              "end_idx": 258,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_port.png",
+                "lower": null,
+                "facing": 3
+              },
+              "back": null
+            }
+          ],
+          "bottom": 11.9,
+          "top": 14,
+          "side_texture": "jade/rail_port.png",
+          "top_texture": "jade/hull_crown.png",
+          "bottom_texture": "jade/hull_crown.png"
         }
       ],
       "floor_height": 1,
-      "ceiling_height": 19,
-      "floor_texture": "jade/deck.png",
-      "ceiling_texture": "jade/roof.png",
+      "ceiling_height": 14,
+      "floor_texture": "jade/teak_deep.png",
+      "ceiling_texture": "jade/hull_crown.png",
       "id": 3
     },
     {
@@ -2255,7 +3433,7 @@
           "end_idx": 52,
           "front": {
             "upper": null,
-            "middle": "jade/porthole.png",
+            "middle": "jade/hull_starboard.png",
             "lower": null,
             "facing": 4
           },
@@ -2265,15 +3443,15 @@
           "start_idx": 52,
           "end_idx": 51,
           "front": {
-            "upper": "jade/glaze.png",
+            "upper": "jade/rail_starboard.png",
             "middle": null,
-            "lower": "jade/glaze.png",
+            "lower": "jade/rail_starboard.png",
             "facing": 4
           },
           "back": {
-            "upper": "jade/glaze.png",
+            "upper": "jade/rail_starboard.png",
             "middle": null,
-            "lower": "jade/glaze.png",
+            "lower": "jade/rail_starboard.png",
             "facing": 2
           }
         },
@@ -2282,7 +3460,7 @@
           "end_idx": 50,
           "front": {
             "upper": null,
-            "middle": "jade/porthole.png",
+            "middle": "jade/hull_starboard.png",
             "lower": null,
             "facing": 4
           },
@@ -2293,7 +3471,7 @@
           "end_idx": 90,
           "front": {
             "upper": null,
-            "middle": "jade/porthole.png",
+            "middle": "jade/hull_starboard.png",
             "lower": null,
             "facing": 4
           },
@@ -2303,15 +3481,15 @@
           "start_idx": 90,
           "end_idx": 91,
           "front": {
-            "upper": "jade/glaze.png",
+            "upper": "jade/rail_starboard.png",
             "middle": null,
-            "lower": "jade/glaze.png",
+            "lower": "jade/rail_starboard.png",
             "facing": 4
           },
           "back": {
-            "upper": "jade/glaze.png",
+            "upper": "jade/rail_starboard.png",
             "middle": null,
-            "lower": "jade/glaze.png",
+            "lower": "jade/rail_starboard.png",
             "facing": 6
           }
         },
@@ -2320,7 +3498,7 @@
           "end_idx": 92,
           "front": {
             "upper": null,
-            "middle": "jade/porthole.png",
+            "middle": "jade/hull_starboard.png",
             "lower": null,
             "facing": 4
           },
@@ -2328,10 +3506,32 @@
         },
         {
           "start_idx": 92,
+          "end_idx": 266,
+          "front": {
+            "upper": null,
+            "middle": "jade/abyss2_2_mint.png",
+            "lower": null,
+            "facing": 4
+          },
+          "back": null
+        },
+        {
+          "start_idx": 266,
+          "end_idx": 267,
+          "front": {
+            "upper": null,
+            "middle": "jade/abyss2_1_mint.png",
+            "lower": null,
+            "facing": 4
+          },
+          "back": null
+        },
+        {
+          "start_idx": 267,
           "end_idx": 93,
           "front": {
             "upper": null,
-            "middle": "jade/porthole.png",
+            "middle": "jade/abyss2_0_mint.png",
             "lower": null,
             "facing": 4
           },
@@ -2342,7 +3542,7 @@
           "end_idx": 53,
           "front": {
             "upper": null,
-            "middle": "jade/porthole.png",
+            "middle": "jade/hull_twin.png",
             "lower": null,
             "facing": 4
           },
@@ -2358,7 +3558,7 @@
               "end_idx": 95,
               "front": {
                 "upper": null,
-                "middle": "jade/glaze.png",
+                "middle": "jade/buoy_starboard_gold.png",
                 "lower": null,
                 "facing": 4
               },
@@ -2369,7 +3569,7 @@
               "end_idx": 96,
               "front": {
                 "upper": null,
-                "middle": "jade/glaze.png",
+                "middle": "jade/buoy_starboard_gold.png",
                 "lower": null,
                 "facing": 4
               },
@@ -2380,7 +3580,7 @@
               "end_idx": 97,
               "front": {
                 "upper": null,
-                "middle": "jade/glaze.png",
+                "middle": "jade/buoy_starboard_gold.png",
                 "lower": null,
                 "facing": 4
               },
@@ -2391,7 +3591,7 @@
               "end_idx": 94,
               "front": {
                 "upper": null,
-                "middle": "jade/glaze.png",
+                "middle": "jade/buoy_starboard_gold.png",
                 "lower": null,
                 "facing": 4
               },
@@ -2400,9 +3600,9 @@
           ],
           "bottom": 2,
           "top": 14,
-          "side_texture": "jade/glaze.png",
-          "top_texture": "jade/deck.png",
-          "bottom_texture": "jade/roof.png"
+          "side_texture": "jade/buoy_starboard_gold.png",
+          "top_texture": "jade/hull_crown.png",
+          "bottom_texture": "jade/hull_crown.png"
         },
         {
           "id": 1,
@@ -2412,7 +3612,7 @@
               "end_idx": 99,
               "front": {
                 "upper": null,
-                "middle": "jade/deck.png",
+                "middle": "jade/hull_cargo.png",
                 "lower": null,
                 "facing": 4
               },
@@ -2423,7 +3623,7 @@
               "end_idx": 100,
               "front": {
                 "upper": null,
-                "middle": "jade/deck.png",
+                "middle": "jade/hull_cargo.png",
                 "lower": null,
                 "facing": 4
               },
@@ -2434,7 +3634,7 @@
               "end_idx": 101,
               "front": {
                 "upper": null,
-                "middle": "jade/deck.png",
+                "middle": "jade/hull_cargo.png",
                 "lower": null,
                 "facing": 4
               },
@@ -2445,7 +3645,7 @@
               "end_idx": 98,
               "front": {
                 "upper": null,
-                "middle": "jade/deck.png",
+                "middle": "jade/hull_cargo.png",
                 "lower": null,
                 "facing": 4
               },
@@ -2454,9 +3654,9 @@
           ],
           "bottom": 2,
           "top": 7,
-          "side_texture": "jade/deck.png",
-          "top_texture": "jade/deck.png",
-          "bottom_texture": "jade/roof.png"
+          "side_texture": "jade/hull_cargo.png",
+          "top_texture": "jade/hull_crown.png",
+          "bottom_texture": "jade/hull_crown.png"
         },
         {
           "id": 2,
@@ -2466,7 +3666,7 @@
               "end_idx": 103,
               "front": {
                 "upper": null,
-                "middle": "jade/glaze.png",
+                "middle": "jade/buoy_starboard_gold.png",
                 "lower": null,
                 "facing": 4
               },
@@ -2477,7 +3677,7 @@
               "end_idx": 104,
               "front": {
                 "upper": null,
-                "middle": "jade/glaze.png",
+                "middle": "jade/buoy_starboard_gold.png",
                 "lower": null,
                 "facing": 4
               },
@@ -2488,7 +3688,7 @@
               "end_idx": 105,
               "front": {
                 "upper": null,
-                "middle": "jade/glaze.png",
+                "middle": "jade/buoy_starboard_gold.png",
                 "lower": null,
                 "facing": 4
               },
@@ -2499,7 +3699,7 @@
               "end_idx": 102,
               "front": {
                 "upper": null,
-                "middle": "jade/glaze.png",
+                "middle": "jade/buoy_starboard_gold.png",
                 "lower": null,
                 "facing": 4
               },
@@ -2508,9 +3708,9 @@
           ],
           "bottom": 2,
           "top": 14,
-          "side_texture": "jade/glaze.png",
-          "top_texture": "jade/deck.png",
-          "bottom_texture": "jade/roof.png"
+          "side_texture": "jade/buoy_starboard_gold.png",
+          "top_texture": "jade/hull_crown.png",
+          "bottom_texture": "jade/hull_crown.png"
         },
         {
           "id": 3,
@@ -2520,7 +3720,7 @@
               "end_idx": 107,
               "front": {
                 "upper": null,
-                "middle": "jade/deck.png",
+                "middle": "jade/hull_cargo.png",
                 "lower": null,
                 "facing": 4
               },
@@ -2531,7 +3731,7 @@
               "end_idx": 108,
               "front": {
                 "upper": null,
-                "middle": "jade/deck.png",
+                "middle": "jade/hull_cargo.png",
                 "lower": null,
                 "facing": 4
               },
@@ -2542,7 +3742,7 @@
               "end_idx": 109,
               "front": {
                 "upper": null,
-                "middle": "jade/deck.png",
+                "middle": "jade/hull_cargo.png",
                 "lower": null,
                 "facing": 4
               },
@@ -2553,7 +3753,7 @@
               "end_idx": 106,
               "front": {
                 "upper": null,
-                "middle": "jade/deck.png",
+                "middle": "jade/hull_cargo.png",
                 "lower": null,
                 "facing": 4
               },
@@ -2562,25 +3762,243 @@
           ],
           "bottom": 2,
           "top": 7,
-          "side_texture": "jade/deck.png",
-          "top_texture": "jade/deck.png",
-          "bottom_texture": "jade/roof.png"
+          "side_texture": "jade/hull_cargo.png",
+          "top_texture": "jade/hull_crown.png",
+          "bottom_texture": "jade/hull_crown.png"
+        },
+        {
+          "id": 4,
+          "edges": [
+            {
+              "start_idx": 268,
+              "end_idx": 269,
+              "front": {
+                "upper": null,
+                "middle": "jade/buoy_starboard_gold.png",
+                "lower": null,
+                "facing": 4
+              },
+              "back": null
+            },
+            {
+              "start_idx": 269,
+              "end_idx": 270,
+              "front": {
+                "upper": null,
+                "middle": "jade/buoy_starboard_gold.png",
+                "lower": null,
+                "facing": 4
+              },
+              "back": null
+            },
+            {
+              "start_idx": 270,
+              "end_idx": 271,
+              "front": {
+                "upper": null,
+                "middle": "jade/buoy_starboard_gold.png",
+                "lower": null,
+                "facing": 4
+              },
+              "back": null
+            },
+            {
+              "start_idx": 271,
+              "end_idx": 272,
+              "front": {
+                "upper": null,
+                "middle": "jade/buoy_starboard_gold.png",
+                "lower": null,
+                "facing": 4
+              },
+              "back": null
+            },
+            {
+              "start_idx": 272,
+              "end_idx": 273,
+              "front": {
+                "upper": null,
+                "middle": "jade/buoy_starboard_gold.png",
+                "lower": null,
+                "facing": 4
+              },
+              "back": null
+            },
+            {
+              "start_idx": 273,
+              "end_idx": 274,
+              "front": {
+                "upper": null,
+                "middle": "jade/buoy_starboard_gold.png",
+                "lower": null,
+                "facing": 4
+              },
+              "back": null
+            },
+            {
+              "start_idx": 274,
+              "end_idx": 275,
+              "front": {
+                "upper": null,
+                "middle": "jade/buoy_starboard_gold.png",
+                "lower": null,
+                "facing": 4
+              },
+              "back": null
+            },
+            {
+              "start_idx": 275,
+              "end_idx": 268,
+              "front": {
+                "upper": null,
+                "middle": "jade/buoy_starboard_gold.png",
+                "lower": null,
+                "facing": 4
+              },
+              "back": null
+            }
+          ],
+          "bottom": 2,
+          "top": 6.4,
+          "side_texture": "jade/buoy_starboard_gold.png",
+          "top_texture": "jade/hull_crown.png",
+          "bottom_texture": "jade/hull_crown.png"
+        },
+        {
+          "id": 5,
+          "edges": [
+            {
+              "start_idx": 276,
+              "end_idx": 277,
+              "front": {
+                "upper": null,
+                "middle": "jade/buoy_starboard_gold.png",
+                "lower": null,
+                "facing": 4
+              },
+              "back": null
+            },
+            {
+              "start_idx": 277,
+              "end_idx": 278,
+              "front": {
+                "upper": null,
+                "middle": "jade/buoy_starboard_gold.png",
+                "lower": null,
+                "facing": 4
+              },
+              "back": null
+            },
+            {
+              "start_idx": 278,
+              "end_idx": 279,
+              "front": {
+                "upper": null,
+                "middle": "jade/buoy_starboard_gold.png",
+                "lower": null,
+                "facing": 4
+              },
+              "back": null
+            },
+            {
+              "start_idx": 279,
+              "end_idx": 280,
+              "front": {
+                "upper": null,
+                "middle": "jade/buoy_starboard_gold.png",
+                "lower": null,
+                "facing": 4
+              },
+              "back": null
+            },
+            {
+              "start_idx": 280,
+              "end_idx": 281,
+              "front": {
+                "upper": null,
+                "middle": "jade/buoy_starboard_gold.png",
+                "lower": null,
+                "facing": 4
+              },
+              "back": null
+            },
+            {
+              "start_idx": 281,
+              "end_idx": 282,
+              "front": {
+                "upper": null,
+                "middle": "jade/buoy_starboard_gold.png",
+                "lower": null,
+                "facing": 4
+              },
+              "back": null
+            },
+            {
+              "start_idx": 282,
+              "end_idx": 283,
+              "front": {
+                "upper": null,
+                "middle": "jade/buoy_starboard_gold.png",
+                "lower": null,
+                "facing": 4
+              },
+              "back": null
+            },
+            {
+              "start_idx": 283,
+              "end_idx": 276,
+              "front": {
+                "upper": null,
+                "middle": "jade/buoy_starboard_gold.png",
+                "lower": null,
+                "facing": 4
+              },
+              "back": null
+            }
+          ],
+          "bottom": 2,
+          "top": 6.4,
+          "side_texture": "jade/buoy_starboard_gold.png",
+          "top_texture": "jade/hull_crown.png",
+          "bottom_texture": "jade/hull_crown.png"
         }
       ],
       "floor_height": 2,
-      "ceiling_height": 20,
-      "floor_texture": "jade/deck.png",
-      "ceiling_texture": "jade/roof.png",
+      "ceiling_height": 17,
+      "floor_texture": "jade/teak_amber.png",
+      "ceiling_texture": "jade/hull_crown.png",
       "id": 4
     },
     {
       "walls": [
         {
           "start_idx": 110,
+          "end_idx": 284,
+          "front": {
+            "upper": null,
+            "middle": "jade/abyss1_2_blue.png",
+            "lower": null,
+            "facing": 5
+          },
+          "back": null
+        },
+        {
+          "start_idx": 284,
+          "end_idx": 285,
+          "front": {
+            "upper": null,
+            "middle": "jade/abyss1_1_blue.png",
+            "lower": null,
+            "facing": 5
+          },
+          "back": null
+        },
+        {
+          "start_idx": 285,
           "end_idx": 111,
           "front": {
             "upper": null,
-            "middle": "jade/porthole.png",
+            "middle": "jade/abyss1_0_blue.png",
             "lower": null,
             "facing": 5
           },
@@ -2591,7 +4009,7 @@
           "end_idx": 112,
           "front": {
             "upper": null,
-            "middle": "jade/porthole.png",
+            "middle": "jade/hull_port.png",
             "lower": null,
             "facing": 5
           },
@@ -2601,15 +4019,15 @@
           "start_idx": 112,
           "end_idx": 113,
           "front": {
-            "upper": "jade/glaze.png",
+            "upper": "jade/rail_port.png",
             "middle": null,
-            "lower": "jade/glaze.png",
+            "lower": "jade/rail_port.png",
             "facing": 5
           },
           "back": {
-            "upper": "jade/glaze.png",
+            "upper": "jade/rail_port.png",
             "middle": null,
-            "lower": "jade/glaze.png",
+            "lower": "jade/rail_port.png",
             "facing": 7
           }
         },
@@ -2618,7 +4036,7 @@
           "end_idx": 73,
           "front": {
             "upper": null,
-            "middle": "jade/porthole.png",
+            "middle": "jade/hull_port.png",
             "lower": null,
             "facing": 5
           },
@@ -2629,7 +4047,7 @@
           "end_idx": 72,
           "front": {
             "upper": null,
-            "middle": "jade/porthole.png",
+            "middle": "jade/hull_twin.png",
             "lower": null,
             "facing": 5
           },
@@ -2639,15 +4057,15 @@
           "start_idx": 72,
           "end_idx": 71,
           "front": {
-            "upper": "jade/glaze.png",
+            "upper": "jade/rail_port.png",
             "middle": null,
-            "lower": "jade/glaze.png",
+            "lower": "jade/rail_port.png",
             "facing": 5
           },
           "back": {
-            "upper": "jade/glaze.png",
+            "upper": "jade/rail_port.png",
             "middle": null,
-            "lower": "jade/glaze.png",
+            "lower": "jade/rail_port.png",
             "facing": 3
           }
         },
@@ -2656,7 +4074,7 @@
           "end_idx": 70,
           "front": {
             "upper": null,
-            "middle": "jade/porthole.png",
+            "middle": "jade/hull_twin.png",
             "lower": null,
             "facing": 5
           },
@@ -2667,7 +4085,7 @@
           "end_idx": 110,
           "front": {
             "upper": null,
-            "middle": "jade/glaze.png",
+            "middle": "jade/hull_port.png",
             "lower": null,
             "facing": 5
           },
@@ -2683,7 +4101,7 @@
               "end_idx": 115,
               "front": {
                 "upper": null,
-                "middle": "jade/glaze.png",
+                "middle": "jade/buoy_port_gold.png",
                 "lower": null,
                 "facing": 5
               },
@@ -2694,7 +4112,7 @@
               "end_idx": 116,
               "front": {
                 "upper": null,
-                "middle": "jade/glaze.png",
+                "middle": "jade/buoy_port_gold.png",
                 "lower": null,
                 "facing": 5
               },
@@ -2705,7 +4123,7 @@
               "end_idx": 117,
               "front": {
                 "upper": null,
-                "middle": "jade/glaze.png",
+                "middle": "jade/buoy_port_gold.png",
                 "lower": null,
                 "facing": 5
               },
@@ -2716,7 +4134,7 @@
               "end_idx": 114,
               "front": {
                 "upper": null,
-                "middle": "jade/glaze.png",
+                "middle": "jade/buoy_port_gold.png",
                 "lower": null,
                 "facing": 5
               },
@@ -2725,9 +4143,9 @@
           ],
           "bottom": 2,
           "top": 14,
-          "side_texture": "jade/glaze.png",
-          "top_texture": "jade/deck.png",
-          "bottom_texture": "jade/roof.png"
+          "side_texture": "jade/buoy_port_gold.png",
+          "top_texture": "jade/hull_crown.png",
+          "bottom_texture": "jade/hull_crown.png"
         },
         {
           "id": 1,
@@ -2737,7 +4155,7 @@
               "end_idx": 119,
               "front": {
                 "upper": null,
-                "middle": "jade/deck.png",
+                "middle": "jade/hull_cargo.png",
                 "lower": null,
                 "facing": 5
               },
@@ -2748,7 +4166,7 @@
               "end_idx": 120,
               "front": {
                 "upper": null,
-                "middle": "jade/deck.png",
+                "middle": "jade/hull_cargo.png",
                 "lower": null,
                 "facing": 5
               },
@@ -2759,7 +4177,7 @@
               "end_idx": 121,
               "front": {
                 "upper": null,
-                "middle": "jade/deck.png",
+                "middle": "jade/hull_cargo.png",
                 "lower": null,
                 "facing": 5
               },
@@ -2770,7 +4188,7 @@
               "end_idx": 118,
               "front": {
                 "upper": null,
-                "middle": "jade/deck.png",
+                "middle": "jade/hull_cargo.png",
                 "lower": null,
                 "facing": 5
               },
@@ -2779,9 +4197,9 @@
           ],
           "bottom": 2,
           "top": 7,
-          "side_texture": "jade/deck.png",
-          "top_texture": "jade/deck.png",
-          "bottom_texture": "jade/roof.png"
+          "side_texture": "jade/hull_cargo.png",
+          "top_texture": "jade/hull_crown.png",
+          "bottom_texture": "jade/hull_crown.png"
         },
         {
           "id": 2,
@@ -2791,7 +4209,7 @@
               "end_idx": 123,
               "front": {
                 "upper": null,
-                "middle": "jade/glaze.png",
+                "middle": "jade/buoy_port_gold.png",
                 "lower": null,
                 "facing": 5
               },
@@ -2802,7 +4220,7 @@
               "end_idx": 124,
               "front": {
                 "upper": null,
-                "middle": "jade/glaze.png",
+                "middle": "jade/buoy_port_gold.png",
                 "lower": null,
                 "facing": 5
               },
@@ -2813,7 +4231,7 @@
               "end_idx": 125,
               "front": {
                 "upper": null,
-                "middle": "jade/glaze.png",
+                "middle": "jade/buoy_port_gold.png",
                 "lower": null,
                 "facing": 5
               },
@@ -2824,7 +4242,7 @@
               "end_idx": 122,
               "front": {
                 "upper": null,
-                "middle": "jade/glaze.png",
+                "middle": "jade/buoy_port_gold.png",
                 "lower": null,
                 "facing": 5
               },
@@ -2833,9 +4251,9 @@
           ],
           "bottom": 2,
           "top": 14,
-          "side_texture": "jade/glaze.png",
-          "top_texture": "jade/deck.png",
-          "bottom_texture": "jade/roof.png"
+          "side_texture": "jade/buoy_port_gold.png",
+          "top_texture": "jade/hull_crown.png",
+          "bottom_texture": "jade/hull_crown.png"
         },
         {
           "id": 3,
@@ -2845,7 +4263,7 @@
               "end_idx": 127,
               "front": {
                 "upper": null,
-                "middle": "jade/deck.png",
+                "middle": "jade/hull_cargo.png",
                 "lower": null,
                 "facing": 5
               },
@@ -2856,7 +4274,7 @@
               "end_idx": 128,
               "front": {
                 "upper": null,
-                "middle": "jade/deck.png",
+                "middle": "jade/hull_cargo.png",
                 "lower": null,
                 "facing": 5
               },
@@ -2867,7 +4285,7 @@
               "end_idx": 129,
               "front": {
                 "upper": null,
-                "middle": "jade/deck.png",
+                "middle": "jade/hull_cargo.png",
                 "lower": null,
                 "facing": 5
               },
@@ -2878,7 +4296,7 @@
               "end_idx": 126,
               "front": {
                 "upper": null,
-                "middle": "jade/deck.png",
+                "middle": "jade/hull_cargo.png",
                 "lower": null,
                 "facing": 5
               },
@@ -2887,15 +4305,211 @@
           ],
           "bottom": 2,
           "top": 7,
-          "side_texture": "jade/deck.png",
-          "top_texture": "jade/deck.png",
-          "bottom_texture": "jade/roof.png"
+          "side_texture": "jade/hull_cargo.png",
+          "top_texture": "jade/hull_crown.png",
+          "bottom_texture": "jade/hull_crown.png"
+        },
+        {
+          "id": 4,
+          "edges": [
+            {
+              "start_idx": 286,
+              "end_idx": 287,
+              "front": {
+                "upper": null,
+                "middle": "jade/buoy_port_gold.png",
+                "lower": null,
+                "facing": 5
+              },
+              "back": null
+            },
+            {
+              "start_idx": 287,
+              "end_idx": 288,
+              "front": {
+                "upper": null,
+                "middle": "jade/buoy_port_gold.png",
+                "lower": null,
+                "facing": 5
+              },
+              "back": null
+            },
+            {
+              "start_idx": 288,
+              "end_idx": 289,
+              "front": {
+                "upper": null,
+                "middle": "jade/buoy_port_gold.png",
+                "lower": null,
+                "facing": 5
+              },
+              "back": null
+            },
+            {
+              "start_idx": 289,
+              "end_idx": 290,
+              "front": {
+                "upper": null,
+                "middle": "jade/buoy_port_gold.png",
+                "lower": null,
+                "facing": 5
+              },
+              "back": null
+            },
+            {
+              "start_idx": 290,
+              "end_idx": 291,
+              "front": {
+                "upper": null,
+                "middle": "jade/buoy_port_gold.png",
+                "lower": null,
+                "facing": 5
+              },
+              "back": null
+            },
+            {
+              "start_idx": 291,
+              "end_idx": 292,
+              "front": {
+                "upper": null,
+                "middle": "jade/buoy_port_gold.png",
+                "lower": null,
+                "facing": 5
+              },
+              "back": null
+            },
+            {
+              "start_idx": 292,
+              "end_idx": 293,
+              "front": {
+                "upper": null,
+                "middle": "jade/buoy_port_gold.png",
+                "lower": null,
+                "facing": 5
+              },
+              "back": null
+            },
+            {
+              "start_idx": 293,
+              "end_idx": 286,
+              "front": {
+                "upper": null,
+                "middle": "jade/buoy_port_gold.png",
+                "lower": null,
+                "facing": 5
+              },
+              "back": null
+            }
+          ],
+          "bottom": 2,
+          "top": 6.4,
+          "side_texture": "jade/buoy_port_gold.png",
+          "top_texture": "jade/hull_crown.png",
+          "bottom_texture": "jade/hull_crown.png"
+        },
+        {
+          "id": 5,
+          "edges": [
+            {
+              "start_idx": 294,
+              "end_idx": 295,
+              "front": {
+                "upper": null,
+                "middle": "jade/buoy_port_gold.png",
+                "lower": null,
+                "facing": 5
+              },
+              "back": null
+            },
+            {
+              "start_idx": 295,
+              "end_idx": 296,
+              "front": {
+                "upper": null,
+                "middle": "jade/buoy_port_gold.png",
+                "lower": null,
+                "facing": 5
+              },
+              "back": null
+            },
+            {
+              "start_idx": 296,
+              "end_idx": 297,
+              "front": {
+                "upper": null,
+                "middle": "jade/buoy_port_gold.png",
+                "lower": null,
+                "facing": 5
+              },
+              "back": null
+            },
+            {
+              "start_idx": 297,
+              "end_idx": 298,
+              "front": {
+                "upper": null,
+                "middle": "jade/buoy_port_gold.png",
+                "lower": null,
+                "facing": 5
+              },
+              "back": null
+            },
+            {
+              "start_idx": 298,
+              "end_idx": 299,
+              "front": {
+                "upper": null,
+                "middle": "jade/buoy_port_gold.png",
+                "lower": null,
+                "facing": 5
+              },
+              "back": null
+            },
+            {
+              "start_idx": 299,
+              "end_idx": 300,
+              "front": {
+                "upper": null,
+                "middle": "jade/buoy_port_gold.png",
+                "lower": null,
+                "facing": 5
+              },
+              "back": null
+            },
+            {
+              "start_idx": 300,
+              "end_idx": 301,
+              "front": {
+                "upper": null,
+                "middle": "jade/buoy_port_gold.png",
+                "lower": null,
+                "facing": 5
+              },
+              "back": null
+            },
+            {
+              "start_idx": 301,
+              "end_idx": 294,
+              "front": {
+                "upper": null,
+                "middle": "jade/buoy_port_gold.png",
+                "lower": null,
+                "facing": 5
+              },
+              "back": null
+            }
+          ],
+          "bottom": 2,
+          "top": 6.4,
+          "side_texture": "jade/buoy_port_gold.png",
+          "top_texture": "jade/hull_crown.png",
+          "bottom_texture": "jade/hull_crown.png"
         }
       ],
       "floor_height": 2,
-      "ceiling_height": 20,
-      "floor_texture": "jade/deck.png",
-      "ceiling_texture": "jade/roof.png",
+      "ceiling_height": 17,
+      "floor_texture": "jade/teak_amber.png",
+      "ceiling_texture": "jade/hull_crown.png",
       "id": 5
     },
     {
@@ -2905,7 +4519,7 @@
           "end_idx": 130,
           "front": {
             "upper": null,
-            "middle": "jade/glaze.png",
+            "middle": "jade/hull_starboard.png",
             "lower": null,
             "facing": 6
           },
@@ -2913,10 +4527,32 @@
         },
         {
           "start_idx": 130,
+          "end_idx": 304,
+          "front": {
+            "upper": null,
+            "middle": "jade/abyss0_2_mint.png",
+            "lower": null,
+            "facing": 6
+          },
+          "back": null
+        },
+        {
+          "start_idx": 304,
+          "end_idx": 305,
+          "front": {
+            "upper": null,
+            "middle": "jade/abyss0_1_mint.png",
+            "lower": null,
+            "facing": 6
+          },
+          "back": null
+        },
+        {
+          "start_idx": 305,
           "end_idx": 131,
           "front": {
             "upper": null,
-            "middle": "jade/porthole.png",
+            "middle": "jade/abyss0_0_mint.png",
             "lower": null,
             "facing": 6
           },
@@ -2924,10 +4560,32 @@
         },
         {
           "start_idx": 131,
+          "end_idx": 302,
+          "front": {
+            "upper": null,
+            "middle": "jade/abyss2_2_mint.png",
+            "lower": null,
+            "facing": 6
+          },
+          "back": null
+        },
+        {
+          "start_idx": 302,
+          "end_idx": 303,
+          "front": {
+            "upper": null,
+            "middle": "jade/abyss2_1_mint.png",
+            "lower": null,
+            "facing": 6
+          },
+          "back": null
+        },
+        {
+          "start_idx": 303,
           "end_idx": 92,
           "front": {
             "upper": null,
-            "middle": "jade/glaze.png",
+            "middle": "jade/abyss2_0_mint.png",
             "lower": null,
             "facing": 6
           },
@@ -2938,7 +4596,7 @@
           "end_idx": 91,
           "front": {
             "upper": null,
-            "middle": "jade/porthole.png",
+            "middle": "jade/hull_twin.png",
             "lower": null,
             "facing": 6
           },
@@ -2948,15 +4606,15 @@
           "start_idx": 91,
           "end_idx": 90,
           "front": {
-            "upper": "jade/glaze.png",
+            "upper": "jade/rail_starboard.png",
             "middle": null,
-            "lower": "jade/glaze.png",
+            "lower": "jade/rail_starboard.png",
             "facing": 6
           },
           "back": {
-            "upper": "jade/glaze.png",
+            "upper": "jade/rail_starboard.png",
             "middle": null,
-            "lower": "jade/glaze.png",
+            "lower": "jade/rail_starboard.png",
             "facing": 4
           }
         },
@@ -2965,7 +4623,7 @@
           "end_idx": 50,
           "front": {
             "upper": null,
-            "middle": "jade/porthole.png",
+            "middle": "jade/hull_twin.png",
             "lower": null,
             "facing": 6
           },
@@ -2981,7 +4639,7 @@
               "end_idx": 133,
               "front": {
                 "upper": null,
-                "middle": "jade/glaze.png",
+                "middle": "jade/buoy_starboard_gold.png",
                 "lower": null,
                 "facing": 6
               },
@@ -2992,7 +4650,7 @@
               "end_idx": 134,
               "front": {
                 "upper": null,
-                "middle": "jade/glaze.png",
+                "middle": "jade/buoy_starboard_gold.png",
                 "lower": null,
                 "facing": 6
               },
@@ -3003,7 +4661,7 @@
               "end_idx": 135,
               "front": {
                 "upper": null,
-                "middle": "jade/glaze.png",
+                "middle": "jade/buoy_starboard_gold.png",
                 "lower": null,
                 "facing": 6
               },
@@ -3014,7 +4672,7 @@
               "end_idx": 132,
               "front": {
                 "upper": null,
-                "middle": "jade/glaze.png",
+                "middle": "jade/buoy_starboard_gold.png",
                 "lower": null,
                 "facing": 6
               },
@@ -3023,9 +4681,9 @@
           ],
           "bottom": 1,
           "top": 13,
-          "side_texture": "jade/glaze.png",
-          "top_texture": "jade/deck.png",
-          "bottom_texture": "jade/roof.png"
+          "side_texture": "jade/buoy_starboard_gold.png",
+          "top_texture": "jade/hull_crown.png",
+          "bottom_texture": "jade/hull_crown.png"
         },
         {
           "id": 1,
@@ -3035,7 +4693,7 @@
               "end_idx": 137,
               "front": {
                 "upper": null,
-                "middle": "jade/deck.png",
+                "middle": "jade/hull_cargo.png",
                 "lower": null,
                 "facing": 6
               },
@@ -3046,7 +4704,7 @@
               "end_idx": 138,
               "front": {
                 "upper": null,
-                "middle": "jade/deck.png",
+                "middle": "jade/hull_cargo.png",
                 "lower": null,
                 "facing": 6
               },
@@ -3057,7 +4715,7 @@
               "end_idx": 139,
               "front": {
                 "upper": null,
-                "middle": "jade/deck.png",
+                "middle": "jade/hull_cargo.png",
                 "lower": null,
                 "facing": 6
               },
@@ -3068,7 +4726,7 @@
               "end_idx": 136,
               "front": {
                 "upper": null,
-                "middle": "jade/deck.png",
+                "middle": "jade/hull_cargo.png",
                 "lower": null,
                 "facing": 6
               },
@@ -3077,9 +4735,9 @@
           ],
           "bottom": 1,
           "top": 6,
-          "side_texture": "jade/deck.png",
-          "top_texture": "jade/deck.png",
-          "bottom_texture": "jade/roof.png"
+          "side_texture": "jade/hull_cargo.png",
+          "top_texture": "jade/hull_crown.png",
+          "bottom_texture": "jade/hull_crown.png"
         },
         {
           "id": 2,
@@ -3089,7 +4747,7 @@
               "end_idx": 141,
               "front": {
                 "upper": null,
-                "middle": "jade/glaze.png",
+                "middle": "jade/buoy_starboard_gold.png",
                 "lower": null,
                 "facing": 6
               },
@@ -3100,7 +4758,7 @@
               "end_idx": 142,
               "front": {
                 "upper": null,
-                "middle": "jade/glaze.png",
+                "middle": "jade/buoy_starboard_gold.png",
                 "lower": null,
                 "facing": 6
               },
@@ -3111,7 +4769,7 @@
               "end_idx": 143,
               "front": {
                 "upper": null,
-                "middle": "jade/glaze.png",
+                "middle": "jade/buoy_starboard_gold.png",
                 "lower": null,
                 "facing": 6
               },
@@ -3122,7 +4780,7 @@
               "end_idx": 140,
               "front": {
                 "upper": null,
-                "middle": "jade/glaze.png",
+                "middle": "jade/buoy_starboard_gold.png",
                 "lower": null,
                 "facing": 6
               },
@@ -3131,9 +4789,9 @@
           ],
           "bottom": 1,
           "top": 13,
-          "side_texture": "jade/glaze.png",
-          "top_texture": "jade/deck.png",
-          "bottom_texture": "jade/roof.png"
+          "side_texture": "jade/buoy_starboard_gold.png",
+          "top_texture": "jade/hull_crown.png",
+          "bottom_texture": "jade/hull_crown.png"
         },
         {
           "id": 3,
@@ -3143,7 +4801,7 @@
               "end_idx": 145,
               "front": {
                 "upper": null,
-                "middle": "jade/deck.png",
+                "middle": "jade/hull_cargo.png",
                 "lower": null,
                 "facing": 6
               },
@@ -3154,7 +4812,7 @@
               "end_idx": 146,
               "front": {
                 "upper": null,
-                "middle": "jade/deck.png",
+                "middle": "jade/hull_cargo.png",
                 "lower": null,
                 "facing": 6
               },
@@ -3165,7 +4823,7 @@
               "end_idx": 147,
               "front": {
                 "upper": null,
-                "middle": "jade/deck.png",
+                "middle": "jade/hull_cargo.png",
                 "lower": null,
                 "facing": 6
               },
@@ -3176,7 +4834,7 @@
               "end_idx": 144,
               "front": {
                 "upper": null,
-                "middle": "jade/deck.png",
+                "middle": "jade/hull_cargo.png",
                 "lower": null,
                 "facing": 6
               },
@@ -3185,9 +4843,9 @@
           ],
           "bottom": 1,
           "top": 6,
-          "side_texture": "jade/deck.png",
-          "top_texture": "jade/deck.png",
-          "bottom_texture": "jade/roof.png"
+          "side_texture": "jade/hull_cargo.png",
+          "top_texture": "jade/hull_crown.png",
+          "bottom_texture": "jade/hull_crown.png"
         },
         {
           "id": 4,
@@ -3197,7 +4855,7 @@
               "end_idx": 149,
               "front": {
                 "upper": null,
-                "middle": "jade/glaze.png",
+                "middle": "jade/rail_starboard.png",
                 "lower": null,
                 "facing": 6
               },
@@ -3208,7 +4866,7 @@
               "end_idx": 150,
               "front": {
                 "upper": null,
-                "middle": "jade/glaze.png",
+                "middle": "jade/rail_starboard.png",
                 "lower": null,
                 "facing": 6
               },
@@ -3219,7 +4877,7 @@
               "end_idx": 151,
               "front": {
                 "upper": null,
-                "middle": "jade/glaze.png",
+                "middle": "jade/rail_starboard.png",
                 "lower": null,
                 "facing": 6
               },
@@ -3230,7 +4888,7 @@
               "end_idx": 148,
               "front": {
                 "upper": null,
-                "middle": "jade/glaze.png",
+                "middle": "jade/rail_starboard.png",
                 "lower": null,
                 "facing": 6
               },
@@ -3239,25 +4897,155 @@
           ],
           "bottom": 9,
           "top": 11,
-          "side_texture": "jade/glaze.png",
-          "top_texture": "jade/deck.png",
-          "bottom_texture": "jade/roof.png"
+          "side_texture": "jade/rail_starboard.png",
+          "top_texture": "jade/hull_crown.png",
+          "bottom_texture": "jade/hull_crown.png"
+        },
+        {
+          "id": 5,
+          "edges": [
+            {
+              "start_idx": 306,
+              "end_idx": 307,
+              "front": {
+                "upper": null,
+                "middle": "jade/hull_cargo.png",
+                "lower": null,
+                "facing": 6
+              },
+              "back": null
+            },
+            {
+              "start_idx": 307,
+              "end_idx": 308,
+              "front": {
+                "upper": null,
+                "middle": "jade/hull_cargo.png",
+                "lower": null,
+                "facing": 6
+              },
+              "back": null
+            },
+            {
+              "start_idx": 308,
+              "end_idx": 309,
+              "front": {
+                "upper": null,
+                "middle": "jade/hull_cargo.png",
+                "lower": null,
+                "facing": 6
+              },
+              "back": null
+            },
+            {
+              "start_idx": 309,
+              "end_idx": 306,
+              "front": {
+                "upper": null,
+                "middle": "jade/hull_cargo.png",
+                "lower": null,
+                "facing": 6
+              },
+              "back": null
+            }
+          ],
+          "bottom": 11.18,
+          "top": 17,
+          "side_texture": "jade/hull_cargo.png",
+          "top_texture": "jade/hull_crown.png",
+          "bottom_texture": "jade/hull_crown.png"
+        },
+        {
+          "id": 6,
+          "edges": [
+            {
+              "start_idx": 310,
+              "end_idx": 311,
+              "front": {
+                "upper": null,
+                "middle": "jade/hull_cargo.png",
+                "lower": null,
+                "facing": 6
+              },
+              "back": null
+            },
+            {
+              "start_idx": 311,
+              "end_idx": 312,
+              "front": {
+                "upper": null,
+                "middle": "jade/hull_cargo.png",
+                "lower": null,
+                "facing": 6
+              },
+              "back": null
+            },
+            {
+              "start_idx": 312,
+              "end_idx": 313,
+              "front": {
+                "upper": null,
+                "middle": "jade/hull_cargo.png",
+                "lower": null,
+                "facing": 6
+              },
+              "back": null
+            },
+            {
+              "start_idx": 313,
+              "end_idx": 310,
+              "front": {
+                "upper": null,
+                "middle": "jade/hull_cargo.png",
+                "lower": null,
+                "facing": 6
+              },
+              "back": null
+            }
+          ],
+          "bottom": 11.18,
+          "top": 17,
+          "side_texture": "jade/hull_cargo.png",
+          "top_texture": "jade/hull_crown.png",
+          "bottom_texture": "jade/hull_crown.png"
         }
       ],
       "floor_height": 1,
-      "ceiling_height": 19,
-      "floor_texture": "jade/deck.png",
-      "ceiling_texture": "jade/roof.png",
+      "ceiling_height": 17,
+      "floor_texture": "jade/teak_deep.png",
+      "ceiling_texture": "jade/hull_crown.png",
       "id": 6
     },
     {
       "walls": [
         {
           "start_idx": 111,
+          "end_idx": 316,
+          "front": {
+            "upper": null,
+            "middle": "jade/abyss1_2_blue.png",
+            "lower": null,
+            "facing": 7
+          },
+          "back": null
+        },
+        {
+          "start_idx": 316,
+          "end_idx": 317,
+          "front": {
+            "upper": null,
+            "middle": "jade/abyss1_1_blue.png",
+            "lower": null,
+            "facing": 7
+          },
+          "back": null
+        },
+        {
+          "start_idx": 317,
           "end_idx": 152,
           "front": {
             "upper": null,
-            "middle": "jade/porthole.png",
+            "middle": "jade/abyss1_0_blue.png",
             "lower": null,
             "facing": 7
           },
@@ -3265,10 +5053,32 @@
         },
         {
           "start_idx": 152,
+          "end_idx": 314,
+          "front": {
+            "upper": null,
+            "middle": "jade/abyss2_2_mint.png",
+            "lower": null,
+            "facing": 7
+          },
+          "back": null
+        },
+        {
+          "start_idx": 314,
+          "end_idx": 315,
+          "front": {
+            "upper": null,
+            "middle": "jade/abyss2_1_mint.png",
+            "lower": null,
+            "facing": 7
+          },
+          "back": null
+        },
+        {
+          "start_idx": 315,
           "end_idx": 153,
           "front": {
             "upper": null,
-            "middle": "jade/glaze.png",
+            "middle": "jade/abyss2_0_mint.png",
             "lower": null,
             "facing": 7
           },
@@ -3279,7 +5089,7 @@
           "end_idx": 73,
           "front": {
             "upper": null,
-            "middle": "jade/porthole.png",
+            "middle": "jade/hull_twin.png",
             "lower": null,
             "facing": 7
           },
@@ -3290,7 +5100,7 @@
           "end_idx": 113,
           "front": {
             "upper": null,
-            "middle": "jade/porthole.png",
+            "middle": "jade/hull_port.png",
             "lower": null,
             "facing": 7
           },
@@ -3300,15 +5110,15 @@
           "start_idx": 113,
           "end_idx": 112,
           "front": {
-            "upper": "jade/glaze.png",
+            "upper": "jade/rail_port.png",
             "middle": null,
-            "lower": "jade/glaze.png",
+            "lower": "jade/rail_port.png",
             "facing": 7
           },
           "back": {
-            "upper": "jade/glaze.png",
+            "upper": "jade/rail_port.png",
             "middle": null,
-            "lower": "jade/glaze.png",
+            "lower": "jade/rail_port.png",
             "facing": 5
           }
         },
@@ -3317,7 +5127,7 @@
           "end_idx": 111,
           "front": {
             "upper": null,
-            "middle": "jade/porthole.png",
+            "middle": "jade/hull_port.png",
             "lower": null,
             "facing": 7
           },
@@ -3333,7 +5143,7 @@
               "end_idx": 155,
               "front": {
                 "upper": null,
-                "middle": "jade/glaze.png",
+                "middle": "jade/buoy_port_gold.png",
                 "lower": null,
                 "facing": 7
               },
@@ -3344,7 +5154,7 @@
               "end_idx": 156,
               "front": {
                 "upper": null,
-                "middle": "jade/glaze.png",
+                "middle": "jade/buoy_port_gold.png",
                 "lower": null,
                 "facing": 7
               },
@@ -3355,7 +5165,7 @@
               "end_idx": 157,
               "front": {
                 "upper": null,
-                "middle": "jade/glaze.png",
+                "middle": "jade/buoy_port_gold.png",
                 "lower": null,
                 "facing": 7
               },
@@ -3366,7 +5176,7 @@
               "end_idx": 154,
               "front": {
                 "upper": null,
-                "middle": "jade/glaze.png",
+                "middle": "jade/buoy_port_gold.png",
                 "lower": null,
                 "facing": 7
               },
@@ -3375,9 +5185,9 @@
           ],
           "bottom": 1,
           "top": 13,
-          "side_texture": "jade/glaze.png",
-          "top_texture": "jade/deck.png",
-          "bottom_texture": "jade/roof.png"
+          "side_texture": "jade/buoy_port_gold.png",
+          "top_texture": "jade/hull_crown.png",
+          "bottom_texture": "jade/hull_crown.png"
         },
         {
           "id": 1,
@@ -3387,7 +5197,7 @@
               "end_idx": 159,
               "front": {
                 "upper": null,
-                "middle": "jade/deck.png",
+                "middle": "jade/hull_cargo.png",
                 "lower": null,
                 "facing": 7
               },
@@ -3398,7 +5208,7 @@
               "end_idx": 160,
               "front": {
                 "upper": null,
-                "middle": "jade/deck.png",
+                "middle": "jade/hull_cargo.png",
                 "lower": null,
                 "facing": 7
               },
@@ -3409,7 +5219,7 @@
               "end_idx": 161,
               "front": {
                 "upper": null,
-                "middle": "jade/deck.png",
+                "middle": "jade/hull_cargo.png",
                 "lower": null,
                 "facing": 7
               },
@@ -3420,7 +5230,7 @@
               "end_idx": 158,
               "front": {
                 "upper": null,
-                "middle": "jade/deck.png",
+                "middle": "jade/hull_cargo.png",
                 "lower": null,
                 "facing": 7
               },
@@ -3429,9 +5239,9 @@
           ],
           "bottom": 1,
           "top": 6,
-          "side_texture": "jade/deck.png",
-          "top_texture": "jade/deck.png",
-          "bottom_texture": "jade/roof.png"
+          "side_texture": "jade/hull_cargo.png",
+          "top_texture": "jade/hull_crown.png",
+          "bottom_texture": "jade/hull_crown.png"
         },
         {
           "id": 2,
@@ -3441,7 +5251,7 @@
               "end_idx": 163,
               "front": {
                 "upper": null,
-                "middle": "jade/glaze.png",
+                "middle": "jade/buoy_port_gold.png",
                 "lower": null,
                 "facing": 7
               },
@@ -3452,7 +5262,7 @@
               "end_idx": 164,
               "front": {
                 "upper": null,
-                "middle": "jade/glaze.png",
+                "middle": "jade/buoy_port_gold.png",
                 "lower": null,
                 "facing": 7
               },
@@ -3463,7 +5273,7 @@
               "end_idx": 165,
               "front": {
                 "upper": null,
-                "middle": "jade/glaze.png",
+                "middle": "jade/buoy_port_gold.png",
                 "lower": null,
                 "facing": 7
               },
@@ -3474,7 +5284,7 @@
               "end_idx": 162,
               "front": {
                 "upper": null,
-                "middle": "jade/glaze.png",
+                "middle": "jade/buoy_port_gold.png",
                 "lower": null,
                 "facing": 7
               },
@@ -3483,9 +5293,9 @@
           ],
           "bottom": 1,
           "top": 13,
-          "side_texture": "jade/glaze.png",
-          "top_texture": "jade/deck.png",
-          "bottom_texture": "jade/roof.png"
+          "side_texture": "jade/buoy_port_gold.png",
+          "top_texture": "jade/hull_crown.png",
+          "bottom_texture": "jade/hull_crown.png"
         },
         {
           "id": 3,
@@ -3495,7 +5305,7 @@
               "end_idx": 167,
               "front": {
                 "upper": null,
-                "middle": "jade/deck.png",
+                "middle": "jade/hull_cargo.png",
                 "lower": null,
                 "facing": 7
               },
@@ -3506,7 +5316,7 @@
               "end_idx": 168,
               "front": {
                 "upper": null,
-                "middle": "jade/deck.png",
+                "middle": "jade/hull_cargo.png",
                 "lower": null,
                 "facing": 7
               },
@@ -3517,7 +5327,7 @@
               "end_idx": 169,
               "front": {
                 "upper": null,
-                "middle": "jade/deck.png",
+                "middle": "jade/hull_cargo.png",
                 "lower": null,
                 "facing": 7
               },
@@ -3528,7 +5338,7 @@
               "end_idx": 166,
               "front": {
                 "upper": null,
-                "middle": "jade/deck.png",
+                "middle": "jade/hull_cargo.png",
                 "lower": null,
                 "facing": 7
               },
@@ -3537,9 +5347,9 @@
           ],
           "bottom": 1,
           "top": 6,
-          "side_texture": "jade/deck.png",
-          "top_texture": "jade/deck.png",
-          "bottom_texture": "jade/roof.png"
+          "side_texture": "jade/hull_cargo.png",
+          "top_texture": "jade/hull_crown.png",
+          "bottom_texture": "jade/hull_crown.png"
         },
         {
           "id": 4,
@@ -3549,7 +5359,7 @@
               "end_idx": 171,
               "front": {
                 "upper": null,
-                "middle": "jade/glaze.png",
+                "middle": "jade/rail_port.png",
                 "lower": null,
                 "facing": 7
               },
@@ -3560,7 +5370,7 @@
               "end_idx": 172,
               "front": {
                 "upper": null,
-                "middle": "jade/glaze.png",
+                "middle": "jade/rail_port.png",
                 "lower": null,
                 "facing": 7
               },
@@ -3571,7 +5381,7 @@
               "end_idx": 173,
               "front": {
                 "upper": null,
-                "middle": "jade/glaze.png",
+                "middle": "jade/rail_port.png",
                 "lower": null,
                 "facing": 7
               },
@@ -3582,7 +5392,7 @@
               "end_idx": 170,
               "front": {
                 "upper": null,
-                "middle": "jade/glaze.png",
+                "middle": "jade/rail_port.png",
                 "lower": null,
                 "facing": 7
               },
@@ -3591,15 +5401,123 @@
           ],
           "bottom": 9,
           "top": 11,
-          "side_texture": "jade/glaze.png",
-          "top_texture": "jade/deck.png",
-          "bottom_texture": "jade/roof.png"
+          "side_texture": "jade/rail_port.png",
+          "top_texture": "jade/hull_crown.png",
+          "bottom_texture": "jade/hull_crown.png"
+        },
+        {
+          "id": 5,
+          "edges": [
+            {
+              "start_idx": 318,
+              "end_idx": 319,
+              "front": {
+                "upper": null,
+                "middle": "jade/hull_cargo.png",
+                "lower": null,
+                "facing": 7
+              },
+              "back": null
+            },
+            {
+              "start_idx": 319,
+              "end_idx": 320,
+              "front": {
+                "upper": null,
+                "middle": "jade/hull_cargo.png",
+                "lower": null,
+                "facing": 7
+              },
+              "back": null
+            },
+            {
+              "start_idx": 320,
+              "end_idx": 321,
+              "front": {
+                "upper": null,
+                "middle": "jade/hull_cargo.png",
+                "lower": null,
+                "facing": 7
+              },
+              "back": null
+            },
+            {
+              "start_idx": 321,
+              "end_idx": 318,
+              "front": {
+                "upper": null,
+                "middle": "jade/hull_cargo.png",
+                "lower": null,
+                "facing": 7
+              },
+              "back": null
+            }
+          ],
+          "bottom": 11.18,
+          "top": 17,
+          "side_texture": "jade/hull_cargo.png",
+          "top_texture": "jade/hull_crown.png",
+          "bottom_texture": "jade/hull_crown.png"
+        },
+        {
+          "id": 6,
+          "edges": [
+            {
+              "start_idx": 322,
+              "end_idx": 323,
+              "front": {
+                "upper": null,
+                "middle": "jade/hull_cargo.png",
+                "lower": null,
+                "facing": 7
+              },
+              "back": null
+            },
+            {
+              "start_idx": 323,
+              "end_idx": 324,
+              "front": {
+                "upper": null,
+                "middle": "jade/hull_cargo.png",
+                "lower": null,
+                "facing": 7
+              },
+              "back": null
+            },
+            {
+              "start_idx": 324,
+              "end_idx": 325,
+              "front": {
+                "upper": null,
+                "middle": "jade/hull_cargo.png",
+                "lower": null,
+                "facing": 7
+              },
+              "back": null
+            },
+            {
+              "start_idx": 325,
+              "end_idx": 322,
+              "front": {
+                "upper": null,
+                "middle": "jade/hull_cargo.png",
+                "lower": null,
+                "facing": 7
+              },
+              "back": null
+            }
+          ],
+          "bottom": 11.18,
+          "top": 17,
+          "side_texture": "jade/hull_cargo.png",
+          "top_texture": "jade/hull_crown.png",
+          "bottom_texture": "jade/hull_crown.png"
         }
       ],
       "floor_height": 1,
-      "ceiling_height": 19,
-      "floor_texture": "jade/deck.png",
-      "ceiling_texture": "jade/roof.png",
+      "ceiling_height": 17,
+      "floor_texture": "jade/teak_deep.png",
+      "ceiling_texture": "jade/hull_crown.png",
       "id": 7
     },
     {
@@ -3609,7 +5527,7 @@
           "end_idx": 175,
           "front": {
             "upper": null,
-            "middle": "jade/porthole.png",
+            "middle": "jade/hull_east.png",
             "lower": null,
             "facing": 8
           },
@@ -3617,10 +5535,32 @@
         },
         {
           "start_idx": 175,
+          "end_idx": 328,
+          "front": {
+            "upper": null,
+            "middle": "jade/abyss0_2_mint.png",
+            "lower": null,
+            "facing": 8
+          },
+          "back": null
+        },
+        {
+          "start_idx": 328,
+          "end_idx": 329,
+          "front": {
+            "upper": null,
+            "middle": "jade/abyss0_1_mint.png",
+            "lower": null,
+            "facing": 8
+          },
+          "back": null
+        },
+        {
+          "start_idx": 329,
           "end_idx": 176,
           "front": {
             "upper": null,
-            "middle": "jade/porthole.png",
+            "middle": "jade/abyss0_0_mint.png",
             "lower": null,
             "facing": 8
           },
@@ -3628,10 +5568,32 @@
         },
         {
           "start_idx": 176,
+          "end_idx": 326,
+          "front": {
+            "upper": null,
+            "middle": "jade/abyss1_2_blue.png",
+            "lower": null,
+            "facing": 8
+          },
+          "back": null
+        },
+        {
+          "start_idx": 326,
+          "end_idx": 327,
+          "front": {
+            "upper": null,
+            "middle": "jade/abyss1_1_blue.png",
+            "lower": null,
+            "facing": 8
+          },
+          "back": null
+        },
+        {
+          "start_idx": 327,
           "end_idx": 177,
           "front": {
             "upper": null,
-            "middle": "jade/porthole.png",
+            "middle": "jade/abyss1_0_blue.png",
             "lower": null,
             "facing": 8
           },
@@ -3642,7 +5604,7 @@
           "end_idx": 178,
           "front": {
             "upper": null,
-            "middle": "jade/porthole.png",
+            "middle": "jade/hull_twin.png",
             "lower": null,
             "facing": 8
           },
@@ -3652,15 +5614,15 @@
           "start_idx": 178,
           "end_idx": 179,
           "front": {
-            "upper": "jade/glaze.png",
+            "upper": "jade/rail_east.png",
             "middle": null,
-            "lower": "jade/glaze.png",
+            "lower": "jade/rail_east.png",
             "facing": 8
           },
           "back": {
-            "upper": "jade/glaze.png",
+            "upper": "jade/rail_east.png",
             "middle": null,
-            "lower": "jade/glaze.png",
+            "lower": "jade/rail_east.png",
             "facing": 9
           }
         },
@@ -3669,7 +5631,7 @@
           "end_idx": 174,
           "front": {
             "upper": null,
-            "middle": "jade/porthole.png",
+            "middle": "jade/hull_twin.png",
             "lower": null,
             "facing": 8
           },
@@ -3685,7 +5647,7 @@
               "end_idx": 181,
               "front": {
                 "upper": null,
-                "middle": "jade/glaze.png",
+                "middle": "jade/buoy_east_gold.png",
                 "lower": null,
                 "facing": 8
               },
@@ -3696,7 +5658,7 @@
               "end_idx": 182,
               "front": {
                 "upper": null,
-                "middle": "jade/glaze.png",
+                "middle": "jade/buoy_east_gold.png",
                 "lower": null,
                 "facing": 8
               },
@@ -3707,7 +5669,7 @@
               "end_idx": 183,
               "front": {
                 "upper": null,
-                "middle": "jade/glaze.png",
+                "middle": "jade/buoy_east_gold.png",
                 "lower": null,
                 "facing": 8
               },
@@ -3718,7 +5680,7 @@
               "end_idx": 180,
               "front": {
                 "upper": null,
-                "middle": "jade/glaze.png",
+                "middle": "jade/buoy_east_gold.png",
                 "lower": null,
                 "facing": 8
               },
@@ -3727,9 +5689,9 @@
           ],
           "bottom": 3,
           "top": 15,
-          "side_texture": "jade/glaze.png",
-          "top_texture": "jade/deck.png",
-          "bottom_texture": "jade/roof.png"
+          "side_texture": "jade/buoy_east_gold.png",
+          "top_texture": "jade/hull_crown.png",
+          "bottom_texture": "jade/hull_crown.png"
         },
         {
           "id": 1,
@@ -3739,7 +5701,7 @@
               "end_idx": 185,
               "front": {
                 "upper": null,
-                "middle": "jade/deck.png",
+                "middle": "jade/hull_cargo.png",
                 "lower": null,
                 "facing": 8
               },
@@ -3750,7 +5712,7 @@
               "end_idx": 186,
               "front": {
                 "upper": null,
-                "middle": "jade/deck.png",
+                "middle": "jade/hull_cargo.png",
                 "lower": null,
                 "facing": 8
               },
@@ -3761,7 +5723,7 @@
               "end_idx": 187,
               "front": {
                 "upper": null,
-                "middle": "jade/deck.png",
+                "middle": "jade/hull_cargo.png",
                 "lower": null,
                 "facing": 8
               },
@@ -3772,7 +5734,7 @@
               "end_idx": 184,
               "front": {
                 "upper": null,
-                "middle": "jade/deck.png",
+                "middle": "jade/hull_cargo.png",
                 "lower": null,
                 "facing": 8
               },
@@ -3781,9 +5743,9 @@
           ],
           "bottom": 3,
           "top": 8,
-          "side_texture": "jade/deck.png",
-          "top_texture": "jade/deck.png",
-          "bottom_texture": "jade/roof.png"
+          "side_texture": "jade/hull_cargo.png",
+          "top_texture": "jade/hull_crown.png",
+          "bottom_texture": "jade/hull_crown.png"
         },
         {
           "id": 2,
@@ -3793,7 +5755,7 @@
               "end_idx": 189,
               "front": {
                 "upper": null,
-                "middle": "jade/glaze.png",
+                "middle": "jade/buoy_east_gold.png",
                 "lower": null,
                 "facing": 8
               },
@@ -3804,7 +5766,7 @@
               "end_idx": 190,
               "front": {
                 "upper": null,
-                "middle": "jade/glaze.png",
+                "middle": "jade/buoy_east_gold.png",
                 "lower": null,
                 "facing": 8
               },
@@ -3815,7 +5777,7 @@
               "end_idx": 191,
               "front": {
                 "upper": null,
-                "middle": "jade/glaze.png",
+                "middle": "jade/buoy_east_gold.png",
                 "lower": null,
                 "facing": 8
               },
@@ -3826,7 +5788,7 @@
               "end_idx": 188,
               "front": {
                 "upper": null,
-                "middle": "jade/glaze.png",
+                "middle": "jade/buoy_east_gold.png",
                 "lower": null,
                 "facing": 8
               },
@@ -3835,9 +5797,9 @@
           ],
           "bottom": 3,
           "top": 15,
-          "side_texture": "jade/glaze.png",
-          "top_texture": "jade/deck.png",
-          "bottom_texture": "jade/roof.png"
+          "side_texture": "jade/buoy_east_gold.png",
+          "top_texture": "jade/hull_crown.png",
+          "bottom_texture": "jade/hull_crown.png"
         },
         {
           "id": 3,
@@ -3847,7 +5809,7 @@
               "end_idx": 193,
               "front": {
                 "upper": null,
-                "middle": "jade/deck.png",
+                "middle": "jade/hull_cargo.png",
                 "lower": null,
                 "facing": 8
               },
@@ -3858,7 +5820,7 @@
               "end_idx": 194,
               "front": {
                 "upper": null,
-                "middle": "jade/deck.png",
+                "middle": "jade/hull_cargo.png",
                 "lower": null,
                 "facing": 8
               },
@@ -3869,7 +5831,7 @@
               "end_idx": 195,
               "front": {
                 "upper": null,
-                "middle": "jade/deck.png",
+                "middle": "jade/hull_cargo.png",
                 "lower": null,
                 "facing": 8
               },
@@ -3880,7 +5842,7 @@
               "end_idx": 192,
               "front": {
                 "upper": null,
-                "middle": "jade/deck.png",
+                "middle": "jade/hull_cargo.png",
                 "lower": null,
                 "facing": 8
               },
@@ -3889,9 +5851,9 @@
           ],
           "bottom": 3,
           "top": 8,
-          "side_texture": "jade/deck.png",
-          "top_texture": "jade/deck.png",
-          "bottom_texture": "jade/roof.png"
+          "side_texture": "jade/hull_cargo.png",
+          "top_texture": "jade/hull_crown.png",
+          "bottom_texture": "jade/hull_crown.png"
         },
         {
           "id": 4,
@@ -3901,7 +5863,7 @@
               "end_idx": 197,
               "front": {
                 "upper": null,
-                "middle": "jade/glaze.png",
+                "middle": "jade/rail_east.png",
                 "lower": null,
                 "facing": 8
               },
@@ -3912,7 +5874,7 @@
               "end_idx": 198,
               "front": {
                 "upper": null,
-                "middle": "jade/glaze.png",
+                "middle": "jade/rail_east.png",
                 "lower": null,
                 "facing": 8
               },
@@ -3923,7 +5885,7 @@
               "end_idx": 199,
               "front": {
                 "upper": null,
-                "middle": "jade/glaze.png",
+                "middle": "jade/rail_east.png",
                 "lower": null,
                 "facing": 8
               },
@@ -3934,7 +5896,7 @@
               "end_idx": 196,
               "front": {
                 "upper": null,
-                "middle": "jade/glaze.png",
+                "middle": "jade/rail_east.png",
                 "lower": null,
                 "facing": 8
               },
@@ -3943,25 +5905,155 @@
           ],
           "bottom": 11,
           "top": 13,
-          "side_texture": "jade/glaze.png",
-          "top_texture": "jade/deck.png",
-          "bottom_texture": "jade/roof.png"
+          "side_texture": "jade/rail_east.png",
+          "top_texture": "jade/hull_crown.png",
+          "bottom_texture": "jade/hull_crown.png"
+        },
+        {
+          "id": 5,
+          "edges": [
+            {
+              "start_idx": 330,
+              "end_idx": 331,
+              "front": {
+                "upper": null,
+                "middle": "jade/hull_cargo.png",
+                "lower": null,
+                "facing": 8
+              },
+              "back": null
+            },
+            {
+              "start_idx": 331,
+              "end_idx": 332,
+              "front": {
+                "upper": null,
+                "middle": "jade/hull_cargo.png",
+                "lower": null,
+                "facing": 8
+              },
+              "back": null
+            },
+            {
+              "start_idx": 332,
+              "end_idx": 333,
+              "front": {
+                "upper": null,
+                "middle": "jade/hull_cargo.png",
+                "lower": null,
+                "facing": 8
+              },
+              "back": null
+            },
+            {
+              "start_idx": 333,
+              "end_idx": 330,
+              "front": {
+                "upper": null,
+                "middle": "jade/hull_cargo.png",
+                "lower": null,
+                "facing": 8
+              },
+              "back": null
+            }
+          ],
+          "bottom": 13.18,
+          "top": 19,
+          "side_texture": "jade/hull_cargo.png",
+          "top_texture": "jade/hull_crown.png",
+          "bottom_texture": "jade/hull_crown.png"
+        },
+        {
+          "id": 6,
+          "edges": [
+            {
+              "start_idx": 334,
+              "end_idx": 335,
+              "front": {
+                "upper": null,
+                "middle": "jade/hull_cargo.png",
+                "lower": null,
+                "facing": 8
+              },
+              "back": null
+            },
+            {
+              "start_idx": 335,
+              "end_idx": 336,
+              "front": {
+                "upper": null,
+                "middle": "jade/hull_cargo.png",
+                "lower": null,
+                "facing": 8
+              },
+              "back": null
+            },
+            {
+              "start_idx": 336,
+              "end_idx": 337,
+              "front": {
+                "upper": null,
+                "middle": "jade/hull_cargo.png",
+                "lower": null,
+                "facing": 8
+              },
+              "back": null
+            },
+            {
+              "start_idx": 337,
+              "end_idx": 334,
+              "front": {
+                "upper": null,
+                "middle": "jade/hull_cargo.png",
+                "lower": null,
+                "facing": 8
+              },
+              "back": null
+            }
+          ],
+          "bottom": 13.18,
+          "top": 19,
+          "side_texture": "jade/hull_cargo.png",
+          "top_texture": "jade/hull_crown.png",
+          "bottom_texture": "jade/hull_crown.png"
         }
       ],
       "floor_height": 3,
-      "ceiling_height": 21,
-      "floor_texture": "jade/deck.png",
-      "ceiling_texture": "jade/roof.png",
+      "ceiling_height": 19,
+      "floor_texture": "jade/teak_amber.png",
+      "ceiling_texture": "jade/hull_crown.png",
       "id": 8
     },
     {
       "walls": [
         {
           "start_idx": 24,
+          "end_idx": 340,
+          "front": {
+            "upper": null,
+            "middle": "jade/abyss2_2_mint.png",
+            "lower": null,
+            "facing": 9
+          },
+          "back": null
+        },
+        {
+          "start_idx": 340,
+          "end_idx": 341,
+          "front": {
+            "upper": null,
+            "middle": "jade/abyss2_1_mint.png",
+            "lower": null,
+            "facing": 9
+          },
+          "back": null
+        },
+        {
+          "start_idx": 341,
           "end_idx": 174,
           "front": {
             "upper": null,
-            "middle": "jade/porthole.png",
+            "middle": "jade/abyss2_0_mint.png",
             "lower": null,
             "facing": 9
           },
@@ -3972,7 +6064,7 @@
           "end_idx": 179,
           "front": {
             "upper": null,
-            "middle": "jade/porthole.png",
+            "middle": "jade/hull_east.png",
             "lower": null,
             "facing": 9
           },
@@ -3982,15 +6074,15 @@
           "start_idx": 179,
           "end_idx": 178,
           "front": {
-            "upper": "jade/glaze.png",
+            "upper": "jade/rail_east.png",
             "middle": null,
-            "lower": "jade/glaze.png",
+            "lower": "jade/rail_east.png",
             "facing": 9
           },
           "back": {
-            "upper": "jade/glaze.png",
+            "upper": "jade/rail_east.png",
             "middle": null,
-            "lower": "jade/glaze.png",
+            "lower": "jade/rail_east.png",
             "facing": 8
           }
         },
@@ -3999,7 +6091,7 @@
           "end_idx": 177,
           "front": {
             "upper": null,
-            "middle": "jade/porthole.png",
+            "middle": "jade/hull_east.png",
             "lower": null,
             "facing": 9
           },
@@ -4007,10 +6099,32 @@
         },
         {
           "start_idx": 177,
+          "end_idx": 338,
+          "front": {
+            "upper": null,
+            "middle": "jade/abyss1_2_blue.png",
+            "lower": null,
+            "facing": 9
+          },
+          "back": null
+        },
+        {
+          "start_idx": 338,
+          "end_idx": 339,
+          "front": {
+            "upper": null,
+            "middle": "jade/abyss1_1_blue.png",
+            "lower": null,
+            "facing": 9
+          },
+          "back": null
+        },
+        {
+          "start_idx": 339,
           "end_idx": 27,
           "front": {
             "upper": null,
-            "middle": "jade/porthole.png",
+            "middle": "jade/abyss1_0_blue.png",
             "lower": null,
             "facing": 9
           },
@@ -4021,7 +6135,7 @@
           "end_idx": 26,
           "front": {
             "upper": null,
-            "middle": "jade/porthole.png",
+            "middle": "jade/hull_east.png",
             "lower": null,
             "facing": 9
           },
@@ -4031,15 +6145,15 @@
           "start_idx": 26,
           "end_idx": 25,
           "front": {
-            "upper": "jade/glaze.png",
+            "upper": "jade/rail_east.png",
             "middle": null,
-            "lower": "jade/glaze.png",
+            "lower": "jade/rail_east.png",
             "facing": 9
           },
           "back": {
-            "upper": "jade/glaze.png",
+            "upper": "jade/rail_east.png",
             "middle": null,
-            "lower": "jade/glaze.png",
+            "lower": "jade/rail_east.png",
             "facing": 1
           }
         },
@@ -4048,7 +6162,7 @@
           "end_idx": 24,
           "front": {
             "upper": null,
-            "middle": "jade/porthole.png",
+            "middle": "jade/hull_east.png",
             "lower": null,
             "facing": 9
           },
@@ -4064,7 +6178,7 @@
               "end_idx": 201,
               "front": {
                 "upper": null,
-                "middle": "jade/glaze.png",
+                "middle": "jade/buoy_east_gold.png",
                 "lower": null,
                 "facing": 9
               },
@@ -4075,7 +6189,7 @@
               "end_idx": 202,
               "front": {
                 "upper": null,
-                "middle": "jade/glaze.png",
+                "middle": "jade/buoy_east_gold.png",
                 "lower": null,
                 "facing": 9
               },
@@ -4086,7 +6200,7 @@
               "end_idx": 203,
               "front": {
                 "upper": null,
-                "middle": "jade/glaze.png",
+                "middle": "jade/buoy_east_gold.png",
                 "lower": null,
                 "facing": 9
               },
@@ -4097,7 +6211,7 @@
               "end_idx": 200,
               "front": {
                 "upper": null,
-                "middle": "jade/glaze.png",
+                "middle": "jade/buoy_east_gold.png",
                 "lower": null,
                 "facing": 9
               },
@@ -4106,9 +6220,9 @@
           ],
           "bottom": 2,
           "top": 14,
-          "side_texture": "jade/glaze.png",
-          "top_texture": "jade/deck.png",
-          "bottom_texture": "jade/roof.png"
+          "side_texture": "jade/buoy_east_gold.png",
+          "top_texture": "jade/hull_crown.png",
+          "bottom_texture": "jade/hull_crown.png"
         },
         {
           "id": 1,
@@ -4118,7 +6232,7 @@
               "end_idx": 205,
               "front": {
                 "upper": null,
-                "middle": "jade/deck.png",
+                "middle": "jade/hull_cargo.png",
                 "lower": null,
                 "facing": 9
               },
@@ -4129,7 +6243,7 @@
               "end_idx": 206,
               "front": {
                 "upper": null,
-                "middle": "jade/deck.png",
+                "middle": "jade/hull_cargo.png",
                 "lower": null,
                 "facing": 9
               },
@@ -4140,7 +6254,7 @@
               "end_idx": 207,
               "front": {
                 "upper": null,
-                "middle": "jade/deck.png",
+                "middle": "jade/hull_cargo.png",
                 "lower": null,
                 "facing": 9
               },
@@ -4151,7 +6265,7 @@
               "end_idx": 204,
               "front": {
                 "upper": null,
-                "middle": "jade/deck.png",
+                "middle": "jade/hull_cargo.png",
                 "lower": null,
                 "facing": 9
               },
@@ -4160,9 +6274,9 @@
           ],
           "bottom": 2,
           "top": 7,
-          "side_texture": "jade/deck.png",
-          "top_texture": "jade/deck.png",
-          "bottom_texture": "jade/roof.png"
+          "side_texture": "jade/hull_cargo.png",
+          "top_texture": "jade/hull_crown.png",
+          "bottom_texture": "jade/hull_crown.png"
         },
         {
           "id": 2,
@@ -4172,7 +6286,7 @@
               "end_idx": 209,
               "front": {
                 "upper": null,
-                "middle": "jade/glaze.png",
+                "middle": "jade/buoy_east_gold.png",
                 "lower": null,
                 "facing": 9
               },
@@ -4183,7 +6297,7 @@
               "end_idx": 210,
               "front": {
                 "upper": null,
-                "middle": "jade/glaze.png",
+                "middle": "jade/buoy_east_gold.png",
                 "lower": null,
                 "facing": 9
               },
@@ -4194,7 +6308,7 @@
               "end_idx": 211,
               "front": {
                 "upper": null,
-                "middle": "jade/glaze.png",
+                "middle": "jade/buoy_east_gold.png",
                 "lower": null,
                 "facing": 9
               },
@@ -4205,7 +6319,7 @@
               "end_idx": 208,
               "front": {
                 "upper": null,
-                "middle": "jade/glaze.png",
+                "middle": "jade/buoy_east_gold.png",
                 "lower": null,
                 "facing": 9
               },
@@ -4214,9 +6328,9 @@
           ],
           "bottom": 2,
           "top": 14,
-          "side_texture": "jade/glaze.png",
-          "top_texture": "jade/deck.png",
-          "bottom_texture": "jade/roof.png"
+          "side_texture": "jade/buoy_east_gold.png",
+          "top_texture": "jade/hull_crown.png",
+          "bottom_texture": "jade/hull_crown.png"
         },
         {
           "id": 3,
@@ -4226,7 +6340,7 @@
               "end_idx": 213,
               "front": {
                 "upper": null,
-                "middle": "jade/deck.png",
+                "middle": "jade/hull_cargo.png",
                 "lower": null,
                 "facing": 9
               },
@@ -4237,7 +6351,7 @@
               "end_idx": 214,
               "front": {
                 "upper": null,
-                "middle": "jade/deck.png",
+                "middle": "jade/hull_cargo.png",
                 "lower": null,
                 "facing": 9
               },
@@ -4248,7 +6362,7 @@
               "end_idx": 215,
               "front": {
                 "upper": null,
-                "middle": "jade/deck.png",
+                "middle": "jade/hull_cargo.png",
                 "lower": null,
                 "facing": 9
               },
@@ -4259,7 +6373,7 @@
               "end_idx": 212,
               "front": {
                 "upper": null,
-                "middle": "jade/deck.png",
+                "middle": "jade/hull_cargo.png",
                 "lower": null,
                 "facing": 9
               },
@@ -4268,15 +6382,211 @@
           ],
           "bottom": 2,
           "top": 7,
-          "side_texture": "jade/deck.png",
-          "top_texture": "jade/deck.png",
-          "bottom_texture": "jade/roof.png"
+          "side_texture": "jade/hull_cargo.png",
+          "top_texture": "jade/hull_crown.png",
+          "bottom_texture": "jade/hull_crown.png"
+        },
+        {
+          "id": 4,
+          "edges": [
+            {
+              "start_idx": 342,
+              "end_idx": 343,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_east.png",
+                "lower": null,
+                "facing": 9
+              },
+              "back": null
+            },
+            {
+              "start_idx": 343,
+              "end_idx": 344,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_east.png",
+                "lower": null,
+                "facing": 9
+              },
+              "back": null
+            },
+            {
+              "start_idx": 344,
+              "end_idx": 345,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_east.png",
+                "lower": null,
+                "facing": 9
+              },
+              "back": null
+            },
+            {
+              "start_idx": 345,
+              "end_idx": 346,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_east.png",
+                "lower": null,
+                "facing": 9
+              },
+              "back": null
+            },
+            {
+              "start_idx": 346,
+              "end_idx": 347,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_east.png",
+                "lower": null,
+                "facing": 9
+              },
+              "back": null
+            },
+            {
+              "start_idx": 347,
+              "end_idx": 348,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_east.png",
+                "lower": null,
+                "facing": 9
+              },
+              "back": null
+            },
+            {
+              "start_idx": 348,
+              "end_idx": 349,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_east.png",
+                "lower": null,
+                "facing": 9
+              },
+              "back": null
+            },
+            {
+              "start_idx": 349,
+              "end_idx": 342,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_east.png",
+                "lower": null,
+                "facing": 9
+              },
+              "back": null
+            }
+          ],
+          "bottom": 13.9,
+          "top": 16,
+          "side_texture": "jade/rail_east.png",
+          "top_texture": "jade/hull_crown.png",
+          "bottom_texture": "jade/hull_crown.png"
+        },
+        {
+          "id": 5,
+          "edges": [
+            {
+              "start_idx": 350,
+              "end_idx": 351,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_east.png",
+                "lower": null,
+                "facing": 9
+              },
+              "back": null
+            },
+            {
+              "start_idx": 351,
+              "end_idx": 352,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_east.png",
+                "lower": null,
+                "facing": 9
+              },
+              "back": null
+            },
+            {
+              "start_idx": 352,
+              "end_idx": 353,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_east.png",
+                "lower": null,
+                "facing": 9
+              },
+              "back": null
+            },
+            {
+              "start_idx": 353,
+              "end_idx": 354,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_east.png",
+                "lower": null,
+                "facing": 9
+              },
+              "back": null
+            },
+            {
+              "start_idx": 354,
+              "end_idx": 355,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_east.png",
+                "lower": null,
+                "facing": 9
+              },
+              "back": null
+            },
+            {
+              "start_idx": 355,
+              "end_idx": 356,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_east.png",
+                "lower": null,
+                "facing": 9
+              },
+              "back": null
+            },
+            {
+              "start_idx": 356,
+              "end_idx": 357,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_east.png",
+                "lower": null,
+                "facing": 9
+              },
+              "back": null
+            },
+            {
+              "start_idx": 357,
+              "end_idx": 350,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_east.png",
+                "lower": null,
+                "facing": 9
+              },
+              "back": null
+            }
+          ],
+          "bottom": 13.9,
+          "top": 16,
+          "side_texture": "jade/rail_east.png",
+          "top_texture": "jade/hull_crown.png",
+          "bottom_texture": "jade/hull_crown.png"
         }
       ],
       "floor_height": 2,
-      "ceiling_height": 20,
-      "floor_texture": "jade/deck.png",
-      "ceiling_texture": "jade/roof.png",
+      "ceiling_height": 16,
+      "floor_texture": "jade/teak_deep.png",
+      "ceiling_texture": "jade/hull_crown.png",
       "id": 9
     }
   ]

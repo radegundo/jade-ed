@@ -122,8 +122,9 @@ pub struct ThumbnailCache {
 struct ThumbEntry {
     /// Bevy handle; kept alive so the load finishes. Dropped on eviction.
     handle: Handle<Image>,
-    /// egui texture, `None` while the bevy asset is still loading.
-    texture: Option<egui::TextureHandle>,
+    /// Managed texture IDs belong to one context, not a window. Re-upload
+    /// if the UI host is ever replaced, even for the same Bevy image.
+    texture: Option<(egui::Context, egui::TextureHandle)>,
 }
 
 impl ThumbnailCache {
@@ -139,7 +140,8 @@ impl ThumbnailCache {
     ) -> Option<egui::TextureId> {
         self.used.insert(path.to_string());
         if let Some(entry) = self.entries.get(path)
-            && let Some(texture) = &entry.texture
+            && let Some((owner, texture)) = &entry.texture
+            && owner == ctx
         {
             return Some(texture.id());
         }
@@ -161,11 +163,9 @@ impl ThumbnailCache {
         let image = images.get(handle.id())?;
         let color = image_to_color_image(image)?;
         let uploaded = ctx.load_texture(path.to_string(), color, egui::TextureOptions::LINEAR);
-        if let Some(entry) = self.entries.get_mut(path) {
-            entry.texture = Some(uploaded);
-            return entry.texture.as_ref().map(|t| t.id());
-        }
-        None
+        let id = uploaded.id();
+        self.entries.get_mut(path)?.texture = Some((ctx.clone(), uploaded));
+        Some(id)
     }
 
     /// Evict the oldest entries no longer visible this frame once the cap is
@@ -329,6 +329,45 @@ mod tests {
                     .any(|p| p == "TEXTURES/BAMBOO/BAM70001.jpg")
             );
         }
+    }
+
+    #[test]
+    fn switching_to_plan_uploads_each_thumbnail_to_the_visible_context() {
+        let mut app = App::new();
+        app.add_plugins((MinimalPlugins, AssetPlugin::default()))
+            .init_asset::<Image>();
+        let server = app.world().resource::<AssetServer>().clone();
+        let mut images = app.world_mut().resource_mut::<Assets<Image>>();
+        let mut cache = ThumbnailCache::default();
+        let path = "texture.png";
+        let view = egui::Context::default();
+        let plan = egui::Context::default();
+        // Force a real id collision: a texture with this number can exist in
+        // the other context and still refer to the wrong artwork.
+        let unrelated = plan.load_texture(
+            "other",
+            egui::ColorImage::filled([1, 1], egui::Color32::RED),
+            egui::TextureOptions::LINEAR,
+        );
+        assert_eq!(cache.ensure(&view, &server, &images, path), None);
+        let handle = cache.entries[path].handle.clone();
+        images.insert(handle.id(), Image::default()).unwrap();
+        for (mode, ctx) in [("view", &view), ("plan", &plan), ("return", &view)] {
+            let id = cache.ensure(ctx, &server, &images, path).unwrap();
+            assert_eq!(
+                ctx.tex_manager()
+                    .read()
+                    .meta(id)
+                    .map(|meta| meta.name.clone())
+                    .as_deref(),
+                Some(path),
+                "wrong material in {mode}"
+            );
+            assert_eq!(cache.ensure(ctx, &server, &images, path), Some(id));
+            cache.end_frame();
+        }
+        assert_eq!(cache.entries.len(), 1);
+        assert_eq!(unrelated.name(), "other");
     }
 
     #[test]

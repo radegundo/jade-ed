@@ -2,7 +2,7 @@
 //! positions in the live Vec; only names and selection handles use live IDs.
 use super::*;
 
-const EYE: f32 = 1.6;
+pub(crate) const EYE: f32 = 1.6;
 
 fn eye_fits(floor: f32, ceiling: f32) -> bool {
     // Match the actual f32 eye position, not a rounded subtraction.
@@ -16,6 +16,25 @@ fn on_spawn(doc: &SaveMap, wall: &SaveLine) -> bool {
     let a = doc.vertices[wall.start_idx].as_dvec2() - SPAWN.as_dvec2();
     let b = doc.vertices[wall.end_idx].as_dvec2() - SPAWN.as_dvec2();
     a.perp_dot(b) == 0.0 && a.dot(b) <= 0.0
+}
+
+// Match Jade's player-sector test exactly. Computing the X intersection in
+// f32 can round an edge just beside the spawn onto it and flip the result.
+fn spawn_inside(points: &[Vec2]) -> bool {
+    let point = SPAWN.as_dvec2();
+    let mut inside = false;
+    for i in 0..points.len() {
+        let a = points[i].as_dvec2();
+        let b = points[(i + 1) % points.len()].as_dvec2();
+        if (a.y > point.y) == (b.y > point.y) {
+            continue;
+        }
+        let side = (b - a).perp_dot(point - a);
+        if (b.y > a.y && side > 0.0) || (b.y < a.y && side < 0.0) {
+            inside = !inside;
+        }
+    }
+    inside
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -98,7 +117,7 @@ pub(super) fn inspect(mut doc: SaveMap) -> Report {
     }
     let contains = |edges: &[SaveLine]| {
         let points: Vec<_> = edges.iter().map(|e| doc.vertices[e.start_idx]).collect();
-        point_in_polygon(SPAWN, &points)
+        spawn_inside(&points)
     };
     let mut neighbors = vec![vec![]; ids.len()];
     let mut reviews = Vec::new();
@@ -209,4 +228,31 @@ pub(super) fn inspect(mut doc: SaveMap) -> Report {
     }
     report.issues.extend(reviews);
     report
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn spawn_containment_matches_the_players_double_precision_ray_test() {
+        // The left edge crosses y=50 just to the right of x=50 after the
+        // original f32 vertices are promoted. An f32 intersection calculation
+        // rounds it to the spawn and incorrectly treats the spawn as inside.
+        let seam = [
+            Vec2::new(49.9, 49.0),
+            Vec2::new(55.0, 49.0),
+            Vec2::new(55.0, 52.0),
+            Vec2::new(50.2, 52.0),
+        ];
+        assert!(!spawn_inside(&seam));
+
+        let containing = [
+            Vec2::new(48.0, 48.0),
+            Vec2::new(52.0, 48.0),
+            Vec2::new(52.0, 52.0),
+            Vec2::new(48.0, 52.0),
+        ];
+        assert!(spawn_inside(&containing));
+    }
 }

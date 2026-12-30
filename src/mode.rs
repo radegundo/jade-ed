@@ -2,10 +2,7 @@ use bevy::camera::ScalingMode;
 use bevy::input::mouse::{AccumulatedMouseMotion, AccumulatedMouseScroll, MouseScrollUnit};
 use bevy::prelude::*;
 use bevy::window::{CursorGrabMode, CursorOptions};
-use bevy_egui::{
-    EguiContext, EguiContextSettings, EguiMultipassSchedule, EguiPrimaryContextPass,
-    PrimaryEguiContext,
-};
+use bevy_egui::PrimaryEguiContext;
 
 use crate::map::Map;
 use crate::save::{SPAWN, SaveState, Target};
@@ -22,6 +19,25 @@ pub enum EditorMode {
     #[default]
     View3D,
     Edit2D,
+}
+
+/// Map data and the top-down editor use (x, height, y). Jade uses +Y to
+/// the left of +X; the matching Y-up fly view has +map Y pointing down -Z.
+/// This is its own inverse, including for deltas and ray directions.
+pub(crate) fn flip_depth(p: Vec3) -> Vec3 {
+    Vec3::new(p.x, p.y, -p.z)
+}
+
+impl EditorMode {
+    pub(crate) fn map_ray(self, ray: Ray3d) -> Ray3d {
+        match self {
+            Self::Edit2D => ray,
+            Self::View3D => Ray3d::new(
+                flip_depth(ray.origin),
+                Dir3::new_unchecked(flip_depth(*ray.direction)),
+            ),
+        }
+    }
 }
 
 /// Tag for the 2D orthographic camera.
@@ -52,7 +68,15 @@ impl Plugin for ModePlugin {
     fn build(&self, app: &mut App) {
         app.init_resource::<ModeState>()
             .add_systems(Startup, spawn_cameras)
-            .add_systems(Update, toggle_mode)
+            // Collect Tab after raw input, but before focus traversal and
+            // before any Update system checks which canvas to draw.
+            .add_systems(
+                PreUpdate,
+                toggle_mode
+                    .after(bevy::input::InputSystems)
+                    .after(bevy_egui::EguiPreUpdateSet::ProcessInput)
+                    .before(bevy_egui::EguiPreUpdateSet::BeginPass),
+            )
             .add_systems(
                 Update,
                 control_2d_camera.run_if(in_mode(EditorMode::Edit2D)),
@@ -60,7 +84,6 @@ impl Plugin for ModePlugin {
             .add_systems(
                 Update,
                 center_2d_camera_on_map
-                    .after(toggle_mode)
                     .after(control_2d_camera)
                     .run_if(in_mode(EditorMode::Edit2D)),
             );
@@ -77,12 +100,13 @@ pub fn in_mode(mode: EditorMode) -> impl FnMut(Res<ModeState>) -> bool + Clone {
 fn spawn_cameras(mut commands: Commands) {
     // 3D fly camera: transform derived from the FlyCamera state
     let fly = crate::viewport::FlyCamera::default();
-    let mut transform = Transform::IDENTITY;
-    transform.translation = fly.position;
-    transform.rotation =
-        Quat::from_axis_angle(Vec3::Y, fly.yaw) * Quat::from_axis_angle(Vec3::X, fly.pitch);
+    let transform = fly.view_transform();
     commands.spawn((
         Camera3d::default(),
+        crate::lighting::air(),
+        // On Iris Xe, indirect culling can drop entire rooms even with a
+        // stationary view. Keep normal frustum checks, submit draws directly.
+        bevy::render::view::NoIndirectDrawing,
         Camera3D,
         Camera {
             is_active: true,
@@ -90,10 +114,6 @@ fn spawn_cameras(mut commands: Commands) {
         },
         transform,
         fly,
-        // egui renders only for cameras with an EguiContext, so give both
-        // cameras one. The 3D camera starts as the primary (egui host).
-        EguiContext::default(),
-        PrimaryEguiContext,
     ));
 
     commands.spawn((
@@ -114,18 +134,20 @@ fn spawn_cameras(mut commands: Commands) {
         }),
         Camera2DZoom { target_scale: 0.15 },
         Visibility::Hidden,
-        // egui renders only for cameras with an EguiContext, so both cameras
-        // keep one permanently. Only the ACTIVE one carries PrimaryEguiContext
-        // (the egui host) plus its multi-pass schedule.
-        EguiContext::default(),
-        // The app starts in 3D mode, so the (hidden) 2D camera must not capture
-        // the pointer here. If it did, bevy_egui would report this camera as a
-        // full-screen pointer hit that blocks the 3D height handles until the
-        // first Tab. `toggle_mode` keeps this in sync afterwards.
-        EguiContextSettings {
-            capture_pointer_input: false,
+    ));
+
+    // Keep windows, input and texture handles on one persistent surface.
+    // Handing egui to a newly active scene camera left a blank UI pass on
+    // every Tab. Draw after the world, without clearing it or picking meshes.
+    commands.spawn((
+        Camera2d,
+        Camera {
+            order: 1,
+            clear_color: ClearColorConfig::None,
             ..default()
         },
+        bevy::camera::visibility::RenderLayers::none(),
+        PrimaryEguiContext,
     ));
 }
 
@@ -134,15 +156,15 @@ fn spawn_cameras(mut commands: Commands) {
 fn toggle_mode(
     state: Res<SaveState>,
     input: Option<Res<bevy_egui::input::EguiWantsInput>>,
+    mut ui: Query<&mut bevy_egui::EguiInput, With<PrimaryEguiContext>>,
     keyboard: Res<ButtonInput<KeyCode>>,
     mut commands: Commands,
     mut mode_state: ResMut<ModeState>,
+    selection: Option<ResMut<Selection>>,
     mut drag_state: ResMut<crate::picking::drag::DragState>,
     mut obstacle_drag: ResMut<crate::height_handles::ObstacleDrag>,
-    mut cam2d: Query<(Entity, &mut Camera, &mut Visibility), With<Camera2D>>,
-    mut cam3d: Query<(Entity, &mut Camera, &mut Visibility), (With<Camera3D>, Without<Camera2D>)>,
-    mut egui_settings_2d: Query<&mut EguiContextSettings, With<Camera2D>>,
-    mut egui_settings_3d: Query<&mut EguiContextSettings, (With<Camera3D>, Without<Camera2D>)>,
+    mut cam2d: Query<(&mut Camera, &mut Visibility), With<Camera2D>>,
+    mut cam3d: Query<(&mut Camera, &mut Visibility), (With<Camera3D>, Without<Camera2D>)>,
     mut vis2d: Query<
         &mut Visibility,
         (
@@ -164,13 +186,33 @@ fn toggle_mode(
     dragged: Query<Entity, With<crate::picking::drag::BeingDragged>>,
     mut cursor: Query<&mut CursorOptions>,
 ) {
-    // Inspector uses the same camera and egui handoff as Tab. Never
+    let canvas = crate::ui::canvas_keys(input);
+    // On the canvas Tab changes views. Do not also advance focus to the
+    // first widget, which would then swallow the return trip. A focused
+    // text field keeps normal keyboard navigation, including Shift+Tab.
+    if canvas && (keyboard.just_pressed(KeyCode::Tab) || keyboard.pressed(KeyCode::Tab)) {
+        use bevy_egui::egui::{Event, Key};
+        for mut raw in &mut ui {
+            raw.0.events.retain(|e| {
+                !matches!(
+                    e,
+                    Event::Key {
+                        key: Key::Tab,
+                        pressed: true,
+                        ..
+                    }
+                )
+            });
+        }
+    }
+
+    // Inspector uses the same camera change as Tab. Never
     // toggle away from 2D for a jump originating there.
     if state.locate.is_some() {
         if mode_state.mode == EditorMode::Edit2D {
             return;
         }
-    } else if !keyboard.just_pressed(KeyCode::Tab) || !crate::ui::canvas_keys(input) {
+    } else if !keyboard.just_pressed(KeyCode::Tab) || !canvas {
         return;
     }
 
@@ -186,15 +228,19 @@ fn toggle_mode(
         EditorMode::Edit2D => EditorMode::View3D,
     };
 
+    // View changes invalidate a hit target from the outgoing camera. Clear it
+    // in PreUpdate so edit systems in this frame cannot act on stale 3D hits
+    // after Tab enters the plan view. Last still removes the selected tint.
+    if let Some(mut selection) = selection {
+        *selection = Selection::default();
+    }
+
     let (show_2d, show_3d) = match mode_state.mode {
         EditorMode::Edit2D => (true, false),
         EditorMode::View3D => (false, true),
     };
 
-    let mut cam2d_entity = None;
-    let mut cam3d_entity = None;
-    if let Ok((entity, mut camera, mut visibility)) = cam2d.single_mut() {
-        cam2d_entity = Some(entity);
+    if let Ok((mut camera, mut visibility)) = cam2d.single_mut() {
         camera.is_active = show_2d;
         *visibility = if show_2d {
             Visibility::Visible
@@ -202,48 +248,13 @@ fn toggle_mode(
             Visibility::Hidden
         };
     }
-    if let Ok((entity, mut camera, mut visibility)) = cam3d.single_mut() {
-        cam3d_entity = Some(entity);
+    if let Ok((mut camera, mut visibility)) = cam3d.single_mut() {
         camera.is_active = show_3d;
         *visibility = if show_3d {
             Visibility::Visible
         } else {
             Visibility::Hidden
         };
-    }
-
-    // The inactive camera keeps its EguiContext permanently (moving it makes
-    // bevy_egui's WindowToEguiContextMap stale and crashes
-    // capture_pointer_input_system), but its egui frame never runs. If it were
-    // allowed to capture pointer input, bevy_egui would report the (Pickable-
-    // less) camera as a pointer hit that blocks the vertex handles below it.
-    // Disable capture on the inactive camera, re-enable on the active one.
-    if let Ok(mut settings) = egui_settings_2d.single_mut() {
-        settings.capture_pointer_input = show_2d;
-    }
-    if let Ok(mut settings) = egui_settings_3d.single_mut() {
-        settings.capture_pointer_input = show_3d;
-    }
-
-    // egui renders only for the primary context's camera, so the primary
-    // marker plus its multi-pass schedule live on whichever camera is active.
-    // BOTH cameras keep an EguiContext permanently: adding/removing it makes
-    // bevy_egui's WindowToEguiContextMap stale for a frame, and
-    // capture_pointer_input_system (PostUpdate) panics on the mismatch.
-    // Commands apply atomically at the next sync point, so no frame sees two
-    // primary contexts or two contexts with the same pass schedule.
-    let (active, inactive) = match mode_state.mode {
-        EditorMode::Edit2D => (cam2d_entity, cam3d_entity),
-        EditorMode::View3D => (cam3d_entity, cam2d_entity),
-    };
-    if let (Some(active), Some(inactive)) = (active, inactive) {
-        commands
-            .entity(inactive)
-            .remove::<(PrimaryEguiContext, EguiMultipassSchedule)>();
-        commands.entity(active).insert((
-            PrimaryEguiContext,
-            EguiMultipassSchedule::new(EguiPrimaryContextPass),
-        ));
     }
 
     for mut v in &mut vis2d {
@@ -335,7 +346,7 @@ fn control_2d_camera(
     }
 }
 
-// ── One-shot 2D camera centering on the map's bounding box ───────
+// Frame the first plan, a newly opened document or a requested target once.
 
 fn center_2d_camera_on_map(
     mut camera: Query<(&mut Transform, &mut Projection, &mut Camera2DZoom), With<Camera2D>>,
@@ -345,7 +356,7 @@ fn center_2d_camera_on_map(
     mut state: ResMut<SaveState>,
     mut tools: ResMut<ToolState>,
 ) {
-    if *done && state.locate.is_none() {
+    if *done && !state.fit_plan && state.locate.is_none() {
         return;
     }
     let Ok((mut transform, mut projection, mut zoom)) = camera.single_mut() else {
@@ -381,9 +392,15 @@ fn center_2d_camera_on_map(
         .map(|w| Vec2::new(w.width(), w.height()))
         .unwrap_or(Vec2::new(1920., 1080.))
         .max(Vec2::ONE);
-    let scale = ((size / viewport).max_element() * 1.5).clamp(0.02, 5.);
+    // Keep room for the default inspector and material palette on either side.
+    // On narrow windows leave a usable canvas even if the panels need collapsing.
+    let canvas_width = (viewport.x - 2. * 410.).max(viewport.x * 0.35);
+    let scale = ((size / viewport).max_element() * 1.5)
+        .max(size.x / canvas_width)
+        .clamp(0.02, 5.);
     ortho.scale = scale;
     zoom.target_scale = scale;
+    state.fit_plan = false;
     *done = true;
 }
 
@@ -466,4 +483,214 @@ fn inspector_bounds_use_live_ids_and_decline_broken_geometry() {
     map.vertices.clear();
     assert!(locate(&map, Target::Sector(0)).is_none());
     assert!(locate(&map, Target::Sector(1)).is_none());
+}
+
+#[test]
+fn opening_a_second_scene_fits_the_new_plan_once_and_keeps_user_panning() {
+    use crate::save::{Action, SavePlugin};
+    let mut app = App::new();
+    app.add_plugins((MinimalPlugins, AssetPlugin::default(), SavePlugin))
+        .init_asset::<Image>()
+        .register_asset_loader(bevy::image::ImageLoader::new(
+            bevy::image::CompressedImageFormats::empty(),
+        ))
+        .init_resource::<ButtonInput<KeyCode>>()
+        .init_resource::<ButtonInput<MouseButton>>()
+        .init_resource::<ToolState>()
+        .init_resource::<ModeState>()
+        .init_resource::<Map>()
+        .add_systems(Update, center_2d_camera_on_map);
+    let id = app
+        .world_mut()
+        .spawn((
+            Camera2D,
+            Camera2DZoom { target_scale: 0.15 },
+            Transform::default(),
+            Projection::Orthographic(OrthographicProjection::default_3d()),
+        ))
+        .id();
+    app.update();
+    for name in ["foundry", "cloister", "station"] {
+        let mut state = app.world_mut().resource_mut::<SaveState>();
+        state.map_name = name.into();
+        state.pending = Some(Action::Load);
+        app.update();
+        crate::save::wait_for_open(&mut app);
+        app.update();
+        let map = app.world().resource::<Map>();
+        let (lo, hi) = bounds(map.vertices.iter().copied()).unwrap();
+        let t = app.world().get::<Transform>(id).unwrap().translation.xz();
+        assert_eq!(t, (hi + lo) * 0.5, "cropped plan after switching to {name}");
+        let scale = app.world().get::<Camera2DZoom>(id).unwrap().target_scale;
+        assert!(((hi - lo) / scale).cmplt(Vec2::new(1920., 1080.)).all());
+        let inset = (1920. - (hi.x - lo.x) / scale) * 0.5;
+        assert!(
+            inset >= 400.,
+            "{name} overlaps the default Textures panel ({inset} px)"
+        );
+        app.world_mut()
+            .get_mut::<Transform>(id)
+            .unwrap()
+            .translation
+            .x += 8.;
+        app.update();
+        assert_eq!(
+            app.world().get::<Transform>(id).unwrap().translation.x,
+            t.x + 8.
+        );
+    }
+}
+
+#[test]
+fn fly_preview_uses_direct_draws_for_complete_rooms() {
+    // Indirect draws intermittently lost whole walls with a stationary
+    // camera in Cloister, even though the view visibility set was constant.
+    let mut app = App::new();
+    app.add_systems(Startup, spawn_cameras);
+    app.update();
+    let world = app.world_mut();
+    let (fly, draw) = world
+        .query_filtered::<(&Camera, Option<&bevy::render::view::NoIndirectDrawing>), With<Camera3D>>()
+        .single(world)
+        .expect("one fly camera");
+    assert!(fly.is_active);
+    assert!(draw.is_some(), "avoid the unstable indirect preview path");
+}
+
+#[test]
+fn changing_views_keeps_the_same_active_editor_surface() {
+    // Panel layout, focus and resident textures must survive both switches.
+    let mut app = App::new();
+    app.init_resource::<ModeState>()
+        .init_resource::<SaveState>()
+        .init_resource::<ButtonInput<KeyCode>>()
+        .init_resource::<crate::picking::drag::DragState>()
+        .init_resource::<crate::height_handles::ObstacleDrag>()
+        .add_systems(Startup, spawn_cameras)
+        .add_systems(Update, toggle_mode);
+    app.update();
+    let primary = |world: &mut World| {
+        let (entity, camera) = world
+            .query_filtered::<(Entity, &Camera), With<PrimaryEguiContext>>()
+            .single(world)
+            .expect("one editor surface");
+        assert!(camera.is_active, "the UI must never be deactivated");
+        entity
+    };
+    let first = primary(app.world_mut());
+    for plan in [true, false, true, false] {
+        let mut keys = app.world_mut().resource_mut::<ButtonInput<KeyCode>>();
+        keys.reset_all();
+        keys.press(KeyCode::Tab);
+        app.update();
+        let world = app.world_mut();
+        assert_eq!(
+            world.resource::<ModeState>().mode == EditorMode::Edit2D,
+            plan
+        );
+        let plan_view = world
+            .query_filtered::<&Camera, With<Camera2D>>()
+            .single(world)
+            .unwrap();
+        assert_eq!(plan_view.is_active, plan);
+        let preview = world
+            .query_filtered::<&Camera, With<Camera3D>>()
+            .single(world)
+            .unwrap();
+        assert_eq!(preview.is_active, !plan);
+        assert_eq!(
+            primary(world),
+            first,
+            "Tab replaced the active editor surface"
+        );
+    }
+}
+
+#[test]
+fn canvas_tab_is_not_an_extra_focus_step_in_the_palette() {
+    use bevy_egui::{
+        EguiContext, EguiInput, egui,
+        input::{EguiWantsInput, write_egui_wants_input_system},
+    };
+    for editing in [true, false] {
+        let mut app = App::new();
+        app.init_resource::<ModeState>()
+            .init_resource::<SaveState>()
+            .init_resource::<EguiWantsInput>()
+            .init_resource::<ButtonInput<KeyCode>>()
+            .init_resource::<crate::picking::drag::DragState>()
+            .init_resource::<crate::height_handles::ObstacleDrag>()
+            .add_systems(Startup, spawn_cameras)
+            .add_systems(PreUpdate, write_egui_wants_input_system)
+            .add_systems(Update, toggle_mode);
+        app.update();
+        let world = app.world_mut();
+        let host = world
+            .query_filtered::<Entity, With<PrimaryEguiContext>>()
+            .single(world)
+            .unwrap();
+        let mut ctx = world.get_mut::<EguiContext>(host).unwrap();
+        ctx.get_mut().begin_pass(default());
+        if editing {
+            ctx.get_mut()
+                .memory_mut(|m| m.request_focus(egui::Id::new("map name")));
+        }
+        let text = egui::Event::Text("a".into());
+        let tab = egui::Event::Key {
+            key: egui::Key::Tab,
+            physical_key: Some(egui::Key::Tab),
+            pressed: true,
+            repeat: false,
+            modifiers: default(),
+        };
+        let events = vec![text.clone(), tab];
+        world.get_mut::<EguiInput>(host).unwrap().0.events = events.clone();
+        world
+            .resource_mut::<ButtonInput<KeyCode>>()
+            .press(KeyCode::Tab);
+        app.update();
+        assert_eq!(
+            app.world().resource::<ModeState>().mode == EditorMode::Edit2D,
+            !editing
+        );
+        let remaining = &app.world().get::<EguiInput>(host).unwrap().0.events;
+        assert_eq!(
+            remaining,
+            &if editing { events } else { vec![text] },
+            "Tab must have a single owner"
+        );
+    }
+}
+
+#[test]
+fn first_plan_frame_is_ready_before_geometry_and_handle_updates() {
+    // Canvas systems are mode-gated in Update; evaluating a gate before
+    // the camera switch used to leave a blank grid on the first frame.
+    let mut app = App::new();
+    app.init_resource::<SaveState>()
+        .init_resource::<ButtonInput<KeyCode>>()
+        .init_resource::<crate::picking::drag::DragState>()
+        .init_resource::<crate::height_handles::ObstacleDrag>()
+        .init_schedule(PreUpdate)
+        .add_plugins(ModePlugin);
+    let world = app.world_mut();
+    world.run_schedule(Startup);
+    for plan in [true, false] {
+        let mut keys = world.resource_mut::<ButtonInput<KeyCode>>();
+        keys.reset_all();
+        keys.press(KeyCode::Tab);
+        world.run_schedule(PreUpdate);
+        assert_eq!(
+            world.resource::<ModeState>().mode == EditorMode::Edit2D,
+            plan
+        );
+        assert_eq!(
+            world
+                .query_filtered::<&Camera, With<Camera2D>>()
+                .single(world)
+                .unwrap()
+                .is_active,
+            plan
+        );
+    }
 }

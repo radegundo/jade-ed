@@ -2,6 +2,7 @@ use bevy::prelude::*;
 
 pub fn install(app: &mut App) {
     use bevy::render::{Render, RenderApp, RenderSystems};
+    app.add_systems(Last, show_editor);
     app.sub_app_mut(RenderApp).add_systems(
         Render,
         clear_during_warmup
@@ -52,5 +53,70 @@ fn clear_during_warmup(
         *settled += 1;
     } else {
         *settled = 0;
+    }
+}
+
+/// The starter room and the editor panels are extracted independently of the
+/// grid. Don't map the window while the grid is still the only thing to draw.
+/// Missing practice textures must never lock the user out of their editor.
+#[derive(Default)]
+struct Opening {
+    ready_frames: u8,
+    shown: bool,
+}
+
+impl Opening {
+    fn reveal(&mut self, ready: bool, elapsed: f32) -> bool {
+        if self.shown {
+            return false;
+        }
+        // Allow both the upload and the following pipelined frame to finish.
+        self.ready_frames = if ready { self.ready_frames + 1 } else { 0 };
+        self.shown = self.ready_frames >= 3 || elapsed >= 8.0;
+        self.shown
+    }
+}
+
+fn show_editor(
+    mut opening: Local<Opening>,
+    assets: Res<crate::map::MapAssets>,
+    server: Res<AssetServer>,
+    time: Res<Time<Real>>,
+    mut window: Single<&mut Window, With<bevy::window::PrimaryWindow>>,
+) {
+    if opening.shown {
+        return;
+    }
+    let ready = [&assets.wall, &assets.floor].into_iter().all(|tex| {
+        matches!(
+            server.load_state(tex.id()),
+            bevy::asset::LoadState::Loaded | bevy::asset::LoadState::Failed(_)
+        )
+    });
+    if opening.reveal(ready, time.elapsed_secs()) {
+        window.visible = true;
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn first_show_waits_for_a_complete_pipeline_then_releases_control() {
+        let mut opening = Opening::default();
+        for ready in [false, true, true, false, true, true] {
+            assert!(!opening.reveal(ready, 0.1));
+        }
+        assert!(opening.reveal(true, 0.2));
+        assert!(!opening.reveal(true, 9.0));
+    }
+
+    #[test]
+    fn stuck_starter_load_cannot_hide_editor_indefinitely() {
+        let mut opening = Opening::default();
+        assert!(!opening.reveal(false, 7.9));
+        assert!(opening.reveal(false, 8.0));
+        assert!(!opening.reveal(false, 9.0));
     }
 }

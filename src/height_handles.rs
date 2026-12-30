@@ -10,7 +10,7 @@ use bevy::prelude::*;
 use std::collections::{HashMap, HashSet};
 
 use crate::map::{Map, Obstacle, obstacle_center, point_in_polygon};
-use crate::mode::{Camera3D, EditorMode, ModeState, VisibleIn3D, in_mode};
+use crate::mode::{Camera3D, EditorMode, ModeState, VisibleIn3D, flip_depth, in_mode};
 use crate::picking::drag::{BeingDragged, DragState};
 use crate::picking::state::PickingState;
 use crate::tools::{EditorTool, Selection, ToolState};
@@ -442,18 +442,19 @@ fn sync_height_handles(
     }
 
     for (handle, pos, mat) in &desired {
+        let pos = flip_depth(*pos);
         if let Some(&entity) = by_key.get(handle) {
             if let Ok((_, _, mut transform)) = handles.get_mut(entity)
-                && transform.translation != *pos
+                && transform.translation != pos
             {
-                transform.translation = *pos;
+                transform.translation = pos;
             }
         } else {
             commands.spawn((
                 *handle,
                 Mesh3d(mesh.clone()),
                 MeshMaterial3d(mat.clone()),
-                Transform::from_translation(*pos),
+                Transform::from_translation(pos),
                 Pickable::default(),
                 VisibleIn3D,
             ));
@@ -554,6 +555,7 @@ fn solve_handle_screen_y(
     pos: Vec3,
     target_screen_y: f32,
 ) -> f32 {
+    let pos = flip_depth(pos);
     let eps = 0.25;
     let mut y = pos.y;
     for _ in 0..4 {
@@ -713,13 +715,17 @@ fn drag_obstacle_3d(
 fn draw_polygon(gizmos: &mut Gizmos, pts: &[Vec2], y: f32, color: Color) {
     for w in pts.windows(2) {
         gizmos.line(
-            Vec3::new(w[0].x, y, w[0].y),
-            Vec3::new(w[1].x, y, w[1].y),
+            flip_depth(Vec3::new(w[0].x, y, w[0].y)),
+            flip_depth(Vec3::new(w[1].x, y, w[1].y)),
             color,
         );
     }
     if let (Some(&a), Some(&b)) = (pts.first(), pts.last()) {
-        gizmos.line(Vec3::new(a.x, y, a.y), Vec3::new(b.x, y, b.y), color);
+        gizmos.line(
+            flip_depth(Vec3::new(a.x, y, a.y)),
+            flip_depth(Vec3::new(b.x, y, b.y)),
+            color,
+        );
     }
 }
 
@@ -760,8 +766,8 @@ fn draw_3d_gizmos(mut gizmos: Gizmos, selection: Res<Selection>, map: Res<Map>) 
         draw_polygon(&mut gizmos, &pts, obs.top, Color::srgb(0.3, 0.5, 1.0));
         for p in &pts {
             gizmos.line(
-                Vec3::new(p.x, obs.bottom, p.y),
-                Vec3::new(p.x, obs.top, p.y),
+                flip_depth(Vec3::new(p.x, obs.bottom, p.y)),
+                flip_depth(Vec3::new(p.x, obs.top, p.y)),
                 Color::srgb(1.0, 1.0, 1.0),
             );
         }
@@ -780,10 +786,26 @@ fn draw_3d_gizmos(mut gizmos: Gizmos, selection: Res<Selection>, map: Res<Map>) 
             map.sectors[sector_index].ceiling_height,
         );
         let color = Color::srgb(1.0, 0.6, 0.1);
-        gizmos.line(Vec3::new(s.x, lo, s.y), Vec3::new(e.x, lo, e.y), color);
-        gizmos.line(Vec3::new(s.x, hi, s.y), Vec3::new(e.x, hi, e.y), color);
-        gizmos.line(Vec3::new(s.x, lo, s.y), Vec3::new(s.x, hi, s.y), color);
-        gizmos.line(Vec3::new(e.x, lo, e.y), Vec3::new(e.x, hi, e.y), color);
+        gizmos.line(
+            flip_depth(Vec3::new(s.x, lo, s.y)),
+            flip_depth(Vec3::new(e.x, lo, e.y)),
+            color,
+        );
+        gizmos.line(
+            flip_depth(Vec3::new(s.x, hi, s.y)),
+            flip_depth(Vec3::new(e.x, hi, e.y)),
+            color,
+        );
+        gizmos.line(
+            flip_depth(Vec3::new(s.x, lo, s.y)),
+            flip_depth(Vec3::new(s.x, hi, s.y)),
+            color,
+        );
+        gizmos.line(
+            flip_depth(Vec3::new(e.x, lo, e.y)),
+            flip_depth(Vec3::new(e.x, hi, e.y)),
+            color,
+        );
     }
 }
 
@@ -817,6 +839,24 @@ mod tests {
             &assets,
         )
         .unwrap()
+    }
+
+    #[test]
+    fn fly_ray_returns_to_the_authored_room_without_flipping_the_plan() {
+        let mut map = Map::default();
+        rect(&mut map, 0., 30., 10., 40.);
+        let view = Ray3d::new(Vec3::new(5., 6., -35.), Dir3::NEG_Y);
+        assert_eq!(
+            pick_target(&EditorMode::View3D.map_ray(view), &map),
+            Some(PickResult::Sector(0))
+        );
+        assert!(pick_target(&EditorMode::Edit2D.map_ray(view), &map).is_none());
+        let side = Ray3d::new(Vec3::new(5., 6., -35.), Dir3::Z);
+        assert_eq!(EditorMode::View3D.map_ray(side).direction, Dir3::NEG_Z);
+        let eye = crate::viewport::FlyCamera::default();
+        let camera = eye.view_transform();
+        assert_eq!(flip_depth(camera.translation), eye.position);
+        assert!(camera.forward().x > 0.95 && camera.right().z > 0.99);
     }
 
     #[test]

@@ -1,0 +1,3276 @@
+{
+  "version": 1,
+  "vertices": [
+    [
+      0.0,
+      0.0
+    ],
+    [
+      100.0,
+      0.0
+    ],
+    [
+      100.0,
+      40.0
+    ],
+    [
+      100.0,
+      60.0
+    ],
+    [
+      100.0,
+      100.0
+    ],
+    [
+      0.0,
+      100.0
+    ],
+    [
+      48.0,
+      40.0
+    ],
+    [
+      40.0,
+      40.0
+    ],
+    [
+      40.0,
+      48.0
+    ],
+    [
+      48.0,
+      48.0
+    ],
+    [
+      80.0,
+      70.0
+    ],
+    [
+      60.0,
+      70.0
+    ],
+    [
+      60.0,
+      90.0
+    ],
+    [
+      80.0,
+      90.0
+    ],
+    [
+      140.0,
+      40.0
+    ],
+    [
+      140.0,
+      60.0
+    ],
+    [
+      0.0,
+      88.88888888888889
+    ],
+    [
+      0.0,
+      77.77777777777777
+    ],
+    [
+      0.0,
+      66.66666666666666
+    ],
+    [
+      0.0,
+      55.55555555555556
+    ],
+    [
+      0.0,
+      44.44444444444444
+    ],
+    [
+      0.0,
+      33.33333333333333
+    ],
+    [
+      0.0,
+      22.22222222222223
+    ],
+    [
+      0.0,
+      11.111111111111114
+    ],
+    [
+      87.5,
+      100.0
+    ],
+    [
+      75.0,
+      100.0
+    ],
+    [
+      62.5,
+      100.0
+    ],
+    [
+      50.0,
+      100.0
+    ],
+    [
+      37.5,
+      100.0
+    ],
+    [
+      25.0,
+      100.0
+    ],
+    [
+      12.5,
+      100.0
+    ],
+    [
+      100.0,
+      70.0
+    ],
+    [
+      100.0,
+      80.0
+    ],
+    [
+      100.0,
+      90.0
+    ],
+    [
+      100.0,
+      10.0
+    ],
+    [
+      100.0,
+      20.0
+    ],
+    [
+      100.0,
+      30.0
+    ],
+    [
+      137.1,
+      44.4
+    ],
+    [
+      139.45,
+      44.4
+    ],
+    [
+      139.45,
+      55.6
+    ],
+    [
+      137.1,
+      55.6
+    ],
+    [
+      106.4,
+      40.5
+    ],
+    [
+      109.6,
+      40.5
+    ],
+    [
+      109.6,
+      59.5
+    ],
+    [
+      106.4,
+      59.5
+    ],
+    [
+      122.4,
+      40.5
+    ],
+    [
+      125.6,
+      40.5
+    ],
+    [
+      125.6,
+      59.5
+    ],
+    [
+      122.4,
+      59.5
+    ],
+    [
+      11.55,
+      1.1
+    ],
+    [
+      14.45,
+      1.1
+    ],
+    [
+      14.45,
+      98.9
+    ],
+    [
+      11.55,
+      98.9
+    ],
+    [
+      11.44,
+      6
+    ],
+    [
+      14.56,
+      6
+    ],
+    [
+      14.56,
+      18
+    ],
+    [
+      11.44,
+      18
+    ],
+    [
+      11.44,
+      23
+    ],
+    [
+      14.56,
+      23
+    ],
+    [
+      14.56,
+      35
+    ],
+    [
+      11.44,
+      35
+    ],
+    [
+      11.44,
+      65
+    ],
+    [
+      14.56,
+      65
+    ],
+    [
+      14.56,
+      77
+    ],
+    [
+      11.44,
+      77
+    ],
+    [
+      11.44,
+      82
+    ],
+    [
+      14.56,
+      82
+    ],
+    [
+      14.56,
+      94
+    ],
+    [
+      11.44,
+      94
+    ],
+    [
+      37.55,
+      1.1
+    ],
+    [
+      40.45,
+      1.1
+    ],
+    [
+      40.45,
+      98.9
+    ],
+    [
+      37.55,
+      98.9
+    ],
+    [
+      37.44,
+      6
+    ],
+    [
+      40.56,
+      6
+    ],
+    [
+      40.56,
+      18
+    ],
+    [
+      37.44,
+      18
+    ],
+    [
+      37.44,
+      23
+    ],
+    [
+      40.56,
+      23
+    ],
+    [
+      40.56,
+      35
+    ],
+    [
+      37.44,
+      35
+    ],
+    [
+      37.44,
+      65
+    ],
+    [
+      40.56,
+      65
+    ],
+    [
+      40.56,
+      77
+    ],
+    [
+      37.44,
+      77
+    ],
+    [
+      37.44,
+      82
+    ],
+    [
+      40.56,
+      82
+    ],
+    [
+      40.56,
+      94
+    ],
+    [
+      37.44,
+      94
+    ],
+    [
+      64.55,
+      1.1
+    ],
+    [
+      67.45,
+      1.1
+    ],
+    [
+      67.45,
+      98.9
+    ],
+    [
+      64.55,
+      98.9
+    ],
+    [
+      64.44,
+      6
+    ],
+    [
+      67.56,
+      6
+    ],
+    [
+      67.56,
+      18
+    ],
+    [
+      64.44,
+      18
+    ],
+    [
+      64.44,
+      23
+    ],
+    [
+      67.56,
+      23
+    ],
+    [
+      67.56,
+      35
+    ],
+    [
+      64.44,
+      35
+    ],
+    [
+      64.44,
+      65
+    ],
+    [
+      67.56,
+      65
+    ],
+    [
+      67.56,
+      77
+    ],
+    [
+      64.44,
+      77
+    ],
+    [
+      64.44,
+      82
+    ],
+    [
+      67.56,
+      82
+    ],
+    [
+      67.56,
+      94
+    ],
+    [
+      64.44,
+      94
+    ],
+    [
+      90.55,
+      1.1
+    ],
+    [
+      93.45,
+      1.1
+    ],
+    [
+      93.45,
+      98.9
+    ],
+    [
+      90.55,
+      98.9
+    ],
+    [
+      90.44,
+      6
+    ],
+    [
+      93.56,
+      6
+    ],
+    [
+      93.56,
+      18
+    ],
+    [
+      90.44,
+      18
+    ],
+    [
+      90.44,
+      23
+    ],
+    [
+      93.56,
+      23
+    ],
+    [
+      93.56,
+      35
+    ],
+    [
+      90.44,
+      35
+    ],
+    [
+      90.44,
+      65
+    ],
+    [
+      93.56,
+      65
+    ],
+    [
+      93.56,
+      77
+    ],
+    [
+      90.44,
+      77
+    ],
+    [
+      90.44,
+      82
+    ],
+    [
+      93.56,
+      82
+    ],
+    [
+      93.56,
+      94
+    ],
+    [
+      90.44,
+      94
+    ],
+    [
+      94.67,
+      35.33
+    ],
+    [
+      99.25999999999999,
+      35.33
+    ],
+    [
+      99.63,
+      35.699999999999996
+    ],
+    [
+      99.63,
+      39.50000000000001
+    ],
+    [
+      99.25999999999999,
+      39.870000000000005
+    ],
+    [
+      94.67,
+      39.870000000000005
+    ],
+    [
+      94.3,
+      39.50000000000001
+    ],
+    [
+      94.3,
+      35.699999999999996
+    ],
+    [
+      30,
+      36.300000000000004
+    ],
+    [
+      90.4,
+      36.300000000000004
+    ],
+    [
+      90.4,
+      38.9
+    ],
+    [
+      30,
+      38.9
+    ],
+    [
+      13,
+      36.2
+    ],
+    [
+      23,
+      36.2
+    ],
+    [
+      23,
+      39.0
+    ],
+    [
+      13,
+      39.0
+    ],
+    [
+      94.67,
+      60.129999999999995
+    ],
+    [
+      99.25999999999999,
+      60.129999999999995
+    ],
+    [
+      99.63,
+      60.49999999999999
+    ],
+    [
+      99.63,
+      64.3
+    ],
+    [
+      99.25999999999999,
+      64.67
+    ],
+    [
+      94.67,
+      64.67
+    ],
+    [
+      94.3,
+      64.3
+    ],
+    [
+      94.3,
+      60.49999999999999
+    ],
+    [
+      30,
+      61.1
+    ],
+    [
+      90.4,
+      61.1
+    ],
+    [
+      90.4,
+      63.699999999999996
+    ],
+    [
+      30,
+      63.699999999999996
+    ],
+    [
+      13,
+      61.0
+    ],
+    [
+      23,
+      61.0
+    ],
+    [
+      23,
+      63.8
+    ],
+    [
+      13,
+      63.8
+    ],
+    [
+      60.77,
+      70.87
+    ],
+    [
+      61.43,
+      70.87
+    ],
+    [
+      61.43,
+      71.53
+    ],
+    [
+      60.77,
+      71.53
+    ],
+    [
+      60.77,
+      88.47
+    ],
+    [
+      61.43,
+      88.47
+    ],
+    [
+      61.43,
+      89.13
+    ],
+    [
+      60.77,
+      89.13
+    ],
+    [
+      78.57000000000001,
+      70.87
+    ],
+    [
+      79.23,
+      70.87
+    ],
+    [
+      79.23,
+      71.53
+    ],
+    [
+      78.57000000000001,
+      71.53
+    ],
+    [
+      78.57000000000001,
+      88.47
+    ],
+    [
+      79.23,
+      88.47
+    ],
+    [
+      79.23,
+      89.13
+    ],
+    [
+      78.57000000000001,
+      89.13
+    ],
+    [
+      91,
+      42
+    ],
+    [
+      93,
+      42
+    ],
+    [
+      93,
+      58
+    ],
+    [
+      91,
+      58
+    ],
+    [
+      90.65,
+      39.82
+    ],
+    [
+      93.35,
+      39.82
+    ],
+    [
+      93.35,
+      41.96
+    ],
+    [
+      90.65,
+      41.96
+    ],
+    [
+      90.65,
+      58.04
+    ],
+    [
+      93.35,
+      58.04
+    ],
+    [
+      93.35,
+      60.18
+    ],
+    [
+      90.65,
+      60.18
+    ]
+  ],
+  "sectors": [
+    {
+      "walls": [
+        {
+          "start_idx": 0,
+          "end_idx": 1,
+          "front": {
+            "upper": null,
+            "middle": "jade/panel_rail_line.png",
+            "lower": null,
+            "facing": 0
+          },
+          "back": null
+        },
+        {
+          "start_idx": 1,
+          "end_idx": 34,
+          "front": {
+            "upper": null,
+            "middle": "jade/panel_rail_valley.png",
+            "lower": null,
+            "facing": 0
+          },
+          "back": null
+        },
+        {
+          "start_idx": 34,
+          "end_idx": 35,
+          "front": {
+            "upper": null,
+            "middle": "jade/panel_rail_cable.png",
+            "lower": null,
+            "facing": 0
+          },
+          "back": null
+        },
+        {
+          "start_idx": 35,
+          "end_idx": 36,
+          "front": {
+            "upper": null,
+            "middle": "jade/panel_rail_bay.png",
+            "lower": null,
+            "facing": 0
+          },
+          "back": null
+        },
+        {
+          "start_idx": 36,
+          "end_idx": 2,
+          "front": {
+            "upper": null,
+            "middle": "jade/panel_rail_ribs.png",
+            "lower": null,
+            "facing": 0
+          },
+          "back": null
+        },
+        {
+          "start_idx": 2,
+          "end_idx": 3,
+          "front": {
+            "upper": "jade/rail_step.png",
+            "middle": null,
+            "lower": "jade/flight_rail.png",
+            "facing": 0
+          },
+          "back": {
+            "upper": "jade/rail_step.png",
+            "middle": null,
+            "lower": "jade/flight_rail.png",
+            "facing": 1
+          }
+        },
+        {
+          "start_idx": 3,
+          "end_idx": 31,
+          "front": {
+            "upper": null,
+            "middle": "jade/panel_rail_ribs.png",
+            "lower": null,
+            "facing": 0
+          },
+          "back": null
+        },
+        {
+          "start_idx": 31,
+          "end_idx": 32,
+          "front": {
+            "upper": null,
+            "middle": "jade/panel_rail_bay.png",
+            "lower": null,
+            "facing": 0
+          },
+          "back": null
+        },
+        {
+          "start_idx": 32,
+          "end_idx": 33,
+          "front": {
+            "upper": null,
+            "middle": "jade/panel_rail_cable.png",
+            "lower": null,
+            "facing": 0
+          },
+          "back": null
+        },
+        {
+          "start_idx": 33,
+          "end_idx": 4,
+          "front": {
+            "upper": null,
+            "middle": "jade/panel_rail_valley.png",
+            "lower": null,
+            "facing": 0
+          },
+          "back": null
+        },
+        {
+          "start_idx": 4,
+          "end_idx": 24,
+          "front": {
+            "upper": null,
+            "middle": "jade/panel_rail_ribs.png",
+            "lower": null,
+            "facing": 0
+          },
+          "back": null
+        },
+        {
+          "start_idx": 24,
+          "end_idx": 25,
+          "front": {
+            "upper": null,
+            "middle": "jade/panel_rail_valley.png",
+            "lower": null,
+            "facing": 0
+          },
+          "back": null
+        },
+        {
+          "start_idx": 25,
+          "end_idx": 26,
+          "front": {
+            "upper": null,
+            "middle": "jade/panel_rail_cable.png",
+            "lower": null,
+            "facing": 0
+          },
+          "back": null
+        },
+        {
+          "start_idx": 26,
+          "end_idx": 27,
+          "front": {
+            "upper": null,
+            "middle": "jade/panel_rail_ribs.png",
+            "lower": null,
+            "facing": 0
+          },
+          "back": null
+        },
+        {
+          "start_idx": 27,
+          "end_idx": 28,
+          "front": {
+            "upper": null,
+            "middle": "jade/panel_rail_valley.png",
+            "lower": null,
+            "facing": 0
+          },
+          "back": null
+        },
+        {
+          "start_idx": 28,
+          "end_idx": 29,
+          "front": {
+            "upper": null,
+            "middle": "jade/panel_rail_cable.png",
+            "lower": null,
+            "facing": 0
+          },
+          "back": null
+        },
+        {
+          "start_idx": 29,
+          "end_idx": 30,
+          "front": {
+            "upper": null,
+            "middle": "jade/panel_rail_ribs.png",
+            "lower": null,
+            "facing": 0
+          },
+          "back": null
+        },
+        {
+          "start_idx": 30,
+          "end_idx": 5,
+          "front": {
+            "upper": null,
+            "middle": "jade/panel_rail_valley.png",
+            "lower": null,
+            "facing": 0
+          },
+          "back": null
+        },
+        {
+          "start_idx": 5,
+          "end_idx": 16,
+          "front": {
+            "upper": null,
+            "middle": "jade/panel_rail_ribs.png",
+            "lower": null,
+            "facing": 0
+          },
+          "back": null
+        },
+        {
+          "start_idx": 16,
+          "end_idx": 17,
+          "front": {
+            "upper": null,
+            "middle": "jade/panel_rail_cable.png",
+            "lower": null,
+            "facing": 0
+          },
+          "back": null
+        },
+        {
+          "start_idx": 17,
+          "end_idx": 18,
+          "front": {
+            "upper": null,
+            "middle": "jade/panel_rail_valley.png",
+            "lower": null,
+            "facing": 0
+          },
+          "back": null
+        },
+        {
+          "start_idx": 18,
+          "end_idx": 19,
+          "front": {
+            "upper": null,
+            "middle": "jade/panel_rail_ribs.png",
+            "lower": null,
+            "facing": 0
+          },
+          "back": null
+        },
+        {
+          "start_idx": 19,
+          "end_idx": 20,
+          "front": {
+            "upper": null,
+            "middle": "jade/panel_rail_seal.png",
+            "lower": null,
+            "facing": 0
+          },
+          "back": null
+        },
+        {
+          "start_idx": 20,
+          "end_idx": 21,
+          "front": {
+            "upper": null,
+            "middle": "jade/panel_rail_ribs.png",
+            "lower": null,
+            "facing": 0
+          },
+          "back": null
+        },
+        {
+          "start_idx": 21,
+          "end_idx": 22,
+          "front": {
+            "upper": null,
+            "middle": "jade/panel_rail_valley.png",
+            "lower": null,
+            "facing": 0
+          },
+          "back": null
+        },
+        {
+          "start_idx": 22,
+          "end_idx": 23,
+          "front": {
+            "upper": null,
+            "middle": "jade/panel_rail_cable.png",
+            "lower": null,
+            "facing": 0
+          },
+          "back": null
+        },
+        {
+          "start_idx": 23,
+          "end_idx": 0,
+          "front": {
+            "upper": null,
+            "middle": "jade/panel_rail_ribs.png",
+            "lower": null,
+            "facing": 0
+          },
+          "back": null
+        }
+      ],
+      "obstacles": [
+        {
+          "id": 0,
+          "edges": [
+            {
+              "start_idx": 6,
+              "end_idx": 7,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_luggage.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 7,
+              "end_idx": 8,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_luggage.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 8,
+              "end_idx": 9,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_luggage.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 9,
+              "end_idx": 6,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_luggage.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            }
+          ],
+          "bottom": 0.0,
+          "top": 8.0,
+          "side_texture": "jade/rail_luggage.png",
+          "top_texture": "jade/rail_beam.png",
+          "bottom_texture": "jade/rail_beam.png"
+        },
+        {
+          "id": 1,
+          "edges": [
+            {
+              "start_idx": 10,
+              "end_idx": 11,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_edge.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 11,
+              "end_idx": 12,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_edge.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 12,
+              "end_idx": 13,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_edge.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 13,
+              "end_idx": 10,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_edge.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            }
+          ],
+          "bottom": 5.0,
+          "top": 7.0,
+          "side_texture": "jade/rail_edge.png",
+          "top_texture": "jade/rail_platform.png",
+          "bottom_texture": "jade/rail_light_mint.png"
+        },
+        {
+          "id": 2,
+          "edges": [
+            {
+              "start_idx": 49,
+              "end_idx": 50,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 50,
+              "end_idx": 51,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 51,
+              "end_idx": 52,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 52,
+              "end_idx": 49,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            }
+          ],
+          "bottom": 17.68,
+          "top": 20,
+          "side_texture": "jade/rail_beam.png",
+          "top_texture": "jade/rail_beam.png",
+          "bottom_texture": "jade/rail_beam.png"
+        },
+        {
+          "id": 3,
+          "edges": [
+            {
+              "start_idx": 53,
+              "end_idx": 54,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_edge.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 54,
+              "end_idx": 55,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_edge.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 55,
+              "end_idx": 56,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_edge.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 56,
+              "end_idx": 53,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_edge.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            }
+          ],
+          "bottom": 16.6,
+          "top": 17.62,
+          "side_texture": "jade/rail_edge.png",
+          "top_texture": "jade/rail_platform.png",
+          "bottom_texture": "jade/rail_light_mint.png"
+        },
+        {
+          "id": 4,
+          "edges": [
+            {
+              "start_idx": 57,
+              "end_idx": 58,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_edge.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 58,
+              "end_idx": 59,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_edge.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 59,
+              "end_idx": 60,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_edge.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 60,
+              "end_idx": 57,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_edge.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            }
+          ],
+          "bottom": 16.6,
+          "top": 17.62,
+          "side_texture": "jade/rail_edge.png",
+          "top_texture": "jade/rail_platform.png",
+          "bottom_texture": "jade/rail_light_mint.png"
+        },
+        {
+          "id": 5,
+          "edges": [
+            {
+              "start_idx": 61,
+              "end_idx": 62,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_edge.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 62,
+              "end_idx": 63,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_edge.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 63,
+              "end_idx": 64,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_edge.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 64,
+              "end_idx": 61,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_edge.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            }
+          ],
+          "bottom": 16.6,
+          "top": 17.62,
+          "side_texture": "jade/rail_edge.png",
+          "top_texture": "jade/rail_platform.png",
+          "bottom_texture": "jade/rail_light_mint.png"
+        },
+        {
+          "id": 6,
+          "edges": [
+            {
+              "start_idx": 65,
+              "end_idx": 66,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_edge.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 66,
+              "end_idx": 67,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_edge.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 67,
+              "end_idx": 68,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_edge.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 68,
+              "end_idx": 65,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_edge.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            }
+          ],
+          "bottom": 16.6,
+          "top": 17.62,
+          "side_texture": "jade/rail_edge.png",
+          "top_texture": "jade/rail_platform.png",
+          "bottom_texture": "jade/rail_light_mint.png"
+        },
+        {
+          "id": 7,
+          "edges": [
+            {
+              "start_idx": 69,
+              "end_idx": 70,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 70,
+              "end_idx": 71,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 71,
+              "end_idx": 72,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 72,
+              "end_idx": 69,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            }
+          ],
+          "bottom": 17.68,
+          "top": 20,
+          "side_texture": "jade/rail_beam.png",
+          "top_texture": "jade/rail_beam.png",
+          "bottom_texture": "jade/rail_beam.png"
+        },
+        {
+          "id": 8,
+          "edges": [
+            {
+              "start_idx": 73,
+              "end_idx": 74,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_edge.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 74,
+              "end_idx": 75,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_edge.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 75,
+              "end_idx": 76,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_edge.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 76,
+              "end_idx": 73,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_edge.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            }
+          ],
+          "bottom": 16.6,
+          "top": 17.62,
+          "side_texture": "jade/rail_edge.png",
+          "top_texture": "jade/rail_platform.png",
+          "bottom_texture": "jade/rail_light_mint.png"
+        },
+        {
+          "id": 9,
+          "edges": [
+            {
+              "start_idx": 77,
+              "end_idx": 78,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_edge.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 78,
+              "end_idx": 79,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_edge.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 79,
+              "end_idx": 80,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_edge.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 80,
+              "end_idx": 77,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_edge.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            }
+          ],
+          "bottom": 16.6,
+          "top": 17.62,
+          "side_texture": "jade/rail_edge.png",
+          "top_texture": "jade/rail_platform.png",
+          "bottom_texture": "jade/rail_light_mint.png"
+        },
+        {
+          "id": 10,
+          "edges": [
+            {
+              "start_idx": 81,
+              "end_idx": 82,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_edge.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 82,
+              "end_idx": 83,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_edge.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 83,
+              "end_idx": 84,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_edge.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 84,
+              "end_idx": 81,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_edge.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            }
+          ],
+          "bottom": 16.6,
+          "top": 17.62,
+          "side_texture": "jade/rail_edge.png",
+          "top_texture": "jade/rail_platform.png",
+          "bottom_texture": "jade/rail_light_mint.png"
+        },
+        {
+          "id": 11,
+          "edges": [
+            {
+              "start_idx": 85,
+              "end_idx": 86,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_edge.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 86,
+              "end_idx": 87,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_edge.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 87,
+              "end_idx": 88,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_edge.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 88,
+              "end_idx": 85,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_edge.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            }
+          ],
+          "bottom": 16.6,
+          "top": 17.62,
+          "side_texture": "jade/rail_edge.png",
+          "top_texture": "jade/rail_platform.png",
+          "bottom_texture": "jade/rail_light_mint.png"
+        },
+        {
+          "id": 12,
+          "edges": [
+            {
+              "start_idx": 89,
+              "end_idx": 90,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 90,
+              "end_idx": 91,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 91,
+              "end_idx": 92,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 92,
+              "end_idx": 89,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            }
+          ],
+          "bottom": 17.68,
+          "top": 20,
+          "side_texture": "jade/rail_beam.png",
+          "top_texture": "jade/rail_beam.png",
+          "bottom_texture": "jade/rail_beam.png"
+        },
+        {
+          "id": 13,
+          "edges": [
+            {
+              "start_idx": 93,
+              "end_idx": 94,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_edge.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 94,
+              "end_idx": 95,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_edge.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 95,
+              "end_idx": 96,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_edge.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 96,
+              "end_idx": 93,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_edge.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            }
+          ],
+          "bottom": 16.6,
+          "top": 17.62,
+          "side_texture": "jade/rail_edge.png",
+          "top_texture": "jade/rail_platform.png",
+          "bottom_texture": "jade/rail_light_mint.png"
+        },
+        {
+          "id": 14,
+          "edges": [
+            {
+              "start_idx": 97,
+              "end_idx": 98,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_edge.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 98,
+              "end_idx": 99,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_edge.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 99,
+              "end_idx": 100,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_edge.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 100,
+              "end_idx": 97,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_edge.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            }
+          ],
+          "bottom": 16.6,
+          "top": 17.62,
+          "side_texture": "jade/rail_edge.png",
+          "top_texture": "jade/rail_platform.png",
+          "bottom_texture": "jade/rail_light_mint.png"
+        },
+        {
+          "id": 15,
+          "edges": [
+            {
+              "start_idx": 101,
+              "end_idx": 102,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_edge.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 102,
+              "end_idx": 103,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_edge.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 103,
+              "end_idx": 104,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_edge.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 104,
+              "end_idx": 101,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_edge.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            }
+          ],
+          "bottom": 16.6,
+          "top": 17.62,
+          "side_texture": "jade/rail_edge.png",
+          "top_texture": "jade/rail_platform.png",
+          "bottom_texture": "jade/rail_light_mint.png"
+        },
+        {
+          "id": 16,
+          "edges": [
+            {
+              "start_idx": 105,
+              "end_idx": 106,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_edge.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 106,
+              "end_idx": 107,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_edge.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 107,
+              "end_idx": 108,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_edge.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 108,
+              "end_idx": 105,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_edge.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            }
+          ],
+          "bottom": 16.6,
+          "top": 17.62,
+          "side_texture": "jade/rail_edge.png",
+          "top_texture": "jade/rail_platform.png",
+          "bottom_texture": "jade/rail_light_mint.png"
+        },
+        {
+          "id": 17,
+          "edges": [
+            {
+              "start_idx": 109,
+              "end_idx": 110,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 110,
+              "end_idx": 111,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 111,
+              "end_idx": 112,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 112,
+              "end_idx": 109,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            }
+          ],
+          "bottom": 17.68,
+          "top": 20,
+          "side_texture": "jade/rail_beam.png",
+          "top_texture": "jade/rail_beam.png",
+          "bottom_texture": "jade/rail_beam.png"
+        },
+        {
+          "id": 18,
+          "edges": [
+            {
+              "start_idx": 113,
+              "end_idx": 114,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_edge.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 114,
+              "end_idx": 115,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_edge.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 115,
+              "end_idx": 116,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_edge.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 116,
+              "end_idx": 113,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_edge.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            }
+          ],
+          "bottom": 16.6,
+          "top": 17.62,
+          "side_texture": "jade/rail_edge.png",
+          "top_texture": "jade/rail_platform.png",
+          "bottom_texture": "jade/rail_light_mint.png"
+        },
+        {
+          "id": 19,
+          "edges": [
+            {
+              "start_idx": 117,
+              "end_idx": 118,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_edge.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 118,
+              "end_idx": 119,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_edge.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 119,
+              "end_idx": 120,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_edge.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 120,
+              "end_idx": 117,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_edge.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            }
+          ],
+          "bottom": 16.6,
+          "top": 17.62,
+          "side_texture": "jade/rail_edge.png",
+          "top_texture": "jade/rail_platform.png",
+          "bottom_texture": "jade/rail_light_mint.png"
+        },
+        {
+          "id": 20,
+          "edges": [
+            {
+              "start_idx": 121,
+              "end_idx": 122,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_edge.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 122,
+              "end_idx": 123,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_edge.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 123,
+              "end_idx": 124,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_edge.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 124,
+              "end_idx": 121,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_edge.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            }
+          ],
+          "bottom": 16.6,
+          "top": 17.62,
+          "side_texture": "jade/rail_edge.png",
+          "top_texture": "jade/rail_platform.png",
+          "bottom_texture": "jade/rail_light_mint.png"
+        },
+        {
+          "id": 21,
+          "edges": [
+            {
+              "start_idx": 125,
+              "end_idx": 126,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_edge.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 126,
+              "end_idx": 127,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_edge.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 127,
+              "end_idx": 128,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_edge.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 128,
+              "end_idx": 125,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_edge.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            }
+          ],
+          "bottom": 16.6,
+          "top": 17.62,
+          "side_texture": "jade/rail_edge.png",
+          "top_texture": "jade/rail_platform.png",
+          "bottom_texture": "jade/rail_light_mint.png"
+        },
+        {
+          "id": 22,
+          "edges": [
+            {
+              "start_idx": 129,
+              "end_idx": 130,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_ribs.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 130,
+              "end_idx": 131,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_ribs.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 131,
+              "end_idx": 132,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_ribs.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 132,
+              "end_idx": 133,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_ribs.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 133,
+              "end_idx": 134,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_ribs.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 134,
+              "end_idx": 135,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_ribs.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 135,
+              "end_idx": 136,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_ribs.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 136,
+              "end_idx": 129,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_ribs.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            }
+          ],
+          "bottom": 10.02,
+          "top": 20,
+          "side_texture": "jade/rail_ribs.png",
+          "top_texture": "jade/rail_beam.png",
+          "bottom_texture": "jade/rail_light_mint.png"
+        },
+        {
+          "id": 23,
+          "edges": [
+            {
+              "start_idx": 137,
+              "end_idx": 138,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_edge.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 138,
+              "end_idx": 139,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_edge.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 139,
+              "end_idx": 140,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_edge.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 140,
+              "end_idx": 137,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_edge.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            }
+          ],
+          "bottom": 16,
+          "top": 17.53,
+          "side_texture": "jade/rail_edge.png",
+          "top_texture": "jade/rail_beam.png",
+          "bottom_texture": "jade/rail_glass.png"
+        },
+        {
+          "id": 24,
+          "edges": [
+            {
+              "start_idx": 141,
+              "end_idx": 142,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_badge.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 142,
+              "end_idx": 143,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_badge.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 143,
+              "end_idx": 144,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_badge.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 144,
+              "end_idx": 141,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_badge.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            }
+          ],
+          "bottom": 9.68,
+          "top": 16.58,
+          "side_texture": "jade/rail_badge.png",
+          "top_texture": "jade/rail_beam.png",
+          "bottom_texture": "jade/rail_light_mint.png"
+        },
+        {
+          "id": 25,
+          "edges": [
+            {
+              "start_idx": 145,
+              "end_idx": 146,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_ribs.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 146,
+              "end_idx": 147,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_ribs.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 147,
+              "end_idx": 148,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_ribs.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 148,
+              "end_idx": 149,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_ribs.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 149,
+              "end_idx": 150,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_ribs.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 150,
+              "end_idx": 151,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_ribs.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 151,
+              "end_idx": 152,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_ribs.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 152,
+              "end_idx": 145,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_ribs.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            }
+          ],
+          "bottom": 10.02,
+          "top": 20,
+          "side_texture": "jade/rail_ribs.png",
+          "top_texture": "jade/rail_beam.png",
+          "bottom_texture": "jade/rail_light_mint.png"
+        },
+        {
+          "id": 26,
+          "edges": [
+            {
+              "start_idx": 153,
+              "end_idx": 154,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_edge.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 154,
+              "end_idx": 155,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_edge.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 155,
+              "end_idx": 156,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_edge.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 156,
+              "end_idx": 153,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_edge.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            }
+          ],
+          "bottom": 16,
+          "top": 17.53,
+          "side_texture": "jade/rail_edge.png",
+          "top_texture": "jade/rail_beam.png",
+          "bottom_texture": "jade/rail_glass.png"
+        },
+        {
+          "id": 27,
+          "edges": [
+            {
+              "start_idx": 157,
+              "end_idx": 158,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_badge.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 158,
+              "end_idx": 159,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_badge.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 159,
+              "end_idx": 160,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_badge.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 160,
+              "end_idx": 157,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_badge.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            }
+          ],
+          "bottom": 9.68,
+          "top": 16.58,
+          "side_texture": "jade/rail_badge.png",
+          "top_texture": "jade/rail_beam.png",
+          "bottom_texture": "jade/rail_light_mint.png"
+        },
+        {
+          "id": 28,
+          "edges": [
+            {
+              "start_idx": 161,
+              "end_idx": 162,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 162,
+              "end_idx": 163,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 163,
+              "end_idx": 164,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 164,
+              "end_idx": 161,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            }
+          ],
+          "bottom": 7.04,
+          "top": 20,
+          "side_texture": "jade/rail_beam.png",
+          "top_texture": "jade/rail_beam.png",
+          "bottom_texture": "jade/rail_beam.png"
+        },
+        {
+          "id": 29,
+          "edges": [
+            {
+              "start_idx": 165,
+              "end_idx": 166,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 166,
+              "end_idx": 167,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 167,
+              "end_idx": 168,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 168,
+              "end_idx": 165,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            }
+          ],
+          "bottom": 7.04,
+          "top": 20,
+          "side_texture": "jade/rail_beam.png",
+          "top_texture": "jade/rail_beam.png",
+          "bottom_texture": "jade/rail_beam.png"
+        },
+        {
+          "id": 30,
+          "edges": [
+            {
+              "start_idx": 169,
+              "end_idx": 170,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 170,
+              "end_idx": 171,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 171,
+              "end_idx": 172,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 172,
+              "end_idx": 169,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            }
+          ],
+          "bottom": 7.04,
+          "top": 20,
+          "side_texture": "jade/rail_beam.png",
+          "top_texture": "jade/rail_beam.png",
+          "bottom_texture": "jade/rail_beam.png"
+        },
+        {
+          "id": 31,
+          "edges": [
+            {
+              "start_idx": 173,
+              "end_idx": 174,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 174,
+              "end_idx": 175,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 175,
+              "end_idx": 176,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 176,
+              "end_idx": 173,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            }
+          ],
+          "bottom": 7.04,
+          "top": 20,
+          "side_texture": "jade/rail_beam.png",
+          "top_texture": "jade/rail_beam.png",
+          "bottom_texture": "jade/rail_beam.png"
+        },
+        {
+          "id": 32,
+          "edges": [
+            {
+              "start_idx": 177,
+              "end_idx": 178,
+              "front": {
+                "upper": null,
+                "middle": "jade/panel_rail_express.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 178,
+              "end_idx": 179,
+              "front": {
+                "upper": null,
+                "middle": "jade/panel_rail_express.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 179,
+              "end_idx": 180,
+              "front": {
+                "upper": null,
+                "middle": "jade/panel_rail_express.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 180,
+              "end_idx": 177,
+              "front": {
+                "upper": null,
+                "middle": "jade/panel_rail_express.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            }
+          ],
+          "bottom": 12.8,
+          "top": 17.56,
+          "side_texture": "jade/panel_rail_express.png",
+          "top_texture": "jade/rail_beam.png",
+          "bottom_texture": "jade/rail_light_mint.png"
+        },
+        {
+          "id": 33,
+          "edges": [
+            {
+              "start_idx": 181,
+              "end_idx": 182,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_pendant.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 182,
+              "end_idx": 183,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_pendant.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 183,
+              "end_idx": 184,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_pendant.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 184,
+              "end_idx": 181,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_pendant.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            }
+          ],
+          "bottom": 12.54,
+          "top": 17.61,
+          "side_texture": "jade/rail_pendant.png",
+          "top_texture": "jade/rail_beam.png",
+          "bottom_texture": "jade/rail_light_mint.png"
+        },
+        {
+          "id": 34,
+          "edges": [
+            {
+              "start_idx": 185,
+              "end_idx": 186,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_pendant.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 186,
+              "end_idx": 187,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_pendant.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 187,
+              "end_idx": 188,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_pendant.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 188,
+              "end_idx": 185,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_pendant.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            }
+          ],
+          "bottom": 12.54,
+          "top": 17.61,
+          "side_texture": "jade/rail_pendant.png",
+          "top_texture": "jade/rail_beam.png",
+          "bottom_texture": "jade/rail_light_mint.png"
+        }
+      ],
+      "floor_height": 0.0,
+      "ceiling_height": 20.0,
+      "floor_texture": "jade/rail_terrazzo.png",
+      "ceiling_texture": "jade/rail_glass.png",
+      "id": 0
+    },
+    {
+      "walls": [
+        {
+          "start_idx": 2,
+          "end_idx": 14,
+          "front": {
+            "upper": null,
+            "middle": "jade/panel_rail_alps.png",
+            "lower": null,
+            "facing": 1
+          },
+          "back": null
+        },
+        {
+          "start_idx": 14,
+          "end_idx": 15,
+          "front": {
+            "upper": null,
+            "middle": "jade/rail_ribs.png",
+            "lower": null,
+            "facing": 1
+          },
+          "back": null
+        },
+        {
+          "start_idx": 15,
+          "end_idx": 3,
+          "front": {
+            "upper": null,
+            "middle": "jade/panel_rail_train.png",
+            "lower": null,
+            "facing": 1
+          },
+          "back": null
+        },
+        {
+          "start_idx": 3,
+          "end_idx": 2,
+          "front": {
+            "upper": "jade/rail_step.png",
+            "middle": null,
+            "lower": "jade/flight_rail.png",
+            "facing": 1
+          },
+          "back": {
+            "upper": "jade/rail_step.png",
+            "middle": null,
+            "lower": "jade/flight_rail.png",
+            "facing": 0
+          }
+        }
+      ],
+      "obstacles": [
+        {
+          "id": 0,
+          "edges": [
+            {
+              "start_idx": 37,
+              "end_idx": 38,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_clock_gold.png",
+                "lower": null,
+                "facing": 1
+              },
+              "back": null
+            },
+            {
+              "start_idx": 38,
+              "end_idx": 39,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_clock_gold.png",
+                "lower": null,
+                "facing": 1
+              },
+              "back": null
+            },
+            {
+              "start_idx": 39,
+              "end_idx": 40,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_clock_gold.png",
+                "lower": null,
+                "facing": 1
+              },
+              "back": null
+            },
+            {
+              "start_idx": 40,
+              "end_idx": 37,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_clock_gold.png",
+                "lower": null,
+                "facing": 1
+              },
+              "back": null
+            }
+          ],
+          "bottom": 9.2,
+          "top": 20,
+          "side_texture": "jade/rail_clock_gold.png",
+          "top_texture": "jade/rail_beam.png",
+          "bottom_texture": "jade/rail_beam.png"
+        },
+        {
+          "id": 1,
+          "edges": [
+            {
+              "start_idx": 41,
+              "end_idx": 42,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_edge.png",
+                "lower": null,
+                "facing": 1
+              },
+              "back": null
+            },
+            {
+              "start_idx": 42,
+              "end_idx": 43,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_edge.png",
+                "lower": null,
+                "facing": 1
+              },
+              "back": null
+            },
+            {
+              "start_idx": 43,
+              "end_idx": 44,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_edge.png",
+                "lower": null,
+                "facing": 1
+              },
+              "back": null
+            },
+            {
+              "start_idx": 44,
+              "end_idx": 41,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_edge.png",
+                "lower": null,
+                "facing": 1
+              },
+              "back": null
+            }
+          ],
+          "bottom": 18.6,
+          "top": 20,
+          "side_texture": "jade/rail_edge.png",
+          "top_texture": "jade/rail_beam.png",
+          "bottom_texture": "jade/rail_light_mint.png"
+        },
+        {
+          "id": 2,
+          "edges": [
+            {
+              "start_idx": 45,
+              "end_idx": 46,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_edge.png",
+                "lower": null,
+                "facing": 1
+              },
+              "back": null
+            },
+            {
+              "start_idx": 46,
+              "end_idx": 47,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_edge.png",
+                "lower": null,
+                "facing": 1
+              },
+              "back": null
+            },
+            {
+              "start_idx": 47,
+              "end_idx": 48,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_edge.png",
+                "lower": null,
+                "facing": 1
+              },
+              "back": null
+            },
+            {
+              "start_idx": 48,
+              "end_idx": 45,
+              "front": {
+                "upper": null,
+                "middle": "jade/rail_edge.png",
+                "lower": null,
+                "facing": 1
+              },
+              "back": null
+            }
+          ],
+          "bottom": 18.6,
+          "top": 20,
+          "side_texture": "jade/rail_edge.png",
+          "top_texture": "jade/rail_beam.png",
+          "bottom_texture": "jade/rail_light_mint.png"
+        }
+      ],
+      "floor_height": 7.0,
+      "ceiling_height": 20.0,
+      "floor_texture": "jade/rail_platform.png",
+      "ceiling_texture": "jade/rail_beam.png",
+      "id": 1
+    }
+  ]
+}

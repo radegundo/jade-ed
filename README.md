@@ -4,21 +4,20 @@
 
 Jade-ed is the Rust and Bevy map editor for [Jade](https://github.com/radegundo/jade). It stores the floor plan as connected polygons called *sectors*. Each sector has a floor and a ceiling. Where two sectors share an edge, a portal connects them, and differences in height become steps or lintels.
 
-![Jade-ed’s 3D view with the texture browser and raised passage](docs/editor.png)
+![Sunken Cloister in the 3D preview, with the original materials palette](docs/editor.png)
 
 [First edit](#first-edit) · [Controls](#controls) · [Open in Jade](#open-in-jade) · [Architecture](GUIDE.md)
 
 ## Run locally
 
-Use a graphics-capable desktop and a recent stable Rust toolchain. On Linux, install [Bevy’s native dependencies](https://github.com/bevyengine/bevy/blob/v0.19.0/docs/linux_dependencies.md) first. The clone includes a large texture library.
+Use a graphics-capable desktop and a recent stable Rust toolchain. On Linux, install [Bevy’s native dependencies](https://github.com/bevyengine/bevy/blob/v0.19.0/docs/linux_dependencies.md) first. Use the `jade-ed` directory from the matching source pair. The full upstream checkout also contains a large legacy texture library.
 
 ```sh
-git clone https://github.com/radegundo/jade-ed.git
 cd jade-ed
 cargo run --locked
 ```
 
-Run from the repository root. The editor starts with a built-in scene, not the last file you saved.
+Run from the repository root. The editor starts with a built-in practice scene, not the last file you saved. That scene, the `test` file and Platform 07 are separate.
 
 ## First edit
 
@@ -29,17 +28,27 @@ Run from the repository root. The editor starts with a built-in scene, not the l
 
 ### Open a finished map
 
-Choose **Open map** and pick a layout. Save under a fresh name before editing to preserve the example. If the destination is another existing file, the editor asks before replacing it.
+![The Open map menu with Station highlighted](docs/open-map.png)
 
-| Map | Try this in the editor | Materials |
-| --- | --- | --- |
-| [Atrium](assets/maps/atrium.json) | Trace the nine-room loop in plan view. | Copper and teal panels |
-| [Foundry](assets/maps/foundry.json) | Compare floor heights along the eight-room switchback. | Furnace vents, steel grates and hazard stripes |
-| [Tidal](assets/maps/tidal.json) | Fly below the canopy at the fork in the ten-room dock. | Painted portholes, blue tile and timber |
+Choose **Open map** and pick a layout. The pixel icons identify the seven playable examples. Save under a fresh name before editing to preserve the example. If the destination is another existing file, the editor asks before replacing it.
 
-Optional maps such as `observatory` appear under **Open map → Saved maps** when their JSON files are present in `assets/maps/`.
+| Open map | Try this in the editor |
+| --- | --- |
+| [Atrium · Glass garden](assets/maps/atrium.json) | Trace all twelve openings and compare the four gallery emblems. |
+| [Foundry · Furnace zigzag](assets/maps/foundry.json) | Inspect the striped lintels and the steps around the furnace line. |
+| [Tidal · Forked docks](assets/maps/tidal.json) | Read the underwater murals across adjacent wall panels. |
+| [Station · Platform 07](assets/maps/station.json) | Check the overhead deck from below and the station clock from the hall. This is `test` in Jade. |
+| [Sample · Midnight Matinee](assets/maps/sample.json) | Fly over the seats to the screen, then look back toward the balcony. |
+| [Observatory · The Hanging Sun](assets/maps/observatory.json) | Compare the height of the rotunda with the adjoining passages. |
+| [Sunken Cloister · Egret court](assets/maps/cloister.json) | Find the narrow crossing and the wide turn around the dividing wall. |
 
-In **Textures**, choose **Jade originals** to find the shared materials without searching the legacy archive.
+**Test · Legacy practice map** is the old editor document, not the station. Its material paths require the separate legacy bamboo textures. Keep it under its original name. Other files appear under **Saved maps**.
+
+On a valid playable load the 3D camera faces along +X from spawn. **Tab** fits the new plan between the tools and palette; later pans stay where you left them. In **Textures**, choose **Jade originals** to browse the shared materials. Use a `panel_` picture for a single framed illustration and a repeating finish for tiling.
+
+Read the plan from the gold spawn cross. Solid amber outlines mark floor obstacles. Dashed blue outlines show objects high enough to pass underneath at normal eye level. The cyan ladder and arrow mark a staircase and point uphill. These marks follow the geometry; they don’t add extra handles.
+
+![Sunken Cloister in plan view with the inspector and texture palette](docs/plan.png)
 
 ## Controls
 
@@ -70,6 +79,8 @@ Open **Map inspector** under the filename. In **Select**, click a sector, an arr
 The list follows settled edits (release the mouse after a drag), load, undo and redo. Numbers are current editor IDs. Each **G** number is a group connected by open portals. When spawn exists, G1 contains it. An arrow leads to the wall in the **current row**; hover for its vertical overlap. The opposite row lists the return side.
 
 Pick either arrow for the same doorway. In **Textures**, paint **Wall lower** for the step or **Wall upper** for the lintel. Both records change together; undo once to restore both. To see the paint in 3D, the floors (lower) or ceilings (upper) must differ enough to form a face. Other openings between those rooms keep their own paint.
+
+**Try a staircase.** Open `station`, switch to the plan, and select the doorway at the top of the stairs. Change **Wall lower** from `flight_rail` to an ordinary finish to turn the flight into a single step. Undo to bring back the stairs. `flight_matinee` is the carpeted version. Both require a straight, axis-aligned doorway with space on the low side. Jade and Jade-ed use the same [clearance rules](src/stairs.rs).
 
 | Message | What to do |
 | --- | --- |
@@ -102,7 +113,7 @@ The editor and renderer use **version 1 JSON**, but have separate asset director
 
 - Prefer convex sectors. Keep the gold 2D cross at the fixed spawn point `(50, 50)` inside a sector and clear of obstacles. The eye (floor + `1.6` in single precision) must be strictly above the floor and below the ceiling. For a portal, use the higher floor and lower ceiling. For example, 10 to 11.6 fails; 10 to 11.61 fits. The editor allows drafts that do not yet meet these gameplay requirements.
 - Save checks polygon closure, portal pairs, texture paths and vertex references before replacing a file. Adding a standalone wall or deleting a corner can leave an open outline. If Save reports an open polygon, undo the last edit, repair the outline or reload a known good copy.
-- The 3D camera flies freely. Test movement and collision in Jade itself.
+- The 3D camera flies freely. Jade keeps a 0.65-unit margin on approach to solid surfaces and door ends. Leave room at corners, then test movement and collision in Jade itself.
 
 ## Development
 
@@ -111,6 +122,8 @@ cargo fmt --check
 cargo test --locked
 cargo clippy --locked --all-targets -- -D warnings
 ```
+
+The full test suite uses the original `assets/TEXTURES/BAMBOO/BAM70001.jpg` JPEG fixture. Keep that file from your existing checkout if you use a source overlay. It is not required for the seven new environments.
 
 See the [architecture guide](GUIDE.md) for the editing systems and [`src/save`](src/save) for format checks and regression tests.
 

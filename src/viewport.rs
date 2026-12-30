@@ -32,12 +32,21 @@ impl Plugin for CameraPlugin {
 /// Movement is camera-relative (WASD) with world-space vertical (Q/E).
 #[derive(Component)]
 pub struct FlyCamera {
+    /// Stored in editor coordinates, like the top-down map.
     pub position: Vec3,
     pub yaw: f32,   // rotation around Y axis (horizontal look)
     pub pitch: f32, // rotation around X axis (vertical look)
     pub speed: f32,
     pub fast_speed: f32,
     pub sensitivity: f32,
+}
+
+impl FlyCamera {
+    pub(crate) fn view_transform(&self) -> Transform {
+        Transform::from_translation(crate::mode::flip_depth(self.position)).with_rotation(
+            Quat::from_axis_angle(Vec3::Y, self.yaw) * Quat::from_axis_angle(Vec3::X, self.pitch),
+        )
+    }
 }
 
 impl Default for FlyCamera {
@@ -139,13 +148,11 @@ fn control_fly_camera(
     }
 
     if movement != Vec3::ZERO {
-        fly.position += movement.normalize() * speed * time.delta_secs();
+        fly.position += crate::mode::flip_depth(movement.normalize()) * speed * time.delta_secs();
     }
 
     // Apply derived transform
-    transform.translation = fly.position;
-    transform.rotation =
-        Quat::from_axis_angle(Vec3::Y, fly.yaw) * Quat::from_axis_angle(Vec3::X, fly.pitch);
+    *transform = fly.view_transform();
 }
 
 pub struct GridPlugin;

@@ -12,23 +12,137 @@ pub fn canvas_keys(input: Option<Res<bevy_egui::input::EguiWantsInput>>) -> bool
     !input.is_some_and(|i| i.wants_any_keyboard_input())
 }
 
-const SCENES: [(&str, &str, egui::Color32); 3] = [
+const SCENES: [(&str, &str, egui::Color32); 7] = [
     (
         "atrium",
-        "Atrium · Teal loop",
-        egui::Color32::from_rgb(47, 201, 177),
+        "Atrium · Glass garden",
+        egui::Color32::from_rgb(132, 163, 125),
     ),
     (
         "foundry",
-        "Foundry · Orange zigzag",
-        egui::Color32::from_rgb(247, 147, 63),
+        "Foundry · Furnace zigzag",
+        egui::Color32::from_rgb(175, 142, 99),
     ),
     (
         "tidal",
-        "Tidal · Blue forked docks",
-        egui::Color32::from_rgb(78, 162, 255),
+        "Tidal · Forked docks",
+        egui::Color32::from_rgb(132, 167, 174),
+    ),
+    (
+        "station",
+        "Station · Platform 07",
+        egui::Color32::from_rgb(181, 154, 121),
+    ),
+    (
+        "sample",
+        "Sample · Midnight Matinee",
+        egui::Color32::from_rgb(175, 137, 139),
+    ),
+    (
+        "observatory",
+        "Observatory · The Hanging Sun",
+        egui::Color32::from_rgb(194, 174, 126),
+    ),
+    (
+        "cloister",
+        "Sunken Cloister",
+        egui::Color32::from_rgb(148, 166, 119),
     ),
 ];
+
+const ARCADE_NAVY: egui::Color32 = egui::Color32::from_rgb(32, 44, 46);
+const ARCADE_CREAM: egui::Color32 = egui::Color32::from_rgb(224, 216, 190);
+const ARCADE_MOSS: egui::Color32 = egui::Color32::from_rgb(143, 160, 119);
+const ARCADE_IVORY: egui::Color32 = egui::Color32::from_rgb(244, 238, 216);
+const ARCADE_GOLD: egui::Color32 = egui::Color32::from_rgb(146, 132, 93);
+// Two utility symbols followed by one tile per scene, in catalogue order.
+// Keep the menu art out of the paintable material collection.
+fn map_symbols(ctx: &egui::Context) -> egui::TextureHandle {
+    let id = egui::Id::new("jade-map-symbols");
+    ctx.data_mut(|d| d.get_temp::<egui::TextureHandle>(id))
+        .unwrap_or_else(|| {
+            use bevy::image::{CompressedImageFormats, ImageSampler, ImageType};
+            let atlas = Image::from_buffer(
+                include_bytes!("map-symbols.png"),
+                ImageType::Extension("png"),
+                CompressedImageFormats::empty(),
+                true,
+                ImageSampler::nearest(),
+                default(),
+            )
+            .expect("built-in map symbols");
+            let size = [atlas.width() as usize, atlas.height() as usize];
+            let image =
+                egui::ColorImage::from_rgba_unmultiplied(size, atlas.data.as_deref().unwrap());
+            let handle = ctx.load_texture("map-symbols", image, egui::TextureOptions::NEAREST);
+            ctx.data_mut(|d| d.insert_temp(id, handle.clone()));
+            handle
+        })
+}
+
+fn arcade_item(
+    ui: &mut egui::Ui,
+    atlas: &egui::TextureHandle,
+    index: usize,
+    title: &str,
+    accent: egui::Color32,
+) -> egui::Response {
+    let (rect, response) =
+        ui.allocate_exact_size(egui::vec2(ui.available_width(), 36.), egui::Sense::click());
+    response.widget_info(|| {
+        egui::WidgetInfo::labeled(egui::WidgetType::Button, ui.is_enabled(), title)
+    });
+    let active = response.hovered() || response.has_focus();
+    let painter = ui.painter();
+    let (base, edge, text) = if active {
+        (ARCADE_MOSS, ARCADE_IVORY, ARCADE_NAVY)
+    } else {
+        (
+            egui::Color32::from_rgb(39, 53, 55),
+            egui::Color32::from_rgb(82, 94, 81),
+            ARCADE_CREAM,
+        )
+    };
+    painter.rect_filled(rect, 0., edge);
+    painter.rect_filled(rect.shrink(1.), 0., base);
+    if active {
+        let px = 2.0;
+        let x = rect.left() + 2.0;
+        let y = rect.center().y - 3.0;
+        for (dx, dy) in [(2., 0.), (0., 2.), (2., 2.), (4., 2.), (2., 4.)] {
+            painter.rect_filled(
+                egui::Rect::from_min_size(egui::pos2(x + dx, y + dy), egui::vec2(px, px)),
+                0.,
+                ARCADE_IVORY,
+            );
+        }
+    } else {
+        let stripe = egui::Rect::from_min_size(rect.min, egui::vec2(3., rect.height()));
+        painter.rect_filled(stripe, 0., accent);
+    }
+    let u = 1. / (SCENES.len() + 2) as f32;
+    let uv = egui::Rect::from_min_max(
+        egui::pos2(index as f32 * u, 0.),
+        egui::pos2((index + 1) as f32 * u, 1.),
+    );
+    let icon = egui::Rect::from_min_size(rect.min + egui::vec2(7., 2.), egui::vec2(32., 32.));
+    painter.image(atlas.id(), icon, uv, egui::Color32::WHITE);
+    let font = egui::FontId::proportional(14.);
+    let label = painter.layout(title.to_owned(), font, text, f32::INFINITY);
+    let pos = egui::pos2(rect.left() + 46., rect.center().y - label.size().y / 2.);
+    let overflow = pos.x + label.size().x > rect.right() - 6.;
+    painter
+        .with_clip_rect(rect.shrink(4.))
+        .galley(pos, label, text);
+    if active {
+        ui.output_mut(|output| output.cursor_icon = egui::CursorIcon::PointingHand);
+    }
+    if overflow {
+        response.on_hover_text(title)
+    } else {
+        response
+    }
+}
 
 fn choose_map(ui: &mut egui::Ui, state: &mut SaveState, name: &str) {
     name.clone_into(&mut state.map_name);
@@ -40,51 +154,96 @@ fn choose_map(ui: &mut egui::Ui, state: &mut SaveState, name: &str) {
 
 fn map_menu(ui: &mut egui::Ui, state: &mut SaveState) {
     ui.menu_button(egui::RichText::new("Open map").strong(), |ui| {
-        ui.set_min_width(210.0);
-        ui.small("JADE ORIGINALS");
-        for (name, title, color) in SCENES {
-            ui.horizontal(|ui| {
-                let (rect, _) = ui.allocate_exact_size(egui::vec2(5.0, 18.0), egui::Sense::hover());
-                ui.painter().rect_filled(rect, 2.0, color);
-                if ui.button(title).clicked() {
-                    choose_map(ui, state, name);
-                }
-            });
-        }
-        ui.separator();
-        if ui.button("Test · Practice map").clicked() {
-            choose_map(ui, state, "test");
-        }
-        ui.separator();
-        ui.small("SAVED MAPS");
-        let Ok(entries) = std::fs::read_dir(MAPS_DIR) else {
-            ui.label("Map folder unavailable");
-            return;
-        };
-        let mut names = Vec::new();
-        for entry in entries.flatten() {
-            let path = entry.path();
-            if let Some(name) = path.file_stem().and_then(|s| s.to_str())
-                && name != "test"
-                && !SCENES.iter().any(|scene| scene.0 == name)
-                && path == std::path::Path::new(&map_path(name))
-                && path.is_file()
-            {
-                names.push(name.to_owned());
-            }
-        }
-        names.sort();
-        if names.is_empty() {
-            ui.weak("No other maps yet");
-        }
-        egui::ScrollArea::vertical()
-            .max_height(160.0)
+        let atlas = map_symbols(ui.ctx());
+        ui.set_min_width(300.0);
+        ui.set_max_width(306.0);
+        egui::Frame::new()
+            .fill(ARCADE_NAVY)
+            .stroke(egui::Stroke::new(1.0, ARCADE_GOLD))
+            .inner_margin(egui::Margin::same(7))
             .show(ui, |ui| {
-                for name in names {
-                    if ui.button(name.as_str()).clicked() {
-                        choose_map(ui, state, &name);
+                ui.horizontal(|ui| {
+                    ui.label(
+                        egui::RichText::new("OPEN MAP")
+                            .color(ARCADE_CREAM)
+                            .strong()
+                            .monospace(),
+                    );
+                    ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                        ui.label(
+                            egui::RichText::new("JADE-ED")
+                                .color(ARCADE_MOSS)
+                                .small()
+                                .monospace(),
+                        );
+                    });
+                });
+                ui.add_space(3.0);
+                ui.label(
+                    egui::RichText::new("JADE ORIGINALS")
+                        .color(ARCADE_MOSS)
+                        .small()
+                        .monospace(),
+                );
+                ui.add_space(3.0);
+                for (i, (name, title, color)) in SCENES.iter().enumerate() {
+                    if arcade_item(ui, &atlas, i + 2, title, *color).clicked() {
+                        choose_map(ui, state, name);
                     }
                 }
+                ui.add_space(4.0);
+                ui.separator();
+                ui.label(
+                    egui::RichText::new("LEGACY / PRACTICE")
+                        .color(ARCADE_MOSS)
+                        .small()
+                        .monospace(),
+                );
+                if arcade_item(ui, &atlas, 0, "Test · Legacy practice map", ARCADE_MOSS).clicked()
+                {
+                    choose_map(ui, state, "test");
+                }
+                ui.add_space(4.0);
+                ui.separator();
+                ui.label(
+                    egui::RichText::new("SAVED MAPS")
+                        .color(ARCADE_MOSS)
+                        .small()
+                        .monospace(),
+                );
+                let Ok(entries) = std::fs::read_dir(MAPS_DIR) else {
+                    ui.label(egui::RichText::new("Map folder unavailable").color(ARCADE_CREAM));
+                    return;
+                };
+                let mut names = Vec::new();
+                for entry in entries.flatten() {
+                    let path = entry.path();
+                    if let Some(name) = path.file_stem().and_then(|s| s.to_str())
+                        && name != "test"
+                        && !SCENES.iter().any(|scene| scene.0 == name)
+                        && path == std::path::Path::new(&map_path(name))
+                        && path.is_file()
+                    {
+                        names.push(name.to_owned());
+                    }
+                }
+                names.sort();
+                if names.is_empty() {
+                    ui.label(
+                        egui::RichText::new("No other maps yet")
+                            .color(ARCADE_CREAM)
+                            .weak(),
+                    );
+                }
+                egui::ScrollArea::vertical()
+                    .max_height(144.0)
+                    .show(ui, |ui| {
+                        for name in names {
+                            if arcade_item(ui, &atlas, 1, &name, ARCADE_MOSS).clicked() {
+                                choose_map(ui, state, &name);
+                            }
+                        }
+                    });
             });
     });
 }
@@ -305,8 +464,7 @@ pub(super) fn inspector(ui: &mut egui::Ui, state: &mut SaveState, select: bool) 
 impl Plugin for UiPlugin {
     fn build(&self, app: &mut App) {
         app.add_plugins((EguiPlugin::default(),));
-        // Contexts are moved between cameras by `ModePlugin::toggle_mode`, so
-        // don't let bevy_egui auto-attach a primary context to the first camera.
+        // The UI overlay owns the single primary context in both modes.
         app.world_mut()
             .resource_mut::<EguiGlobalSettings>()
             .auto_create_primary_context = false;
@@ -555,6 +713,13 @@ fn editor_ui(
     };
 
     egui::Window::new("Jade-ed").show(ctx, |ui| {
+        // The non-scrolling window grows with its contents, but egui starts
+        // with last frame's clip height. Paint new inspector rows immediately
+        // when a longer report moves the tool controls down.
+        let mut clip = ui.clip_rect();
+        clip.max.y = ui.ctx().content_rect().bottom();
+        ui.set_clip_rect(clip);
+
         document_bar(ui,&mut save_state,&map,tool_state.tool==EditorTool::Select);
         let mode_label = match mode.mode {
             EditorMode::View3D => "3D View (Tab for 2D)",
@@ -574,7 +739,7 @@ fn editor_ui(
         let hint = match tool_state.tool {
             EditorTool::Select if mode.mode == EditorMode::View3D => "RMB to look · WASD to fly · Q/E down/up",
             EditorTool::Select =>
-                "Click to select · drag to move · [ ] lower surface · Shift + [ ] upper surface",
+                "Click to select · drag to move\n[ ] lower surface · Shift + [ ] upper surface",
             EditorTool::DrawSector =>
                 "Click corners once · Right-click/Enter closes · Esc cancels",
             EditorTool::DrawWall => "Click start then end · Right-click/Esc to cancel",
@@ -854,6 +1019,31 @@ fn texture_browser_ui(
 mod tests {
     use super::*;
     use crate::map::MapAssets;
+
+    #[test]
+    fn original_scenes_are_named_once_and_keep_the_legacy_test_separate() {
+        let mut keys: Vec<_> = SCENES.iter().map(|s| s.0).collect();
+        keys.sort_unstable();
+        assert_eq!(
+            keys,
+            [
+                "atrium",
+                "cloister",
+                "foundry",
+                "observatory",
+                "sample",
+                "station",
+                "tidal"
+            ]
+        );
+        assert!(std::path::Path::new(&map_path("test")).is_file());
+        for name in keys {
+            assert!(
+                std::path::Path::new(&map_path(name)).is_file(),
+                "missing editor scene {name}"
+            );
+        }
+    }
 
     #[test]
     fn height_edits_preserve_the_other_bound_and_reject_invalid_pairs() {

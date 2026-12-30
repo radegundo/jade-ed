@@ -156,6 +156,9 @@ fn editor_app() -> App {
     let mut app = App::new();
     app.add_plugins((MinimalPlugins, AssetPlugin::default(), SavePlugin))
         .init_asset::<Image>()
+        .register_asset_loader(bevy::image::ImageLoader::new(
+            bevy::image::CompressedImageFormats::empty(),
+        ))
         .init_resource::<ButtonInput<KeyCode>>()
         .init_resource::<ButtonInput<MouseButton>>()
         .init_resource::<ToolState>()
@@ -173,6 +176,7 @@ fn editor() -> App {
 fn request(app: &mut App, action: Action) {
     app.world_mut().resource_mut::<SaveState>().pending = Some(action);
     app.update();
+    wait_for_open(app);
 }
 
 #[test]
@@ -288,7 +292,15 @@ fn undo_recovers_open_outline_and_one_drag_restores_texture_and_height() {
 
 #[test]
 fn collection_round_trip_preserves_geometry_and_materials() {
-    for (name, count) in [("atrium", 9), ("foundry", 8), ("tidal", 10)] {
+    for (name, count) in [
+        ("atrium", 9),
+        ("foundry", 8),
+        ("tidal", 10),
+        ("observatory", 8),
+        ("cloister", 10),
+        ("station", 2),
+        ("sample", 3),
+    ] {
         let source = map_path(name);
         let server = server();
         let map = load_map_from_file(&source, &server).unwrap();
@@ -367,6 +379,10 @@ fn inspector_samples_count_pairs_and_not_directions() {
         ("atrium", 9, 12),
         ("foundry", 8, 7),
         ("tidal", 10, 9),
+        ("observatory", 8, 10),
+        ("cloister", 10, 10),
+        ("station", 2, 1),
+        ("sample", 3, 2),
     ] {
         let doc = serde_json::from_slice(&fs::read(map_path(name)).unwrap()).unwrap();
         let report = inspect(doc);
@@ -580,4 +596,154 @@ fn inspector_follows_undo_redo_and_rejects_stale_request() {
         app.world().resource::<SaveState>().report.issues[0].kind,
         Kind::Play
     );
+}
+
+#[test]
+fn loaded_scenes_open_at_the_playable_eye_not_outside_the_map() {
+    use crate::{mode::Camera3D, viewport::FlyCamera};
+    let mut app = editor();
+    let entity = app
+        .world_mut()
+        .spawn((Camera3D, FlyCamera::default(), Transform::default()))
+        .id();
+    for name in [
+        "foundry",
+        "atrium",
+        "tidal",
+        "station",
+        "sample",
+        "observatory",
+        "cloister",
+    ] {
+        let mut fly = app.world_mut().get_mut::<FlyCamera>(entity).unwrap();
+        fly.position = Vec3::new(20., 14., 55.);
+        fly.yaw = 0.4;
+        fly.speed = 33.;
+        app.world_mut().resource_mut::<SaveState>().map_name = name.into();
+        request(&mut app, Action::Load);
+        let state = app.world().resource::<SaveState>();
+        assert_eq!(state.current_path, Some(map_path(name)));
+        let map = app.world().resource::<Map>();
+        let sector = &map.sectors[find_player_sector(SPAWN, map).unwrap()];
+        let eye = sector.floor_height + 1.6;
+        let fly = app.world().get::<FlyCamera>(entity).unwrap();
+        let view = app.world().get::<Transform>(entity).unwrap();
+        assert_eq!(
+            fly.position,
+            Vec3::new(50., eye, 50.),
+            "wrong preview in {name}"
+        );
+        assert_eq!(view.translation, Vec3::new(50., eye, -50.));
+        assert!(view.forward().dot(Vec3::X) > 0.98 && view.forward().y >= 0.);
+        assert_eq!(fly.speed, 33.);
+    }
+}
+
+#[test]
+fn cancelled_or_failed_load_keeps_the_working_camera() {
+    use crate::{mode::Camera3D, viewport::FlyCamera};
+    let mut app = editor();
+    let fly = FlyCamera {
+        position: Vec3::new(5., 6., 7.),
+        yaw: 0.38,
+        ..default()
+    };
+    let pose = fly.view_transform();
+    let entity = app.world_mut().spawn((Camera3D, fly, pose)).id();
+    app.world_mut()
+        .resource_mut::<Map>()
+        .vertices
+        .push(Vec2::ONE);
+    app.world_mut().resource_mut::<SaveState>().map_name = "foundry".into();
+    request(&mut app, Action::Load);
+    assert!(app.world().resource::<SaveState>().confirm.is_some());
+    assert_eq!(app.world().get::<Transform>(entity), Some(&pose));
+    app.world_mut().resource_mut::<SaveState>().map_name = "missing_test_document_61666b05".into();
+    request(&mut app, Action::Load);
+    request(&mut app, Action::DiscardAndLoad);
+    assert!(
+        app.world()
+            .resource::<ToolState>()
+            .message
+            .as_deref()
+            .unwrap()
+            .contains("Failed")
+    );
+    assert_eq!(app.world().get::<Transform>(entity), Some(&pose));
+    assert_eq!(
+        app.world()
+            .get::<FlyCamera>(entity)
+            .unwrap()
+            .view_transform(),
+        pose
+    );
+}
+
+#[test]
+fn cold_open_never_exposes_unloaded_preview_or_clears_the_previous_document() {
+    let mut app = editor();
+    let before = app.world().resource::<Map>().clone();
+    app.world_mut().resource_mut::<SaveState>().map_name = "sample".into();
+    app.world_mut().resource_mut::<SaveState>().pending = Some(Action::Load);
+    app.update();
+    assert!(
+        *app.world().resource::<Map>() == before,
+        "cold selection replaced the scene before image loading"
+    );
+    assert!(app.world().resource::<SaveState>().current_path.is_none());
+    let start = std::time::Instant::now();
+    loop {
+        app.update();
+        let map = app.world().resource::<Map>();
+        if *map != before {
+            let server = app.world().resource::<AssetServer>();
+            let images = app.world().resource::<Assets<Image>>();
+            let doc = to_save(map, server);
+            let paths = serde_json::to_string(&doc).unwrap();
+            let mut used = std::collections::BTreeSet::new();
+            for path in paths.split('"').filter(|s| s.ends_with(".png")) {
+                let image = server
+                    .get_handle::<Image>(path.to_string())
+                    .expect("material path stays registered");
+                assert!(
+                    images.contains(&image),
+                    "missing image on the first frame: {path}"
+                );
+                used.insert(path);
+            }
+            assert!(used.len() > 10);
+            assert_eq!(
+                app.world().resource::<SaveState>().current_path,
+                Some(map_path("sample"))
+            );
+            break;
+        }
+        assert!(start.elapsed().as_secs() < 10, "cold open did not finish");
+        std::thread::yield_now();
+    }
+}
+
+#[test]
+fn edit_while_a_file_opens_prevents_late_replacement() {
+    let mut app = editor();
+    let first = vec![Vec2::Y];
+    app.world_mut().resource_mut::<Map>().vertices = first.clone();
+    app.world_mut().resource_mut::<SaveState>().map_name = "foundry".into();
+    request(&mut app, Action::Load);
+    assert!(app.world().resource::<SaveState>().confirm.is_some());
+    app.world_mut().resource_mut::<SaveState>().pending = Some(Action::DiscardAndLoad);
+    app.update();
+    app.world_mut().resource_mut::<Map>().vertices.push(Vec2::X);
+    app.update();
+    for _ in 0..5 {
+        app.update();
+    }
+    assert_eq!(
+        app.world().resource::<Map>().vertices.len(),
+        2,
+        "a late document replaced a fresh edit"
+    );
+    assert!(app.world().resource::<SaveState>().current_path.is_none());
+    request(&mut app, Action::Undo);
+    assert_eq!(app.world().resource::<Map>().vertices, first);
 }

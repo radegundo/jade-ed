@@ -19,7 +19,7 @@ use crate::textures::load_repeat;
 
 mod inspector;
 mod validation;
-pub(crate) use inspector::{Kind, Target};
+pub(crate) use inspector::{EYE, Kind, Target};
 use inspector::{Report, inspect};
 pub(crate) use validation::SPAWN;
 mod history;
@@ -61,10 +61,12 @@ pub struct SaveState {
     pub confirm: Option<String>,
     pub overwrite: Option<String>,
     current_path: Option<String>,
+    opening: Option<Opening>,
     history: Option<History<Map>>,
     reset: bool,
     pub report: Report,
     pub locate: Option<Target>,
+    pub(crate) fit_plan: bool,
     pub arrival: Option<Selection>,
 }
 
@@ -331,6 +333,19 @@ pub fn load_map_from_file(path: &str, server: &AssetServer) -> Result<Map, Strin
     Ok(from_save(save, server))
 }
 
+#[cfg(test)]
+pub(crate) fn wait_for_open(app: &mut App) {
+    let start = std::time::Instant::now();
+    while app.world().resource::<SaveState>().opening.is_some() {
+        app.update();
+        assert!(
+            start.elapsed().as_secs() < 10,
+            "loading textures did not finish"
+        );
+        std::thread::yield_now();
+    }
+}
+
 //------------------------------SYSTEMS-------------------------------
 
 fn initialize(server: Res<AssetServer>, map: Res<Map>, mut state: ResMut<SaveState>) {
@@ -356,7 +371,69 @@ fn shortcuts(keys: Res<ButtonInput<KeyCode>>, mut state: ResMut<SaveState>) {
     state.pending = Some(action);
 }
 
+/// Hold the next document separately while its textures are in flight. Leaving
+/// the old document live keeps the view, picking targets and undo history in sync.
+struct Opening {
+    name: String,
+    map: Map,
+    textures: bevy::platform::collections::HashSet<AssetId<Image>>,
+}
+
+impl Opening {
+    fn new(name: String, map: Map) -> Self {
+        let mut textures = bevy::platform::collections::HashSet::default();
+        for room in &map.sectors {
+            textures.extend([room.floor_texture.id(), room.ceiling_texture.id()]);
+            for prop in &room.obstacles {
+                textures.extend([
+                    prop.side_texture.id(),
+                    prop.top_texture.id(),
+                    prop.bottom_texture.id(),
+                ]);
+            }
+            for edge in room
+                .walls
+                .iter()
+                .chain(room.obstacles.iter().flat_map(|o| &o.edges))
+            {
+                for side in std::iter::once(&edge.front_side_def).chain(&edge.back_side_def) {
+                    let t = &side.textures;
+                    textures.extend(
+                        [&t.upper, &t.middle, &t.lower]
+                            .into_iter()
+                            .flatten()
+                            .map(Handle::id),
+                    );
+                }
+            }
+        }
+        Self {
+            name,
+            map,
+            textures,
+        }
+    }
+
+    /// The editor must still open older maps whose optional texture pack is
+    /// unavailable, so their author can repair them. Report missing materials.
+    fn settled(&self, server: &AssetServer) -> Option<usize> {
+        let mut missing = 0;
+        for &id in &self.textures {
+            match server.load_state(id) {
+                bevy::asset::LoadState::Loaded => (),
+                bevy::asset::LoadState::Failed(_) => missing += 1,
+                _ => return None,
+            }
+        }
+        Some(missing)
+    }
+}
+
 fn settle_document(
+    mut preview: Query<
+        (&mut crate::viewport::FlyCamera, &mut Transform),
+        With<crate::mode::Camera3D>,
+    >,
     mut map: ResMut<Map>,
     server: Res<AssetServer>,
     mouse: Res<ButtonInput<MouseButton>>,
@@ -368,7 +445,8 @@ fn settle_document(
         return;
     };
     let held = mouse.pressed(MouseButton::Left);
-    if history.observe(&map, held) {
+    let edited = history.observe(&map, held);
+    if edited {
         state.locate = None;
         state.arrival = None;
         state.confirm = None;
@@ -377,6 +455,52 @@ fn settle_document(
     }
     if held {
         return;
+    }
+    if let Some(opening) = &state.opening {
+        // A later operation, new name or edit invalidates even a confirmed
+        // discard. Never replace work done after the confirmation.
+        if edited || state.pending.is_some() || opening.name != state.map_name {
+            state.opening = None;
+            tools.message = Some("Open cancelled".into());
+        } else {
+            // Last runs after texture filtering. The next Update can replace
+            // the entire preview at once instead of leaving holes as PNGs arrive.
+            let Some(missing) = opening.settled(&server) else {
+                return;
+            };
+            let next = state.opening.take().unwrap().map;
+            let path = map_path(&state.map_name);
+            state.current_path = Some(path.clone());
+            *history = History::new(&next);
+            *map = next;
+            state.reset = true;
+            state.fit_plan = true;
+            state.report = inspect(to_save(&map, &server));
+            // A scene can be entirely outside the last document's view. Use
+            // the validated play start, leaving drafts and undo/redo alone.
+            if state
+                .report
+                .issues
+                .iter()
+                .all(|issue| issue.kind == Kind::Review)
+                && let Some(i) = state.report.rooms.iter().position(|room| room.spawn)
+                && let Ok((mut fly, mut view)) = preview.single_mut()
+            {
+                let eye = map.sectors[i].floor_height + inspector::EYE;
+                fly.position = Vec3::new(SPAWN.x, eye, SPAWN.y);
+                fly.yaw = -std::f32::consts::FRAC_PI_2;
+                fly.pitch = 0.10;
+                *view = fly.view_transform();
+            }
+            state.locate = None;
+            state.arrival = None;
+            tools.message = Some(if missing == 0 {
+                format!("Loaded {path}")
+            } else {
+                format!("Loaded {path} · {missing} missing texture(s)")
+            });
+            return;
+        }
     }
     let Some(action) = state.pending.take() else {
         return;
@@ -419,12 +543,8 @@ fn settle_document(
             }
             match load_map_from_file(&path, &server) {
                 Ok(next) => {
-                    state.current_path = Some(path.clone());
-                    *history = History::new(&next);
-                    *map = next;
-                    state.reset = true;
-                    state.report = inspect(to_save(&map, &server));
-                    tools.message = Some(format!("Loaded {path}"));
+                    tools.message = Some(format!("Opening {path}…"));
+                    state.opening = Some(Opening::new(state.map_name.clone(), next));
                 }
                 Err(e) => tools.message = Some(format!("Failed to load map: {e}")),
             }

@@ -88,7 +88,7 @@ pub fn update_picking_state(
 
     // Camera ray
     let ray = match camera.viewport_to_world(camera_transform, cursor_pos) {
-        Ok(r) => r,
+        Ok(r) => mode.mode.map_ray(r),
         Err(_) => {
             return;
         }

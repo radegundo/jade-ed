@@ -2,6 +2,7 @@ use bevy::prelude::*;
 use bevy::window::{PresentMode, WindowResolution};
 mod editor;
 mod height_handles;
+mod lighting;
 mod map;
 mod map_gizmos;
 mod map_handles;
@@ -10,6 +11,8 @@ mod mode;
 mod picking;
 mod save;
 mod scene;
+mod stairs;
+mod surface;
 mod textures;
 mod tools;
 mod ui;
@@ -30,11 +33,13 @@ fn main() {
                         title: "Jade-ed · Sector Editor".to_string(),
                         resolution: WindowResolution::new(1920, 1080),
                         present_mode: PresentMode::AutoVsync,
+                        visible: false,
                         ..default()
                     }),
                     ..default()
                 }),
         )
+        .add_plugins(surface::install)
         .add_plugins(warmup::install)
         .add_plugins(editor::EditorPlugin)
         .run();

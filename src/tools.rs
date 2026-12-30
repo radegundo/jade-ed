@@ -778,6 +778,57 @@ mod tests {
     use super::*;
 
     #[test]
+    fn tab_and_delete_together_cannot_use_the_outgoing_view_selection() {
+        use crate::mode::{EditorMode, ModePlugin, ModeState};
+        let mut app = App::new();
+        app.init_resource::<crate::save::SaveState>()
+            .init_resource::<ToolState>()
+            .init_resource::<ButtonInput<KeyCode>>()
+            .init_resource::<crate::picking::drag::DragState>()
+            .init_resource::<crate::height_handles::ObstacleDrag>()
+            .init_resource::<ButtonInput<MouseButton>>()
+            .init_resource::<bevy::input::mouse::AccumulatedMouseMotion>()
+            .init_resource::<bevy::input::mouse::AccumulatedMouseScroll>()
+            .init_resource::<Time>()
+            .init_resource::<SectorDraft>()
+            .init_resource::<WallDraft>()
+            .init_schedule(PreUpdate)
+            .add_plugins(ModePlugin)
+            .insert_resource(Selection {
+                sector: Some(0),
+                ..default()
+            })
+            .insert_resource(Map {
+                sectors: vec![default()],
+                ..default()
+            })
+            .add_systems(Update, delete_selected.run_if(in_mode(EditorMode::Edit2D)));
+        app.world_mut().run_schedule(Startup);
+        {
+            let mut keys = app.world_mut().resource_mut::<ButtonInput<KeyCode>>();
+            keys.press(KeyCode::Tab);
+            keys.press(KeyCode::Delete);
+        }
+        app.world_mut().run_schedule(PreUpdate);
+        assert_eq!(app.world().resource::<ModeState>().mode, EditorMode::Edit2D);
+        app.world_mut().run_schedule(Update);
+        assert_eq!(app.world().resource::<Map>().sectors.len(), 1);
+
+        // A Delete in a later plan frame still applies to an intentional plan
+        // selection, so the transition guard does not disable normal editing.
+        {
+            let world = app.world_mut();
+            world.resource_mut::<ButtonInput<KeyCode>>().reset_all();
+            world.resource_mut::<Selection>().sector = Some(0);
+            world
+                .resource_mut::<ButtonInput<KeyCode>>()
+                .press(KeyCode::Delete);
+            world.run_schedule(Update);
+        }
+        assert!(app.world().resource::<Map>().sectors.is_empty());
+    }
+
+    #[test]
     fn focused_input_keeps_backspace_out_of_geometry() {
         use bevy_egui::{
             EguiContext, egui,

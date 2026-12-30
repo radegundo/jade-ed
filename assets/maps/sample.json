@@ -1,0 +1,5669 @@
+{
+  "version": 1,
+  "vertices": [
+    [
+      0.0,
+      0.0
+    ],
+    [
+      100.0,
+      0.0
+    ],
+    [
+      100.0,
+      40.0
+    ],
+    [
+      100.0,
+      60.0
+    ],
+    [
+      100.0,
+      100.0
+    ],
+    [
+      0.0,
+      100.0
+    ],
+    [
+      48.0,
+      40.0
+    ],
+    [
+      40.0,
+      40.0
+    ],
+    [
+      40.0,
+      48.0
+    ],
+    [
+      48.0,
+      48.0
+    ],
+    [
+      80.0,
+      70.0
+    ],
+    [
+      60.0,
+      70.0
+    ],
+    [
+      60.0,
+      90.0
+    ],
+    [
+      80.0,
+      90.0
+    ],
+    [
+      140.0,
+      40.0
+    ],
+    [
+      140.0,
+      60.0
+    ],
+    [
+      154.0,
+      5.0
+    ],
+    [
+      197.0,
+      28.0
+    ],
+    [
+      183.0,
+      89.0
+    ],
+    [
+      0.0,
+      88.88888888888889
+    ],
+    [
+      0.0,
+      77.77777777777777
+    ],
+    [
+      0.0,
+      66.66666666666666
+    ],
+    [
+      0.0,
+      55.55555555555556
+    ],
+    [
+      0.0,
+      44.44444444444444
+    ],
+    [
+      0.0,
+      33.33333333333333
+    ],
+    [
+      0.0,
+      22.22222222222223
+    ],
+    [
+      0.0,
+      11.111111111111114
+    ],
+    [
+      88.88888888888889,
+      100.0
+    ],
+    [
+      77.77777777777777,
+      100.0
+    ],
+    [
+      66.66666666666666,
+      100.0
+    ],
+    [
+      55.55555555555556,
+      100.0
+    ],
+    [
+      44.44444444444444,
+      100.0
+    ],
+    [
+      33.33333333333333,
+      100.0
+    ],
+    [
+      22.22222222222223,
+      100.0
+    ],
+    [
+      11.111111111111114,
+      100.0
+    ],
+    [
+      100.0,
+      70.0
+    ],
+    [
+      100.0,
+      80.0
+    ],
+    [
+      100.0,
+      90.0
+    ],
+    [
+      100.0,
+      10.0
+    ],
+    [
+      100.0,
+      20.0
+    ],
+    [
+      100.0,
+      30.0
+    ],
+    [
+      11.11111111111111,
+      0.0
+    ],
+    [
+      22.22222222222222,
+      0.0
+    ],
+    [
+      33.333333333333336,
+      0.0
+    ],
+    [
+      44.44444444444444,
+      0.0
+    ],
+    [
+      55.55555555555556,
+      0.0
+    ],
+    [
+      66.66666666666667,
+      0.0
+    ],
+    [
+      77.77777777777777,
+      0.0
+    ],
+    [
+      88.88888888888889,
+      0.0
+    ],
+    [
+      94.82000000000001,
+      35.9
+    ],
+    [
+      99.08,
+      35.9
+    ],
+    [
+      99.5,
+      36.32
+    ],
+    [
+      99.5,
+      38.68
+    ],
+    [
+      99.08,
+      39.1
+    ],
+    [
+      94.82000000000001,
+      39.1
+    ],
+    [
+      94.4,
+      38.68
+    ],
+    [
+      94.4,
+      36.32
+    ],
+    [
+      40.7,
+      36.05
+    ],
+    [
+      93.1,
+      36.05
+    ],
+    [
+      93.8,
+      36.75
+    ],
+    [
+      93.8,
+      38.25
+    ],
+    [
+      93.1,
+      38.95
+    ],
+    [
+      40.7,
+      38.95
+    ],
+    [
+      40,
+      38.25
+    ],
+    [
+      40,
+      36.75
+    ],
+    [
+      94.82000000000001,
+      60.9
+    ],
+    [
+      99.08,
+      60.9
+    ],
+    [
+      99.5,
+      61.32
+    ],
+    [
+      99.5,
+      63.67999999999999
+    ],
+    [
+      99.08,
+      64.1
+    ],
+    [
+      94.82000000000001,
+      64.1
+    ],
+    [
+      94.4,
+      63.67999999999999
+    ],
+    [
+      94.4,
+      61.32
+    ],
+    [
+      40.7,
+      61.05
+    ],
+    [
+      93.1,
+      61.05
+    ],
+    [
+      93.8,
+      61.75
+    ],
+    [
+      93.8,
+      63.25
+    ],
+    [
+      93.1,
+      63.95
+    ],
+    [
+      40.7,
+      63.95
+    ],
+    [
+      40,
+      63.25
+    ],
+    [
+      40,
+      61.75
+    ],
+    [
+      91.4,
+      39.3
+    ],
+    [
+      95.6,
+      39.3
+    ],
+    [
+      96,
+      39.699999999999996
+    ],
+    [
+      96,
+      60.300000000000004
+    ],
+    [
+      95.6,
+      60.7
+    ],
+    [
+      91.4,
+      60.7
+    ],
+    [
+      91,
+      60.300000000000004
+    ],
+    [
+      91,
+      39.699999999999996
+    ],
+    [
+      11.3,
+      11
+    ],
+    [
+      18.7,
+      11
+    ],
+    [
+      21,
+      13.3
+    ],
+    [
+      21,
+      20.7
+    ],
+    [
+      18.7,
+      23
+    ],
+    [
+      11.3,
+      23
+    ],
+    [
+      9,
+      20.7
+    ],
+    [
+      9,
+      13.3
+    ],
+    [
+      11.3,
+      77
+    ],
+    [
+      18.7,
+      77
+    ],
+    [
+      21,
+      79.3
+    ],
+    [
+      21,
+      86.7
+    ],
+    [
+      18.7,
+      89
+    ],
+    [
+      11.3,
+      89
+    ],
+    [
+      9,
+      86.7
+    ],
+    [
+      9,
+      79.3
+    ],
+    [
+      43.3,
+      11
+    ],
+    [
+      50.7,
+      11
+    ],
+    [
+      53,
+      13.3
+    ],
+    [
+      53,
+      20.7
+    ],
+    [
+      50.7,
+      23
+    ],
+    [
+      43.3,
+      23
+    ],
+    [
+      41,
+      20.7
+    ],
+    [
+      41,
+      13.3
+    ],
+    [
+      43.3,
+      77
+    ],
+    [
+      50.7,
+      77
+    ],
+    [
+      53,
+      79.3
+    ],
+    [
+      53,
+      86.7
+    ],
+    [
+      50.7,
+      89
+    ],
+    [
+      43.3,
+      89
+    ],
+    [
+      41,
+      86.7
+    ],
+    [
+      41,
+      79.3
+    ],
+    [
+      76.3,
+      11
+    ],
+    [
+      83.7,
+      11
+    ],
+    [
+      86,
+      13.3
+    ],
+    [
+      86,
+      20.7
+    ],
+    [
+      83.7,
+      23
+    ],
+    [
+      76.3,
+      23
+    ],
+    [
+      74,
+      20.7
+    ],
+    [
+      74,
+      13.3
+    ],
+    [
+      76.3,
+      77
+    ],
+    [
+      83.7,
+      77
+    ],
+    [
+      86,
+      79.3
+    ],
+    [
+      86,
+      86.7
+    ],
+    [
+      83.7,
+      89
+    ],
+    [
+      76.3,
+      89
+    ],
+    [
+      74,
+      86.7
+    ],
+    [
+      74,
+      79.3
+    ],
+    [
+      60.63,
+      70.63
+    ],
+    [
+      61.37,
+      70.63
+    ],
+    [
+      61.37,
+      71.37
+    ],
+    [
+      60.63,
+      71.37
+    ],
+    [
+      60.63,
+      88.63
+    ],
+    [
+      61.37,
+      88.63
+    ],
+    [
+      61.37,
+      89.37
+    ],
+    [
+      60.63,
+      89.37
+    ],
+    [
+      78.63,
+      70.63
+    ],
+    [
+      79.37,
+      70.63
+    ],
+    [
+      79.37,
+      71.37
+    ],
+    [
+      78.63,
+      71.37
+    ],
+    [
+      78.63,
+      88.63
+    ],
+    [
+      79.37,
+      88.63
+    ],
+    [
+      79.37,
+      89.37
+    ],
+    [
+      78.63,
+      89.37
+    ],
+    [
+      10.1,
+      2
+    ],
+    [
+      13.9,
+      2
+    ],
+    [
+      15,
+      3.1
+    ],
+    [
+      15,
+      4.9
+    ],
+    [
+      13.9,
+      6
+    ],
+    [
+      10.1,
+      6
+    ],
+    [
+      9,
+      4.9
+    ],
+    [
+      9,
+      3.1
+    ],
+    [
+      23.1,
+      2
+    ],
+    [
+      26.9,
+      2
+    ],
+    [
+      28,
+      3.1
+    ],
+    [
+      28,
+      4.9
+    ],
+    [
+      26.9,
+      6
+    ],
+    [
+      23.1,
+      6
+    ],
+    [
+      22,
+      4.9
+    ],
+    [
+      22,
+      3.1
+    ],
+    [
+      36.1,
+      2
+    ],
+    [
+      39.9,
+      2
+    ],
+    [
+      41,
+      3.1
+    ],
+    [
+      41,
+      4.9
+    ],
+    [
+      39.9,
+      6
+    ],
+    [
+      36.1,
+      6
+    ],
+    [
+      35,
+      4.9
+    ],
+    [
+      35,
+      3.1
+    ],
+    [
+      49.1,
+      2
+    ],
+    [
+      52.9,
+      2
+    ],
+    [
+      54,
+      3.1
+    ],
+    [
+      54,
+      4.9
+    ],
+    [
+      52.9,
+      6
+    ],
+    [
+      49.1,
+      6
+    ],
+    [
+      48,
+      4.9
+    ],
+    [
+      48,
+      3.1
+    ],
+    [
+      62.1,
+      2
+    ],
+    [
+      65.9,
+      2
+    ],
+    [
+      67,
+      3.1
+    ],
+    [
+      67,
+      4.9
+    ],
+    [
+      65.9,
+      6
+    ],
+    [
+      62.1,
+      6
+    ],
+    [
+      61,
+      4.9
+    ],
+    [
+      61,
+      3.1
+    ],
+    [
+      75.1,
+      2
+    ],
+    [
+      78.9,
+      2
+    ],
+    [
+      80,
+      3.1
+    ],
+    [
+      80,
+      4.9
+    ],
+    [
+      78.9,
+      6
+    ],
+    [
+      75.1,
+      6
+    ],
+    [
+      74,
+      4.9
+    ],
+    [
+      74,
+      3.1
+    ],
+    [
+      130.0,
+      60.0
+    ],
+    [
+      120.0,
+      60.0
+    ],
+    [
+      110.0,
+      60.0
+    ],
+    [
+      110.0,
+      40.0
+    ],
+    [
+      120.0,
+      40.0
+    ],
+    [
+      130.0,
+      40.0
+    ],
+    [
+      103.21,
+      40.5
+    ],
+    [
+      104.79,
+      40.5
+    ],
+    [
+      105.18,
+      40.89
+    ],
+    [
+      105.18,
+      59.11
+    ],
+    [
+      104.79,
+      59.5
+    ],
+    [
+      103.21,
+      59.5
+    ],
+    [
+      102.82,
+      59.11
+    ],
+    [
+      102.82,
+      40.89
+    ],
+    [
+      119.21,
+      40.5
+    ],
+    [
+      120.79,
+      40.5
+    ],
+    [
+      121.18,
+      40.89
+    ],
+    [
+      121.18,
+      59.11
+    ],
+    [
+      120.79,
+      59.5
+    ],
+    [
+      119.21,
+      59.5
+    ],
+    [
+      118.82,
+      59.11
+    ],
+    [
+      118.82,
+      40.89
+    ],
+    [
+      135.20999999999998,
+      40.5
+    ],
+    [
+      136.79000000000002,
+      40.5
+    ],
+    [
+      137.18,
+      40.89
+    ],
+    [
+      137.18,
+      59.11
+    ],
+    [
+      136.79000000000002,
+      59.5
+    ],
+    [
+      135.20999999999998,
+      59.5
+    ],
+    [
+      134.82,
+      59.11
+    ],
+    [
+      134.82,
+      40.89
+    ],
+    [
+      144.66666666666666,
+      28.333333333333336
+    ],
+    [
+      149.33333333333334,
+      16.666666666666668
+    ],
+    [
+      172.25,
+      81.75
+    ],
+    [
+      161.5,
+      74.5
+    ],
+    [
+      150.75,
+      67.25
+    ],
+    [
+      164.75,
+      10.75
+    ],
+    [
+      175.5,
+      16.5
+    ],
+    [
+      186.25,
+      22.25
+    ],
+    [
+      150.52,
+      26
+    ],
+    [
+      153.88,
+      26
+    ],
+    [
+      154.4,
+      26.52
+    ],
+    [
+      154.4,
+      38.48
+    ],
+    [
+      153.88,
+      39
+    ],
+    [
+      150.52,
+      39
+    ],
+    [
+      150.0,
+      38.48
+    ],
+    [
+      150.0,
+      26.52
+    ],
+    [
+      148.4,
+      26
+    ],
+    [
+      149.8,
+      26
+    ],
+    [
+      149.8,
+      39
+    ],
+    [
+      148.4,
+      39
+    ],
+    [
+      150.52,
+      61
+    ],
+    [
+      153.88,
+      61
+    ],
+    [
+      154.4,
+      61.52
+    ],
+    [
+      154.4,
+      63.98
+    ],
+    [
+      153.88,
+      64.5
+    ],
+    [
+      150.52,
+      64.5
+    ],
+    [
+      150.0,
+      63.98
+    ],
+    [
+      150.0,
+      61.52
+    ],
+    [
+      148.4,
+      61
+    ],
+    [
+      149.8,
+      61
+    ],
+    [
+      149.8,
+      64.5
+    ],
+    [
+      148.4,
+      64.5
+    ],
+    [
+      160.02,
+      24
+    ],
+    [
+      163.38,
+      24
+    ],
+    [
+      163.9,
+      24.52
+    ],
+    [
+      163.9,
+      38.48
+    ],
+    [
+      163.38,
+      39
+    ],
+    [
+      160.02,
+      39
+    ],
+    [
+      159.5,
+      38.48
+    ],
+    [
+      159.5,
+      24.52
+    ],
+    [
+      157.9,
+      24
+    ],
+    [
+      159.3,
+      24
+    ],
+    [
+      159.3,
+      39
+    ],
+    [
+      157.9,
+      39
+    ],
+    [
+      160.02,
+      61
+    ],
+    [
+      163.38,
+      61
+    ],
+    [
+      163.9,
+      61.52
+    ],
+    [
+      163.9,
+      69.98
+    ],
+    [
+      163.38,
+      70.5
+    ],
+    [
+      160.02,
+      70.5
+    ],
+    [
+      159.5,
+      69.98
+    ],
+    [
+      159.5,
+      61.52
+    ],
+    [
+      157.9,
+      61
+    ],
+    [
+      159.3,
+      61
+    ],
+    [
+      159.3,
+      70.5
+    ],
+    [
+      157.9,
+      70.5
+    ],
+    [
+      169.52,
+      24
+    ],
+    [
+      172.88,
+      24
+    ],
+    [
+      173.4,
+      24.52
+    ],
+    [
+      173.4,
+      38.48
+    ],
+    [
+      172.88,
+      39
+    ],
+    [
+      169.52,
+      39
+    ],
+    [
+      169.0,
+      38.48
+    ],
+    [
+      169.0,
+      24.52
+    ],
+    [
+      167.4,
+      24
+    ],
+    [
+      168.8,
+      24
+    ],
+    [
+      168.8,
+      39
+    ],
+    [
+      167.4,
+      39
+    ],
+    [
+      169.52,
+      61
+    ],
+    [
+      172.88,
+      61
+    ],
+    [
+      173.4,
+      61.52
+    ],
+    [
+      173.4,
+      74.48
+    ],
+    [
+      172.88,
+      75.0
+    ],
+    [
+      169.52,
+      75.0
+    ],
+    [
+      169.0,
+      74.48
+    ],
+    [
+      169.0,
+      61.52
+    ],
+    [
+      167.4,
+      61
+    ],
+    [
+      168.8,
+      61
+    ],
+    [
+      168.8,
+      75.0
+    ],
+    [
+      167.4,
+      75.0
+    ],
+    [
+      156.03,
+      14.4
+    ],
+    [
+      157.97,
+      14.4
+    ],
+    [
+      158.6,
+      15.030000000000001
+    ],
+    [
+      158.6,
+      16.970000000000002
+    ],
+    [
+      157.97,
+      17.6
+    ],
+    [
+      156.03,
+      17.6
+    ],
+    [
+      155.4,
+      16.970000000000002
+    ],
+    [
+      155.4,
+      15.030000000000001
+    ],
+    [
+      176.03,
+      71.80000000000001
+    ],
+    [
+      177.97,
+      71.80000000000001
+    ],
+    [
+      178.6,
+      72.43
+    ],
+    [
+      178.6,
+      74.37
+    ],
+    [
+      177.97,
+      75.0
+    ],
+    [
+      176.03,
+      75.0
+    ],
+    [
+      175.4,
+      74.37
+    ],
+    [
+      175.4,
+      72.43
+    ],
+    [
+      155.12,
+      32
+    ],
+    [
+      158.88,
+      32
+    ],
+    [
+      160,
+      33.12
+    ],
+    [
+      160,
+      36.88
+    ],
+    [
+      158.88,
+      38
+    ],
+    [
+      155.12,
+      38
+    ],
+    [
+      154,
+      36.88
+    ],
+    [
+      154,
+      33.12
+    ],
+    [
+      155.12,
+      62
+    ],
+    [
+      158.88,
+      62
+    ],
+    [
+      160,
+      63.12
+    ],
+    [
+      160,
+      66.88
+    ],
+    [
+      158.88,
+      68
+    ],
+    [
+      155.12,
+      68
+    ],
+    [
+      154,
+      66.88
+    ],
+    [
+      154,
+      63.12
+    ]
+  ],
+  "sectors": [
+    {
+      "walls": [
+        {
+          "start_idx": 0,
+          "end_idx": 41,
+          "front": {
+            "upper": null,
+            "middle": "jade/panel_matinee_fluted.png",
+            "lower": null,
+            "facing": 0
+          },
+          "back": null
+        },
+        {
+          "start_idx": 41,
+          "end_idx": 42,
+          "front": {
+            "upper": null,
+            "middle": "jade/panel_matinee_torch_gold.png",
+            "lower": null,
+            "facing": 0
+          },
+          "back": null
+        },
+        {
+          "start_idx": 42,
+          "end_idx": 43,
+          "front": {
+            "upper": null,
+            "middle": "jade/panel_matinee_sunset.png",
+            "lower": null,
+            "facing": 0
+          },
+          "back": null
+        },
+        {
+          "start_idx": 43,
+          "end_idx": 44,
+          "front": {
+            "upper": null,
+            "middle": "jade/panel_matinee_fluted.png",
+            "lower": null,
+            "facing": 0
+          },
+          "back": null
+        },
+        {
+          "start_idx": 44,
+          "end_idx": 45,
+          "front": {
+            "upper": null,
+            "middle": "jade/panel_matinee_ticket.png",
+            "lower": null,
+            "facing": 0
+          },
+          "back": null
+        },
+        {
+          "start_idx": 45,
+          "end_idx": 46,
+          "front": {
+            "upper": null,
+            "middle": "jade/panel_matinee_fluted.png",
+            "lower": null,
+            "facing": 0
+          },
+          "back": null
+        },
+        {
+          "start_idx": 46,
+          "end_idx": 47,
+          "front": {
+            "upper": null,
+            "middle": "jade/panel_matinee_stars.png",
+            "lower": null,
+            "facing": 0
+          },
+          "back": null
+        },
+        {
+          "start_idx": 47,
+          "end_idx": 48,
+          "front": {
+            "upper": null,
+            "middle": "jade/panel_matinee_torch_gold.png",
+            "lower": null,
+            "facing": 0
+          },
+          "back": null
+        },
+        {
+          "start_idx": 48,
+          "end_idx": 1,
+          "front": {
+            "upper": null,
+            "middle": "jade/panel_matinee_fluted.png",
+            "lower": null,
+            "facing": 0
+          },
+          "back": null
+        },
+        {
+          "start_idx": 1,
+          "end_idx": 38,
+          "front": {
+            "upper": null,
+            "middle": "jade/panel_matinee_ticket.png",
+            "lower": null,
+            "facing": 0
+          },
+          "back": null
+        },
+        {
+          "start_idx": 38,
+          "end_idx": 39,
+          "front": {
+            "upper": null,
+            "middle": "jade/panel_matinee_fluted.png",
+            "lower": null,
+            "facing": 0
+          },
+          "back": null
+        },
+        {
+          "start_idx": 39,
+          "end_idx": 40,
+          "front": {
+            "upper": null,
+            "middle": "jade/panel_matinee_stars.png",
+            "lower": null,
+            "facing": 0
+          },
+          "back": null
+        },
+        {
+          "start_idx": 40,
+          "end_idx": 2,
+          "front": {
+            "upper": null,
+            "middle": "jade/panel_matinee_torch_gold.png",
+            "lower": null,
+            "facing": 0
+          },
+          "back": null
+        },
+        {
+          "start_idx": 2,
+          "end_idx": 3,
+          "front": {
+            "upper": "jade/panel_matinee_reel.png",
+            "middle": null,
+            "lower": "jade/flight_matinee.png",
+            "facing": 0
+          },
+          "back": {
+            "upper": "jade/panel_matinee_reel.png",
+            "middle": null,
+            "lower": "jade/flight_matinee.png",
+            "facing": 1
+          }
+        },
+        {
+          "start_idx": 3,
+          "end_idx": 35,
+          "front": {
+            "upper": null,
+            "middle": "jade/panel_matinee_torch_gold.png",
+            "lower": null,
+            "facing": 0
+          },
+          "back": null
+        },
+        {
+          "start_idx": 35,
+          "end_idx": 36,
+          "front": {
+            "upper": null,
+            "middle": "jade/panel_matinee_sunset.png",
+            "lower": null,
+            "facing": 0
+          },
+          "back": null
+        },
+        {
+          "start_idx": 36,
+          "end_idx": 37,
+          "front": {
+            "upper": null,
+            "middle": "jade/panel_matinee_fluted.png",
+            "lower": null,
+            "facing": 0
+          },
+          "back": null
+        },
+        {
+          "start_idx": 37,
+          "end_idx": 4,
+          "front": {
+            "upper": null,
+            "middle": "jade/panel_matinee_ticket.png",
+            "lower": null,
+            "facing": 0
+          },
+          "back": null
+        },
+        {
+          "start_idx": 4,
+          "end_idx": 27,
+          "front": {
+            "upper": null,
+            "middle": "jade/panel_matinee_fluted.png",
+            "lower": null,
+            "facing": 0
+          },
+          "back": null
+        },
+        {
+          "start_idx": 27,
+          "end_idx": 28,
+          "front": {
+            "upper": null,
+            "middle": "jade/panel_matinee_fluted.png",
+            "lower": null,
+            "facing": 0
+          },
+          "back": null
+        },
+        {
+          "start_idx": 28,
+          "end_idx": 29,
+          "front": {
+            "upper": null,
+            "middle": "jade/panel_matinee_torch_gold.png",
+            "lower": null,
+            "facing": 0
+          },
+          "back": null
+        },
+        {
+          "start_idx": 29,
+          "end_idx": 30,
+          "front": {
+            "upper": null,
+            "middle": "jade/panel_matinee_stars.png",
+            "lower": null,
+            "facing": 0
+          },
+          "back": null
+        },
+        {
+          "start_idx": 30,
+          "end_idx": 31,
+          "front": {
+            "upper": null,
+            "middle": "jade/panel_matinee_fluted.png",
+            "lower": null,
+            "facing": 0
+          },
+          "back": null
+        },
+        {
+          "start_idx": 31,
+          "end_idx": 32,
+          "front": {
+            "upper": null,
+            "middle": "jade/panel_matinee_fluted.png",
+            "lower": null,
+            "facing": 0
+          },
+          "back": null
+        },
+        {
+          "start_idx": 32,
+          "end_idx": 33,
+          "front": {
+            "upper": null,
+            "middle": "jade/panel_matinee_sunset.png",
+            "lower": null,
+            "facing": 0
+          },
+          "back": null
+        },
+        {
+          "start_idx": 33,
+          "end_idx": 34,
+          "front": {
+            "upper": null,
+            "middle": "jade/panel_matinee_torch_gold.png",
+            "lower": null,
+            "facing": 0
+          },
+          "back": null
+        },
+        {
+          "start_idx": 34,
+          "end_idx": 5,
+          "front": {
+            "upper": null,
+            "middle": "jade/panel_matinee_fluted.png",
+            "lower": null,
+            "facing": 0
+          },
+          "back": null
+        },
+        {
+          "start_idx": 5,
+          "end_idx": 19,
+          "front": {
+            "upper": null,
+            "middle": "jade/panel_matinee_fluted.png",
+            "lower": null,
+            "facing": 0
+          },
+          "back": null
+        },
+        {
+          "start_idx": 19,
+          "end_idx": 20,
+          "front": {
+            "upper": null,
+            "middle": "jade/panel_matinee_sunset.png",
+            "lower": null,
+            "facing": 0
+          },
+          "back": null
+        },
+        {
+          "start_idx": 20,
+          "end_idx": 21,
+          "front": {
+            "upper": null,
+            "middle": "jade/panel_matinee_torch_gold.png",
+            "lower": null,
+            "facing": 0
+          },
+          "back": null
+        },
+        {
+          "start_idx": 21,
+          "end_idx": 22,
+          "front": {
+            "upper": null,
+            "middle": "jade/panel_matinee_fluted.png",
+            "lower": null,
+            "facing": 0
+          },
+          "back": null
+        },
+        {
+          "start_idx": 22,
+          "end_idx": 23,
+          "front": {
+            "upper": null,
+            "middle": "jade/panel_matinee_ticket.png",
+            "lower": null,
+            "facing": 0
+          },
+          "back": null
+        },
+        {
+          "start_idx": 23,
+          "end_idx": 24,
+          "front": {
+            "upper": null,
+            "middle": "jade/panel_matinee_fluted.png",
+            "lower": null,
+            "facing": 0
+          },
+          "back": null
+        },
+        {
+          "start_idx": 24,
+          "end_idx": 25,
+          "front": {
+            "upper": null,
+            "middle": "jade/panel_matinee_torch_gold.png",
+            "lower": null,
+            "facing": 0
+          },
+          "back": null
+        },
+        {
+          "start_idx": 25,
+          "end_idx": 26,
+          "front": {
+            "upper": null,
+            "middle": "jade/panel_matinee_stars.png",
+            "lower": null,
+            "facing": 0
+          },
+          "back": null
+        },
+        {
+          "start_idx": 26,
+          "end_idx": 0,
+          "front": {
+            "upper": null,
+            "middle": "jade/panel_matinee_fluted.png",
+            "lower": null,
+            "facing": 0
+          },
+          "back": null
+        }
+      ],
+      "obstacles": [
+        {
+          "id": 0,
+          "edges": [
+            {
+              "start_idx": 6,
+              "end_idx": 7,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_box.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 7,
+              "end_idx": 8,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_box.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 8,
+              "end_idx": 9,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_box.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 9,
+              "end_idx": 6,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_box.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            }
+          ],
+          "bottom": 0.0,
+          "top": 8.0,
+          "side_texture": "jade/matinee_box.png",
+          "top_texture": "jade/matinee_rib.png",
+          "bottom_texture": "jade/matinee_rib.png"
+        },
+        {
+          "id": 1,
+          "edges": [
+            {
+              "start_idx": 10,
+              "end_idx": 11,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 11,
+              "end_idx": 12,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 12,
+              "end_idx": 13,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 13,
+              "end_idx": 10,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            }
+          ],
+          "bottom": 5.0,
+          "top": 7.0,
+          "side_texture": "jade/matinee_beam.png",
+          "top_texture": "jade/matinee_vault.png",
+          "bottom_texture": "jade/matinee_sun_gold.png"
+        },
+        {
+          "id": 2,
+          "edges": [
+            {
+              "start_idx": 49,
+              "end_idx": 50,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_sconce_gold.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 50,
+              "end_idx": 51,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_sconce_gold.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 51,
+              "end_idx": 52,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_sconce_gold.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 52,
+              "end_idx": 53,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_sconce_gold.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 53,
+              "end_idx": 54,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_sconce_gold.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 54,
+              "end_idx": 55,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_sconce_gold.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 55,
+              "end_idx": 56,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_sconce_gold.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 56,
+              "end_idx": 49,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_sconce_gold.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            }
+          ],
+          "bottom": 3.7,
+          "top": 19.4,
+          "side_texture": "jade/matinee_sconce_gold.png",
+          "top_texture": "jade/matinee_rib.png",
+          "bottom_texture": "jade/matinee_rib.png"
+        },
+        {
+          "id": 3,
+          "edges": [
+            {
+              "start_idx": 57,
+              "end_idx": 58,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_rib.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 58,
+              "end_idx": 59,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_rib.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 59,
+              "end_idx": 60,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_rib.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 60,
+              "end_idx": 61,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_rib.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 61,
+              "end_idx": 62,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_rib.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 62,
+              "end_idx": 63,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_rib.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 63,
+              "end_idx": 64,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_rib.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 64,
+              "end_idx": 57,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_rib.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            }
+          ],
+          "bottom": 16.6,
+          "top": 19.8,
+          "side_texture": "jade/matinee_rib.png",
+          "top_texture": "jade/matinee_beam.png",
+          "bottom_texture": "jade/matinee_sconce_gold.png"
+        },
+        {
+          "id": 4,
+          "edges": [
+            {
+              "start_idx": 65,
+              "end_idx": 66,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_sconce_gold.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 66,
+              "end_idx": 67,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_sconce_gold.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 67,
+              "end_idx": 68,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_sconce_gold.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 68,
+              "end_idx": 69,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_sconce_gold.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 69,
+              "end_idx": 70,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_sconce_gold.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 70,
+              "end_idx": 71,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_sconce_gold.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 71,
+              "end_idx": 72,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_sconce_gold.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 72,
+              "end_idx": 65,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_sconce_gold.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            }
+          ],
+          "bottom": 3.7,
+          "top": 19.4,
+          "side_texture": "jade/matinee_sconce_gold.png",
+          "top_texture": "jade/matinee_rib.png",
+          "bottom_texture": "jade/matinee_rib.png"
+        },
+        {
+          "id": 5,
+          "edges": [
+            {
+              "start_idx": 73,
+              "end_idx": 74,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_rib.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 74,
+              "end_idx": 75,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_rib.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 75,
+              "end_idx": 76,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_rib.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 76,
+              "end_idx": 77,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_rib.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 77,
+              "end_idx": 78,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_rib.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 78,
+              "end_idx": 79,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_rib.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 79,
+              "end_idx": 80,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_rib.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 80,
+              "end_idx": 73,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_rib.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            }
+          ],
+          "bottom": 16.6,
+          "top": 19.8,
+          "side_texture": "jade/matinee_rib.png",
+          "top_texture": "jade/matinee_beam.png",
+          "bottom_texture": "jade/matinee_sconce_gold.png"
+        },
+        {
+          "id": 6,
+          "edges": [
+            {
+              "start_idx": 81,
+              "end_idx": 82,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 82,
+              "end_idx": 83,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 83,
+              "end_idx": 84,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 84,
+              "end_idx": 85,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 85,
+              "end_idx": 86,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 86,
+              "end_idx": 87,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 87,
+              "end_idx": 88,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 88,
+              "end_idx": 81,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            }
+          ],
+          "bottom": 15.6,
+          "top": 19.82,
+          "side_texture": "jade/matinee_beam.png",
+          "top_texture": "jade/matinee_beam.png",
+          "bottom_texture": "jade/matinee_sconce_gold.png"
+        },
+        {
+          "id": 7,
+          "edges": [
+            {
+              "start_idx": 89,
+              "end_idx": 90,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 90,
+              "end_idx": 91,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 91,
+              "end_idx": 92,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 92,
+              "end_idx": 93,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 93,
+              "end_idx": 94,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 94,
+              "end_idx": 95,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 95,
+              "end_idx": 96,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 96,
+              "end_idx": 89,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            }
+          ],
+          "bottom": 15.8,
+          "top": 20,
+          "side_texture": "jade/matinee_beam.png",
+          "top_texture": "jade/matinee_beam.png",
+          "bottom_texture": "jade/matinee_sun_gold.png"
+        },
+        {
+          "id": 8,
+          "edges": [
+            {
+              "start_idx": 97,
+              "end_idx": 98,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 98,
+              "end_idx": 99,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 99,
+              "end_idx": 100,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 100,
+              "end_idx": 101,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 101,
+              "end_idx": 102,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 102,
+              "end_idx": 103,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 103,
+              "end_idx": 104,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 104,
+              "end_idx": 97,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            }
+          ],
+          "bottom": 15.8,
+          "top": 20,
+          "side_texture": "jade/matinee_beam.png",
+          "top_texture": "jade/matinee_beam.png",
+          "bottom_texture": "jade/matinee_sun_gold.png"
+        },
+        {
+          "id": 9,
+          "edges": [
+            {
+              "start_idx": 105,
+              "end_idx": 106,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 106,
+              "end_idx": 107,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 107,
+              "end_idx": 108,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 108,
+              "end_idx": 109,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 109,
+              "end_idx": 110,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 110,
+              "end_idx": 111,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 111,
+              "end_idx": 112,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 112,
+              "end_idx": 105,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            }
+          ],
+          "bottom": 15.8,
+          "top": 20,
+          "side_texture": "jade/matinee_beam.png",
+          "top_texture": "jade/matinee_beam.png",
+          "bottom_texture": "jade/matinee_sun_gold.png"
+        },
+        {
+          "id": 10,
+          "edges": [
+            {
+              "start_idx": 113,
+              "end_idx": 114,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 114,
+              "end_idx": 115,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 115,
+              "end_idx": 116,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 116,
+              "end_idx": 117,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 117,
+              "end_idx": 118,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 118,
+              "end_idx": 119,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 119,
+              "end_idx": 120,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 120,
+              "end_idx": 113,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            }
+          ],
+          "bottom": 15.8,
+          "top": 20,
+          "side_texture": "jade/matinee_beam.png",
+          "top_texture": "jade/matinee_beam.png",
+          "bottom_texture": "jade/matinee_sun_gold.png"
+        },
+        {
+          "id": 11,
+          "edges": [
+            {
+              "start_idx": 121,
+              "end_idx": 122,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 122,
+              "end_idx": 123,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 123,
+              "end_idx": 124,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 124,
+              "end_idx": 125,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 125,
+              "end_idx": 126,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 126,
+              "end_idx": 127,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 127,
+              "end_idx": 128,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 128,
+              "end_idx": 121,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            }
+          ],
+          "bottom": 15.8,
+          "top": 20,
+          "side_texture": "jade/matinee_beam.png",
+          "top_texture": "jade/matinee_beam.png",
+          "bottom_texture": "jade/matinee_sun_gold.png"
+        },
+        {
+          "id": 12,
+          "edges": [
+            {
+              "start_idx": 129,
+              "end_idx": 130,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 130,
+              "end_idx": 131,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 131,
+              "end_idx": 132,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 132,
+              "end_idx": 133,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 133,
+              "end_idx": 134,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 134,
+              "end_idx": 135,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 135,
+              "end_idx": 136,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 136,
+              "end_idx": 129,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            }
+          ],
+          "bottom": 15.8,
+          "top": 20,
+          "side_texture": "jade/matinee_beam.png",
+          "top_texture": "jade/matinee_beam.png",
+          "bottom_texture": "jade/matinee_sun_gold.png"
+        },
+        {
+          "id": 13,
+          "edges": [
+            {
+              "start_idx": 137,
+              "end_idx": 138,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_rib.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 138,
+              "end_idx": 139,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_rib.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 139,
+              "end_idx": 140,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_rib.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 140,
+              "end_idx": 137,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_rib.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            }
+          ],
+          "bottom": 7.1,
+          "top": 14.9,
+          "side_texture": "jade/matinee_rib.png",
+          "top_texture": "jade/matinee_rib.png",
+          "bottom_texture": "jade/matinee_rib.png"
+        },
+        {
+          "id": 14,
+          "edges": [
+            {
+              "start_idx": 141,
+              "end_idx": 142,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_rib.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 142,
+              "end_idx": 143,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_rib.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 143,
+              "end_idx": 144,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_rib.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 144,
+              "end_idx": 141,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_rib.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            }
+          ],
+          "bottom": 7.1,
+          "top": 14.9,
+          "side_texture": "jade/matinee_rib.png",
+          "top_texture": "jade/matinee_rib.png",
+          "bottom_texture": "jade/matinee_rib.png"
+        },
+        {
+          "id": 15,
+          "edges": [
+            {
+              "start_idx": 145,
+              "end_idx": 146,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_rib.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 146,
+              "end_idx": 147,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_rib.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 147,
+              "end_idx": 148,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_rib.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 148,
+              "end_idx": 145,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_rib.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            }
+          ],
+          "bottom": 7.1,
+          "top": 14.9,
+          "side_texture": "jade/matinee_rib.png",
+          "top_texture": "jade/matinee_rib.png",
+          "bottom_texture": "jade/matinee_rib.png"
+        },
+        {
+          "id": 16,
+          "edges": [
+            {
+              "start_idx": 149,
+              "end_idx": 150,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_rib.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 150,
+              "end_idx": 151,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_rib.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 151,
+              "end_idx": 152,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_rib.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 152,
+              "end_idx": 149,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_rib.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            }
+          ],
+          "bottom": 7.1,
+          "top": 14.9,
+          "side_texture": "jade/matinee_rib.png",
+          "top_texture": "jade/matinee_rib.png",
+          "bottom_texture": "jade/matinee_rib.png"
+        },
+        {
+          "id": 17,
+          "edges": [
+            {
+              "start_idx": 153,
+              "end_idx": 154,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_sconce_gold.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 154,
+              "end_idx": 155,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_sconce_gold.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 155,
+              "end_idx": 156,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_sconce_gold.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 156,
+              "end_idx": 157,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_sconce_gold.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 157,
+              "end_idx": 158,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_sconce_gold.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 158,
+              "end_idx": 159,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_sconce_gold.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 159,
+              "end_idx": 160,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_sconce_gold.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 160,
+              "end_idx": 153,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_sconce_gold.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            }
+          ],
+          "bottom": 4.4,
+          "top": 15.7,
+          "side_texture": "jade/matinee_sconce_gold.png",
+          "top_texture": "jade/matinee_beam.png",
+          "bottom_texture": "jade/matinee_beam.png"
+        },
+        {
+          "id": 18,
+          "edges": [
+            {
+              "start_idx": 161,
+              "end_idx": 162,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_sconce_gold.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 162,
+              "end_idx": 163,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_sconce_gold.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 163,
+              "end_idx": 164,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_sconce_gold.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 164,
+              "end_idx": 165,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_sconce_gold.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 165,
+              "end_idx": 166,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_sconce_gold.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 166,
+              "end_idx": 167,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_sconce_gold.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 167,
+              "end_idx": 168,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_sconce_gold.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 168,
+              "end_idx": 161,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_sconce_gold.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            }
+          ],
+          "bottom": 4.4,
+          "top": 15.7,
+          "side_texture": "jade/matinee_sconce_gold.png",
+          "top_texture": "jade/matinee_beam.png",
+          "bottom_texture": "jade/matinee_beam.png"
+        },
+        {
+          "id": 19,
+          "edges": [
+            {
+              "start_idx": 169,
+              "end_idx": 170,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_sconce_gold.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 170,
+              "end_idx": 171,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_sconce_gold.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 171,
+              "end_idx": 172,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_sconce_gold.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 172,
+              "end_idx": 173,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_sconce_gold.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 173,
+              "end_idx": 174,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_sconce_gold.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 174,
+              "end_idx": 175,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_sconce_gold.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 175,
+              "end_idx": 176,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_sconce_gold.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 176,
+              "end_idx": 169,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_sconce_gold.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            }
+          ],
+          "bottom": 4.4,
+          "top": 15.7,
+          "side_texture": "jade/matinee_sconce_gold.png",
+          "top_texture": "jade/matinee_beam.png",
+          "bottom_texture": "jade/matinee_beam.png"
+        },
+        {
+          "id": 20,
+          "edges": [
+            {
+              "start_idx": 177,
+              "end_idx": 178,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_sconce_gold.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 178,
+              "end_idx": 179,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_sconce_gold.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 179,
+              "end_idx": 180,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_sconce_gold.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 180,
+              "end_idx": 181,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_sconce_gold.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 181,
+              "end_idx": 182,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_sconce_gold.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 182,
+              "end_idx": 183,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_sconce_gold.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 183,
+              "end_idx": 184,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_sconce_gold.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 184,
+              "end_idx": 177,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_sconce_gold.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            }
+          ],
+          "bottom": 4.4,
+          "top": 15.7,
+          "side_texture": "jade/matinee_sconce_gold.png",
+          "top_texture": "jade/matinee_beam.png",
+          "bottom_texture": "jade/matinee_beam.png"
+        },
+        {
+          "id": 21,
+          "edges": [
+            {
+              "start_idx": 185,
+              "end_idx": 186,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_sconce_gold.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 186,
+              "end_idx": 187,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_sconce_gold.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 187,
+              "end_idx": 188,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_sconce_gold.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 188,
+              "end_idx": 189,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_sconce_gold.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 189,
+              "end_idx": 190,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_sconce_gold.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 190,
+              "end_idx": 191,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_sconce_gold.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 191,
+              "end_idx": 192,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_sconce_gold.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 192,
+              "end_idx": 185,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_sconce_gold.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            }
+          ],
+          "bottom": 4.4,
+          "top": 15.7,
+          "side_texture": "jade/matinee_sconce_gold.png",
+          "top_texture": "jade/matinee_beam.png",
+          "bottom_texture": "jade/matinee_beam.png"
+        },
+        {
+          "id": 22,
+          "edges": [
+            {
+              "start_idx": 193,
+              "end_idx": 194,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_sconce_gold.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 194,
+              "end_idx": 195,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_sconce_gold.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 195,
+              "end_idx": 196,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_sconce_gold.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 196,
+              "end_idx": 197,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_sconce_gold.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 197,
+              "end_idx": 198,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_sconce_gold.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 198,
+              "end_idx": 199,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_sconce_gold.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 199,
+              "end_idx": 200,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_sconce_gold.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 200,
+              "end_idx": 193,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_sconce_gold.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            }
+          ],
+          "bottom": 4.4,
+          "top": 15.7,
+          "side_texture": "jade/matinee_sconce_gold.png",
+          "top_texture": "jade/matinee_beam.png",
+          "bottom_texture": "jade/matinee_beam.png"
+        }
+      ],
+      "floor_height": 0.0,
+      "ceiling_height": 20.0,
+      "floor_texture": "jade/matinee_slate.png",
+      "ceiling_texture": "jade/matinee_vault.png",
+      "id": 0
+    },
+    {
+      "walls": [
+        {
+          "start_idx": 2,
+          "end_idx": 204,
+          "front": {
+            "upper": null,
+            "middle": "jade/panel_matinee_sunset.png",
+            "lower": null,
+            "facing": 1
+          },
+          "back": null
+        },
+        {
+          "start_idx": 204,
+          "end_idx": 205,
+          "front": {
+            "upper": null,
+            "middle": "jade/panel_matinee_torch_gold.png",
+            "lower": null,
+            "facing": 1
+          },
+          "back": null
+        },
+        {
+          "start_idx": 205,
+          "end_idx": 206,
+          "front": {
+            "upper": null,
+            "middle": "jade/panel_matinee_fluted.png",
+            "lower": null,
+            "facing": 1
+          },
+          "back": null
+        },
+        {
+          "start_idx": 206,
+          "end_idx": 14,
+          "front": {
+            "upper": null,
+            "middle": "jade/panel_matinee_stars.png",
+            "lower": null,
+            "facing": 1
+          },
+          "back": null
+        },
+        {
+          "start_idx": 14,
+          "end_idx": 15,
+          "front": {
+            "upper": "jade/panel_matinee_reel.png",
+            "middle": null,
+            "lower": "jade/flight_matinee.png",
+            "facing": 1
+          },
+          "back": {
+            "upper": "jade/panel_matinee_reel.png",
+            "middle": null,
+            "lower": "jade/flight_matinee.png",
+            "facing": 2
+          }
+        },
+        {
+          "start_idx": 15,
+          "end_idx": 201,
+          "front": {
+            "upper": null,
+            "middle": "jade/panel_matinee_stars.png",
+            "lower": null,
+            "facing": 1
+          },
+          "back": null
+        },
+        {
+          "start_idx": 201,
+          "end_idx": 202,
+          "front": {
+            "upper": null,
+            "middle": "jade/panel_matinee_fluted.png",
+            "lower": null,
+            "facing": 1
+          },
+          "back": null
+        },
+        {
+          "start_idx": 202,
+          "end_idx": 203,
+          "front": {
+            "upper": null,
+            "middle": "jade/panel_matinee_torch_gold.png",
+            "lower": null,
+            "facing": 1
+          },
+          "back": null
+        },
+        {
+          "start_idx": 203,
+          "end_idx": 3,
+          "front": {
+            "upper": null,
+            "middle": "jade/panel_matinee_sunset.png",
+            "lower": null,
+            "facing": 1
+          },
+          "back": null
+        },
+        {
+          "start_idx": 3,
+          "end_idx": 2,
+          "front": {
+            "upper": "jade/panel_matinee_reel.png",
+            "middle": null,
+            "lower": "jade/flight_matinee.png",
+            "facing": 1
+          },
+          "back": {
+            "upper": "jade/panel_matinee_reel.png",
+            "middle": null,
+            "lower": "jade/flight_matinee.png",
+            "facing": 0
+          }
+        }
+      ],
+      "obstacles": [
+        {
+          "id": 0,
+          "edges": [
+            {
+              "start_idx": 207,
+              "end_idx": 208,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 1
+              },
+              "back": null
+            },
+            {
+              "start_idx": 208,
+              "end_idx": 209,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 1
+              },
+              "back": null
+            },
+            {
+              "start_idx": 209,
+              "end_idx": 210,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 1
+              },
+              "back": null
+            },
+            {
+              "start_idx": 210,
+              "end_idx": 211,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 1
+              },
+              "back": null
+            },
+            {
+              "start_idx": 211,
+              "end_idx": 212,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 1
+              },
+              "back": null
+            },
+            {
+              "start_idx": 212,
+              "end_idx": 213,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 1
+              },
+              "back": null
+            },
+            {
+              "start_idx": 213,
+              "end_idx": 214,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 1
+              },
+              "back": null
+            },
+            {
+              "start_idx": 214,
+              "end_idx": 207,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 1
+              },
+              "back": null
+            }
+          ],
+          "bottom": 18.6,
+          "top": 20,
+          "side_texture": "jade/matinee_beam.png",
+          "top_texture": "jade/matinee_beam.png",
+          "bottom_texture": "jade/matinee_sconce_gold.png"
+        },
+        {
+          "id": 1,
+          "edges": [
+            {
+              "start_idx": 215,
+              "end_idx": 216,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 1
+              },
+              "back": null
+            },
+            {
+              "start_idx": 216,
+              "end_idx": 217,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 1
+              },
+              "back": null
+            },
+            {
+              "start_idx": 217,
+              "end_idx": 218,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 1
+              },
+              "back": null
+            },
+            {
+              "start_idx": 218,
+              "end_idx": 219,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 1
+              },
+              "back": null
+            },
+            {
+              "start_idx": 219,
+              "end_idx": 220,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 1
+              },
+              "back": null
+            },
+            {
+              "start_idx": 220,
+              "end_idx": 221,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 1
+              },
+              "back": null
+            },
+            {
+              "start_idx": 221,
+              "end_idx": 222,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 1
+              },
+              "back": null
+            },
+            {
+              "start_idx": 222,
+              "end_idx": 215,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 1
+              },
+              "back": null
+            }
+          ],
+          "bottom": 18.6,
+          "top": 20,
+          "side_texture": "jade/matinee_beam.png",
+          "top_texture": "jade/matinee_beam.png",
+          "bottom_texture": "jade/matinee_sconce_gold.png"
+        },
+        {
+          "id": 2,
+          "edges": [
+            {
+              "start_idx": 223,
+              "end_idx": 224,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 1
+              },
+              "back": null
+            },
+            {
+              "start_idx": 224,
+              "end_idx": 225,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 1
+              },
+              "back": null
+            },
+            {
+              "start_idx": 225,
+              "end_idx": 226,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 1
+              },
+              "back": null
+            },
+            {
+              "start_idx": 226,
+              "end_idx": 227,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 1
+              },
+              "back": null
+            },
+            {
+              "start_idx": 227,
+              "end_idx": 228,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 1
+              },
+              "back": null
+            },
+            {
+              "start_idx": 228,
+              "end_idx": 229,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 1
+              },
+              "back": null
+            },
+            {
+              "start_idx": 229,
+              "end_idx": 230,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 1
+              },
+              "back": null
+            },
+            {
+              "start_idx": 230,
+              "end_idx": 223,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 1
+              },
+              "back": null
+            }
+          ],
+          "bottom": 18.6,
+          "top": 20,
+          "side_texture": "jade/matinee_beam.png",
+          "top_texture": "jade/matinee_beam.png",
+          "bottom_texture": "jade/matinee_sconce_gold.png"
+        }
+      ],
+      "floor_height": 10.0,
+      "ceiling_height": 20.0,
+      "floor_texture": "jade/matinee_carpet.png",
+      "ceiling_texture": "jade/matinee_vault.png",
+      "id": 1
+    },
+    {
+      "walls": [
+        {
+          "start_idx": 16,
+          "end_idx": 236,
+          "front": {
+            "upper": null,
+            "middle": "jade/panel_matinee_torch_gold.png",
+            "lower": null,
+            "facing": 2
+          },
+          "back": null
+        },
+        {
+          "start_idx": 236,
+          "end_idx": 237,
+          "front": {
+            "upper": null,
+            "middle": "jade/matinee_velvet.png",
+            "lower": null,
+            "facing": 2
+          },
+          "back": null
+        },
+        {
+          "start_idx": 237,
+          "end_idx": 238,
+          "front": {
+            "upper": null,
+            "middle": "jade/matinee_velvet.png",
+            "lower": null,
+            "facing": 2
+          },
+          "back": null
+        },
+        {
+          "start_idx": 238,
+          "end_idx": 17,
+          "front": {
+            "upper": null,
+            "middle": "jade/matinee_velvet.png",
+            "lower": null,
+            "facing": 2
+          },
+          "back": null
+        },
+        {
+          "start_idx": 17,
+          "end_idx": 18,
+          "front": {
+            "upper": null,
+            "middle": "jade/panel_matinee_city_gold.png",
+            "lower": null,
+            "facing": 2
+          },
+          "back": null
+        },
+        {
+          "start_idx": 18,
+          "end_idx": 233,
+          "front": {
+            "upper": null,
+            "middle": "jade/matinee_velvet.png",
+            "lower": null,
+            "facing": 2
+          },
+          "back": null
+        },
+        {
+          "start_idx": 233,
+          "end_idx": 234,
+          "front": {
+            "upper": null,
+            "middle": "jade/matinee_velvet.png",
+            "lower": null,
+            "facing": 2
+          },
+          "back": null
+        },
+        {
+          "start_idx": 234,
+          "end_idx": 235,
+          "front": {
+            "upper": null,
+            "middle": "jade/matinee_velvet.png",
+            "lower": null,
+            "facing": 2
+          },
+          "back": null
+        },
+        {
+          "start_idx": 235,
+          "end_idx": 15,
+          "front": {
+            "upper": null,
+            "middle": "jade/panel_matinee_torch_gold.png",
+            "lower": null,
+            "facing": 2
+          },
+          "back": null
+        },
+        {
+          "start_idx": 15,
+          "end_idx": 14,
+          "front": {
+            "upper": "jade/panel_matinee_reel.png",
+            "middle": null,
+            "lower": "jade/flight_matinee.png",
+            "facing": 2
+          },
+          "back": {
+            "upper": "jade/panel_matinee_reel.png",
+            "middle": null,
+            "lower": "jade/flight_matinee.png",
+            "facing": 1
+          }
+        },
+        {
+          "start_idx": 14,
+          "end_idx": 231,
+          "front": {
+            "upper": null,
+            "middle": "jade/panel_matinee_fluted.png",
+            "lower": null,
+            "facing": 2
+          },
+          "back": null
+        },
+        {
+          "start_idx": 231,
+          "end_idx": 232,
+          "front": {
+            "upper": null,
+            "middle": "jade/panel_matinee_stars.png",
+            "lower": null,
+            "facing": 2
+          },
+          "back": null
+        },
+        {
+          "start_idx": 232,
+          "end_idx": 16,
+          "front": {
+            "upper": null,
+            "middle": "jade/panel_matinee_torch_gold.png",
+            "lower": null,
+            "facing": 2
+          },
+          "back": null
+        }
+      ],
+      "obstacles": [
+        {
+          "id": 0,
+          "edges": [
+            {
+              "start_idx": 239,
+              "end_idx": 240,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_seat.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 240,
+              "end_idx": 241,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_seat.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 241,
+              "end_idx": 242,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_seat.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 242,
+              "end_idx": 243,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_seat.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 243,
+              "end_idx": 244,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_seat.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 244,
+              "end_idx": 245,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_seat.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 245,
+              "end_idx": 246,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_seat.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 246,
+              "end_idx": 239,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_seat.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            }
+          ],
+          "bottom": 0,
+          "top": 2.4,
+          "side_texture": "jade/matinee_seat.png",
+          "top_texture": "jade/matinee_seat.png",
+          "bottom_texture": "jade/matinee_seat.png"
+        },
+        {
+          "id": 1,
+          "edges": [
+            {
+              "start_idx": 247,
+              "end_idx": 248,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_seat.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 248,
+              "end_idx": 249,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_seat.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 249,
+              "end_idx": 250,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_seat.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 250,
+              "end_idx": 247,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_seat.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            }
+          ],
+          "bottom": 0,
+          "top": 4.0,
+          "side_texture": "jade/matinee_seat.png",
+          "top_texture": "jade/matinee_beam.png",
+          "bottom_texture": "jade/matinee_beam.png"
+        },
+        {
+          "id": 2,
+          "edges": [
+            {
+              "start_idx": 251,
+              "end_idx": 252,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_seat.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 252,
+              "end_idx": 253,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_seat.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 253,
+              "end_idx": 254,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_seat.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 254,
+              "end_idx": 255,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_seat.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 255,
+              "end_idx": 256,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_seat.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 256,
+              "end_idx": 257,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_seat.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 257,
+              "end_idx": 258,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_seat.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 258,
+              "end_idx": 251,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_seat.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            }
+          ],
+          "bottom": 0,
+          "top": 2.4,
+          "side_texture": "jade/matinee_seat.png",
+          "top_texture": "jade/matinee_seat.png",
+          "bottom_texture": "jade/matinee_seat.png"
+        },
+        {
+          "id": 3,
+          "edges": [
+            {
+              "start_idx": 259,
+              "end_idx": 260,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_seat.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 260,
+              "end_idx": 261,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_seat.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 261,
+              "end_idx": 262,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_seat.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 262,
+              "end_idx": 259,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_seat.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            }
+          ],
+          "bottom": 0,
+          "top": 4.0,
+          "side_texture": "jade/matinee_seat.png",
+          "top_texture": "jade/matinee_beam.png",
+          "bottom_texture": "jade/matinee_beam.png"
+        },
+        {
+          "id": 4,
+          "edges": [
+            {
+              "start_idx": 263,
+              "end_idx": 264,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_seat.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 264,
+              "end_idx": 265,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_seat.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 265,
+              "end_idx": 266,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_seat.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 266,
+              "end_idx": 267,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_seat.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 267,
+              "end_idx": 268,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_seat.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 268,
+              "end_idx": 269,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_seat.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 269,
+              "end_idx": 270,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_seat.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 270,
+              "end_idx": 263,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_seat.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            }
+          ],
+          "bottom": 0,
+          "top": 2.4,
+          "side_texture": "jade/matinee_seat.png",
+          "top_texture": "jade/matinee_seat.png",
+          "bottom_texture": "jade/matinee_seat.png"
+        },
+        {
+          "id": 5,
+          "edges": [
+            {
+              "start_idx": 271,
+              "end_idx": 272,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_seat.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 272,
+              "end_idx": 273,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_seat.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 273,
+              "end_idx": 274,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_seat.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 274,
+              "end_idx": 271,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_seat.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            }
+          ],
+          "bottom": 0,
+          "top": 4.0,
+          "side_texture": "jade/matinee_seat.png",
+          "top_texture": "jade/matinee_beam.png",
+          "bottom_texture": "jade/matinee_beam.png"
+        },
+        {
+          "id": 6,
+          "edges": [
+            {
+              "start_idx": 275,
+              "end_idx": 276,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_seat.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 276,
+              "end_idx": 277,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_seat.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 277,
+              "end_idx": 278,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_seat.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 278,
+              "end_idx": 279,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_seat.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 279,
+              "end_idx": 280,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_seat.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 280,
+              "end_idx": 281,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_seat.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 281,
+              "end_idx": 282,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_seat.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 282,
+              "end_idx": 275,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_seat.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            }
+          ],
+          "bottom": 0,
+          "top": 2.4,
+          "side_texture": "jade/matinee_seat.png",
+          "top_texture": "jade/matinee_seat.png",
+          "bottom_texture": "jade/matinee_seat.png"
+        },
+        {
+          "id": 7,
+          "edges": [
+            {
+              "start_idx": 283,
+              "end_idx": 284,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_seat.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 284,
+              "end_idx": 285,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_seat.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 285,
+              "end_idx": 286,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_seat.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 286,
+              "end_idx": 283,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_seat.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            }
+          ],
+          "bottom": 0,
+          "top": 4.0,
+          "side_texture": "jade/matinee_seat.png",
+          "top_texture": "jade/matinee_beam.png",
+          "bottom_texture": "jade/matinee_beam.png"
+        },
+        {
+          "id": 8,
+          "edges": [
+            {
+              "start_idx": 287,
+              "end_idx": 288,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_seat.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 288,
+              "end_idx": 289,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_seat.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 289,
+              "end_idx": 290,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_seat.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 290,
+              "end_idx": 291,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_seat.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 291,
+              "end_idx": 292,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_seat.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 292,
+              "end_idx": 293,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_seat.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 293,
+              "end_idx": 294,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_seat.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 294,
+              "end_idx": 287,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_seat.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            }
+          ],
+          "bottom": 0,
+          "top": 2.4,
+          "side_texture": "jade/matinee_seat.png",
+          "top_texture": "jade/matinee_seat.png",
+          "bottom_texture": "jade/matinee_seat.png"
+        },
+        {
+          "id": 9,
+          "edges": [
+            {
+              "start_idx": 295,
+              "end_idx": 296,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_seat.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 296,
+              "end_idx": 297,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_seat.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 297,
+              "end_idx": 298,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_seat.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 298,
+              "end_idx": 295,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_seat.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            }
+          ],
+          "bottom": 0,
+          "top": 4.0,
+          "side_texture": "jade/matinee_seat.png",
+          "top_texture": "jade/matinee_beam.png",
+          "bottom_texture": "jade/matinee_beam.png"
+        },
+        {
+          "id": 10,
+          "edges": [
+            {
+              "start_idx": 299,
+              "end_idx": 300,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_seat.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 300,
+              "end_idx": 301,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_seat.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 301,
+              "end_idx": 302,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_seat.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 302,
+              "end_idx": 303,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_seat.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 303,
+              "end_idx": 304,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_seat.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 304,
+              "end_idx": 305,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_seat.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 305,
+              "end_idx": 306,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_seat.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 306,
+              "end_idx": 299,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_seat.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            }
+          ],
+          "bottom": 0,
+          "top": 2.4,
+          "side_texture": "jade/matinee_seat.png",
+          "top_texture": "jade/matinee_seat.png",
+          "bottom_texture": "jade/matinee_seat.png"
+        },
+        {
+          "id": 11,
+          "edges": [
+            {
+              "start_idx": 307,
+              "end_idx": 308,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_seat.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 308,
+              "end_idx": 309,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_seat.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 309,
+              "end_idx": 310,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_seat.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 310,
+              "end_idx": 307,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_seat.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            }
+          ],
+          "bottom": 0,
+          "top": 4.0,
+          "side_texture": "jade/matinee_seat.png",
+          "top_texture": "jade/matinee_beam.png",
+          "bottom_texture": "jade/matinee_beam.png"
+        },
+        {
+          "id": 12,
+          "edges": [
+            {
+              "start_idx": 311,
+              "end_idx": 312,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_sconce_gold.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 312,
+              "end_idx": 313,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_sconce_gold.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 313,
+              "end_idx": 314,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_sconce_gold.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 314,
+              "end_idx": 315,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_sconce_gold.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 315,
+              "end_idx": 316,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_sconce_gold.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 316,
+              "end_idx": 317,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_sconce_gold.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 317,
+              "end_idx": 318,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_sconce_gold.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 318,
+              "end_idx": 311,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_sconce_gold.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            }
+          ],
+          "bottom": 0,
+          "top": 14,
+          "side_texture": "jade/matinee_sconce_gold.png",
+          "top_texture": "jade/matinee_beam.png",
+          "bottom_texture": "jade/matinee_beam.png"
+        },
+        {
+          "id": 13,
+          "edges": [
+            {
+              "start_idx": 319,
+              "end_idx": 320,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_sconce_gold.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 320,
+              "end_idx": 321,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_sconce_gold.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 321,
+              "end_idx": 322,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_sconce_gold.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 322,
+              "end_idx": 323,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_sconce_gold.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 323,
+              "end_idx": 324,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_sconce_gold.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 324,
+              "end_idx": 325,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_sconce_gold.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 325,
+              "end_idx": 326,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_sconce_gold.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 326,
+              "end_idx": 319,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_sconce_gold.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            }
+          ],
+          "bottom": 0,
+          "top": 14,
+          "side_texture": "jade/matinee_sconce_gold.png",
+          "top_texture": "jade/matinee_beam.png",
+          "bottom_texture": "jade/matinee_beam.png"
+        },
+        {
+          "id": 14,
+          "edges": [
+            {
+              "start_idx": 327,
+              "end_idx": 328,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 328,
+              "end_idx": 329,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 329,
+              "end_idx": 330,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 330,
+              "end_idx": 331,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 331,
+              "end_idx": 332,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 332,
+              "end_idx": 333,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 333,
+              "end_idx": 334,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 334,
+              "end_idx": 327,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            }
+          ],
+          "bottom": 15,
+          "top": 20,
+          "side_texture": "jade/matinee_beam.png",
+          "top_texture": "jade/matinee_beam.png",
+          "bottom_texture": "jade/matinee_sun_gold.png"
+        },
+        {
+          "id": 15,
+          "edges": [
+            {
+              "start_idx": 335,
+              "end_idx": 336,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 336,
+              "end_idx": 337,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 337,
+              "end_idx": 338,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 338,
+              "end_idx": 339,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 339,
+              "end_idx": 340,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 340,
+              "end_idx": 341,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 341,
+              "end_idx": 342,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            },
+            {
+              "start_idx": 342,
+              "end_idx": 335,
+              "front": {
+                "upper": null,
+                "middle": "jade/matinee_beam.png",
+                "lower": null,
+                "facing": 2
+              },
+              "back": null
+            }
+          ],
+          "bottom": 15,
+          "top": 20,
+          "side_texture": "jade/matinee_beam.png",
+          "top_texture": "jade/matinee_beam.png",
+          "bottom_texture": "jade/matinee_sun_gold.png"
+        }
+      ],
+      "floor_height": 0.0,
+      "ceiling_height": 20.0,
+      "floor_texture": "jade/matinee_stage.png",
+      "ceiling_texture": "jade/matinee_vault.png",
+      "id": 2
+    }
+  ]
+}
