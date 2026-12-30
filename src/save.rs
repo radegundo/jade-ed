@@ -29,7 +29,7 @@ use crate::picking::{
     visuals::Selected,
 };
 use crate::tools::{ObstacleStamp, SectorDraft, Selection, ToolState, WallDraft};
-use history::History;
+pub(crate) use history::History;
 pub struct SavePlugin;
 
 impl Plugin for SavePlugin {
@@ -192,6 +192,19 @@ fn to_save(map: &Map, server: &AssetServer) -> SaveMap {
             })
             .collect(),
     }
+}
+
+/// The encounter workspace imports the same validated wire format as the sector editor.
+pub(crate) fn checked_geometry(mut save: SaveMap) -> Result<SaveMap, String> {
+    if save.version > SAVE_VERSION {
+        return Err(format!("Unsupported geometry version {}", save.version));
+    }
+    save.compact_ids()?;
+    save.validate()?;
+    Ok(save)
+}
+pub(crate) fn current_geometry(map: &Map, server: &AssetServer) -> Result<SaveMap, String> {
+    checked_geometry(to_save(map, server))
 }
 
 fn line_to_save(w: &LineDef, server: &AssetServer) -> SaveLine {

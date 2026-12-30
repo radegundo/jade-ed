@@ -4,7 +4,7 @@ use std::collections::VecDeque;
 
 const LIMIT: usize = 64;
 
-pub(super) struct History<T> {
+pub(crate) struct History<T> {
     past: VecDeque<T>,
     current: T,
     future: Vec<T>,
