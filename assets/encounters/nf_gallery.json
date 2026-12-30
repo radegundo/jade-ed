@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "map": "nf_gallery",
+  "title": "GALLERY",
+  "spawn": [
+    50,
+    50
+  ],
+  "actors": [
+    {
+      "id": "switch",
+      "at": [
+        107,
+        50
+      ],
+      "health": 3,
+      "kind": "sentry",
+      "lane": 0,
+      "wake": null,
+      "first": 2.35
+    },
+    {
+      "id": "brake",
+      "at": [
+        118,
+        61
+      ],
+      "health": 3,
+      "kind": "flanker",
+      "lane": 4,
+      "wake": null,
+      "first": 3.1
+    },
+    {
+      "id": "signal",
+      "at": [
+        88,
+        52
+      ],
+      "health": 3,
+      "kind": "sentry",
+      "lane": 0,
+      "wake": 0,
+      "first": 1.4
+    }
+  ],
+  "gates": [
+    {
+      "x": 66,
+      "from_y": 44,
+      "to_y": 56
+    }
+  ],
+  "exit": [
+    126,
+    50
+  ],
+  "deadline": 0
+}
