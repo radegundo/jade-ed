@@ -134,11 +134,10 @@ fn failed_validations_leave_no_new_pair_and_keep_current_revision() {
         b"#!/bin/sh\necho 'Blocked player spawn' >&2\nexit 1\n",
     )
     .unwrap();
-    assert!(
-        f.p.save(&p, "reserve", Some(&first))
-            .unwrap_err()
-            .contains("Blocked player spawn")
-    );
+    assert!(matches!(
+        f.p.save(&p, "reserve", Some(&first)),
+        Err(SaveFailure::Validation(e)) if e.contains("Blocked player spawn")
+    ));
     assert!(f.p.save(&p, "fresh", None).is_err());
     assert_eq!(f.p.saved(), ["reserve"]);
     assert!(!f.p.library.join("reserve/v000002").exists());
@@ -245,4 +244,82 @@ fn three_boiler_sight_references_match_the_games_finite_and_cap_cases() {
             .abs()
             < 1e-5
     );
+}
+
+#[test]
+fn retry_preserves_selection_draft_and_both_stored_revisions() {
+    let f = Fixture::new();
+    let (mut pair, _) = f.p.load("nf_gallery", false).unwrap();
+    let name = "signal_box";
+    let first = f.p.save(&pair, name, None).unwrap();
+    pair.sheet.title = "RAIL".into();
+    let second = f.p.save(&pair, name, Some(&first)).unwrap();
+    let root = f.p.library.join(name);
+    let read_files = || {
+        ["v000001", "v000002"]
+            .iter()
+            .flat_map(|revision| {
+                ["maps", "encounters"].map(|kind| {
+                    fs::read(root.join(format!("{revision}/assets/{kind}/{name}.json"))).unwrap()
+                })
+            })
+            .collect::<Vec<_>>()
+    };
+    let original_files = read_files();
+    let mut desk = Desk {
+        project: Project {
+            library: f.p.library.clone(),
+            assets: f.p.assets.clone(),
+            game: f.p.game.clone(),
+        },
+        ..Desk::default()
+    };
+    desk.load(name, true);
+    let d = desk.doc.as_mut().unwrap();
+    d.selected = Mark::Gate(0);
+    d.pair.sheet.title = "NEON".into();
+    d.history.observe(&d.pair.sheet, false);
+    let lock = f.p.library.join(".lock");
+    fs::remove_file(&lock).unwrap();
+    fs::create_dir(&lock).unwrap();
+    desk.save_pair();
+    assert!(matches!(desk.save_failure, Some(SaveFailure::Lock)));
+    assert!(lock.is_dir());
+    let d = desk.doc.as_ref().unwrap();
+    assert_eq!(d.selected, Mark::Gate(0));
+    assert!(d.history.dirty(&d.pair.sheet) && d.history.can_undo());
+    assert_eq!(d.origin, Some(second));
+    assert_eq!(d.pair.sheet.title, "NEON");
+    assert_eq!(read_files(), original_files);
+    assert_eq!(fs::read_to_string(root.join("CURRENT")).unwrap(), "2\n");
+    assert!(!root.join("v000003").exists());
+    fs::remove_dir(&lock).unwrap();
+    desk.save_pair();
+    let d = desk.doc.as_ref().unwrap();
+    assert!(desk.save_failure.is_none());
+    assert_eq!(d.selected, Mark::Gate(0));
+    assert!(!d.history.dirty(&d.pair.sheet) && d.history.can_undo());
+    assert_eq!(read_files(), original_files);
+    let (saved, revision) = f.p.load(name, true).unwrap();
+    assert_eq!(saved.sheet.title, "NEON");
+    assert_eq!(revision.unwrap().version, 3);
+}
+#[test]
+fn busy_lock_is_retryable_and_stale_retry_cannot_overwrite_another_save() {
+    let f = Fixture::new();
+    let (pair, _) = f.p.load("nightfall", false).unwrap();
+    let first = f.p.save(&pair, "tower", None).unwrap();
+    let guard = fs::File::open(f.p.library.join(".lock")).unwrap();
+    guard.lock().unwrap();
+    assert!(matches!(
+        f.p.save(&pair, "tower", Some(&first)),
+        Err(SaveFailure::Busy)
+    ));
+    drop(guard);
+    let second = f.p.save(&pair, "tower", Some(&first)).unwrap();
+    assert!(matches!(
+        f.p.save(&pair, "tower", Some(&first)),
+        Err(SaveFailure::Conflict)
+    ));
+    assert_eq!(f.p.load("tower", true).unwrap().1, Some(second));
 }

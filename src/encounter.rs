@@ -12,7 +12,7 @@ use crate::{
 use bevy::prelude::*;
 use bevy_egui::egui;
 use model::{Gate, Kind, Mark, Sheet};
-use store::{Pair, Preview, Project, Revision};
+use store::{Pair, Preview, Project, Revision, SaveFailure};
 
 pub(crate) fn closed(desk: Option<Res<Desk>>) -> bool {
     !desk.is_some_and(|s| s.visible)
@@ -81,6 +81,8 @@ pub(crate) struct Desk {
     doc: Option<Document>,
     name: String,
     notice: String,
+    save_failure: Option<SaveFailure>,
+    focus_retry: bool,
     open_request: Option<(String, bool)>,
     preview: Option<Preview>,
 }
@@ -103,6 +105,8 @@ impl Default for Desk {
             doc: None,
             name: String::new(),
             notice: String::new(),
+            save_failure: None,
+            focus_retry: false,
             open_request: None,
             preview: None,
         };
@@ -118,6 +122,7 @@ impl Desk {
         self.name = r.as_ref().map(|r| r.name.to_owned()).unwrap_or_default();
         self.doc = Some(Document::new(pair, r));
         self.notice.clear();
+        self.save_failure = None;
         self.open_request = None;
     }
     fn load(&mut self, name: &str, saved: bool) {
@@ -167,8 +172,66 @@ impl Desk {
             self.load(&n, saved)
         }
     }
+    fn save_pair(&mut self) {
+        let Some(d) = &mut self.doc else { return };
+        match self.project.save(&d.pair, &self.name, d.origin.as_ref()) {
+            Ok(r) => {
+                self.notice = format!("Saved {} · revision {}", r.name, r.version);
+                d.history.observe(&d.pair.sheet, false);
+                d.history.mark_saved();
+                d.origin = Some(r);
+                self.save_failure = None;
+            }
+            Err(error) => {
+                if let SaveFailure::Storage(detail) | SaveFailure::Validation(detail) = &error {
+                    warn!("Encounter save failed: {detail}");
+                }
+                self.focus_retry = self.save_failure.is_none();
+                self.save_failure = Some(error);
+                self.notice.clear();
+            }
+        }
+    }
+
+    fn recovery_dialog(&mut self, ctx: &egui::Context) -> bool {
+        let Some(error) = &self.save_failure else {
+            return false;
+        };
+        let response = egui::Modal::new(egui::Id::new("recover-encounter-save")).show(ctx, |ui| {
+            ui.set_width(350.);
+            ui.heading("Couldn’t save pair");
+            ui.label(error.advice());
+            ui.add_space(4.);
+            ui.label("Your draft is still open.");
+            ui.small("Esc to keep editing · Ctrl+S to save from the draft");
+            ui.horizontal(|ui| {
+                let retry = ui.button("Retry save");
+                if std::mem::take(&mut self.focus_retry) {
+                    retry.request_focus();
+                }
+                (retry.clicked(), ui.button("Keep editing").clicked())
+            })
+            .inner
+        });
+        if response.inner.1 || response.should_close() {
+            self.save_failure = None;
+            false
+        } else {
+            response.inner.0
+        }
+    }
+
     pub fn show(&mut self, ctx: &egui::Context) {
         let bounds = ctx.content_rect();
+        let mut save_requested = self.save_failure.is_none()
+            && self.open_request.is_none()
+            && ctx.input(|i| {
+                i.events.iter().any(|e| {
+                    matches!(e, egui::Event::Key {
+                key: egui::Key::S, pressed: true, repeat: false, modifiers, ..
+            } if modifiers.command && !modifiers.shift && !modifiers.alt)
+                })
+            });
         egui::Window::new("Station workspace")
             .title_bar(false)
             .resizable(false)
@@ -254,18 +317,10 @@ impl Desk {
                             .desired_width(140.)
                             .hint_text("new_station"),
                     );
-                    if ui.button("Save pair").clicked() {
-                        match self.project.save(&d.pair, &self.name, d.origin.as_ref()) {
-                            Ok(r) => {
-                                self.notice = format!("Saved {} · revision {}", r.name, r.version);
-
-                                d.history.observe(&d.pair.sheet, false);
-                                d.history.mark_saved();
-                                d.origin = Some(r);
-                            }
-                            Err(e) => self.notice = e,
-                        }
-                    }
+                    save_requested |= ui
+                        .button("Save pair")
+                        .on_hover_text("Save pair (Ctrl+S)")
+                        .clicked();
                     if ui.button("Check").clicked() {
                         self.notice = self
                             .project
@@ -325,6 +380,9 @@ impl Desk {
                 });
                 d.history.observe(&d.pair.sheet, dragging);
             });
+        if self.recovery_dialog(ctx) || save_requested {
+            self.save_pair();
+        }
     }
 }
 fn number(ui: &mut egui::Ui, label: &str, v: &mut f32, speed: f32) {

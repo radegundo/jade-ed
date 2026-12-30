@@ -75,6 +75,49 @@ pub(super) struct Revision {
     pub name: String,
     pub version: u32,
 }
+#[derive(Debug)]
+pub(super) enum SaveFailure {
+    Name,
+    Lock,
+    Busy,
+    Conflict,
+    Moved,
+    Storage(String),
+    Validation(String),
+}
+
+impl SaveFailure {
+    pub fn advice(&self) -> &'static str {
+        match self {
+            Self::Name => {
+                "Choose a new pair name with up to 64 letters, digits, hyphens or underscores. Built-in names are reserved."
+            }
+            Self::Busy => "Another editor is saving. Wait a moment, then retry.",
+            Self::Lock => {
+                "The save lock is unavailable. Check that encounter-workshop is writable and its .lock path can hold a regular file, then retry."
+            }
+            Self::Conflict => {
+                "Another revision owns this pair name. Keep editing and choose a new name to save a copy."
+            }
+            Self::Moved => {
+                "The saved pair has moved. Restore its folder and retry, or save your draft under a new name."
+            }
+            Self::Storage(_) => {
+                "The revision could not be written. Check the workshop folder, write access and available space, then retry."
+            }
+            Self::Validation(_) => {
+                "Nightfall could not validate the pair. Keep editing and use Check to review the geometry and encounter."
+            }
+        }
+    }
+}
+
+impl From<String> for SaveFailure {
+    fn from(detail: String) -> Self {
+        Self::Storage(detail)
+    }
+}
+
 pub(super) struct Project {
     pub assets: PathBuf,
     pub library: PathBuf,
@@ -169,7 +212,7 @@ impl Project {
         }
         Ok((Pair { geometry, sheet }, rev))
     }
-    fn stage(&self, root: &Path, pair: &Pair, name: &str) -> Result<(), String> {
+    fn write_pair(root: &Path, pair: &Pair, name: &str) -> Result<(), String> {
         let mut sheet = pair.sheet.clone();
         sheet.map = name.into();
         let assets = root.join("assets");
@@ -185,7 +228,10 @@ impl Project {
             sync_dir(&target)?;
         }
         sync_dir(&assets)?;
-        sync_dir(root)?;
+        sync_dir(root)
+    }
+    fn stage(&self, root: &Path, pair: &Pair, name: &str) -> Result<(), String> {
+        Self::write_pair(root, pair, name)?;
         self.validate(root, name)
     }
     fn command(&self, root: &Path) -> Result<Command, String> {
@@ -226,7 +272,7 @@ impl Project {
         pair: &Pair,
         name: &str,
         loaded: Option<&Revision>,
-    ) -> Result<Revision, String> {
+    ) -> Result<Revision, SaveFailure> {
         if !valid(name)
             || LEGACY.contains(&name)
             || self
@@ -235,20 +281,24 @@ impl Project {
                 .join(format!("{name}.json"))
                 .exists()
         {
-            return Err(
-                "Choose a new name (letters, digits, - or _). Built-in map names are reserved."
-                    .into(),
-            );
+            return Err(SaveFailure::Name);
         }
         self.prepare()?;
+        let path = self.library.join(".lock");
+        if fs::symlink_metadata(&path).is_ok_and(|m| !m.is_file()) {
+            return Err(SaveFailure::Lock);
+        }
         let lock = fs::OpenOptions::new()
             .read(true)
             .write(true)
             .create(true)
             .truncate(false)
-            .open(self.library.join(".lock"))
-            .map_err(err)?;
-        lock.lock().map_err(err)?;
+            .open(path)
+            .map_err(|_| SaveFailure::Lock)?;
+        lock.try_lock().map_err(|error| match error {
+            std::fs::TryLockError::WouldBlock => SaveFailure::Busy,
+            std::fs::TryLockError::Error(_) => SaveFailure::Lock,
+        })?;
         let dst = self.library.join(name);
         let exists = dst.try_exists().map_err(err)?;
         let current = if exists {
@@ -257,13 +307,10 @@ impl Project {
             None
         };
         if exists && loaded != current.as_ref() {
-            return Err(
-                "A different revision already owns this name. Reopen it or choose a new name."
-                    .into(),
-            );
+            return Err(SaveFailure::Conflict);
         }
         if !exists && loaded.is_some_and(|r| r.name == name) {
-            return Err("The previously opened pair has moved".into());
+            return Err(SaveFailure::Moved);
         }
         let scratch = Scratch::make(&self.library)?;
         let mut version = current.as_ref().map_or(1, |r| r.version.saturating_add(1));
@@ -272,11 +319,15 @@ impl Project {
             .try_exists()
             .map_err(err)?
         {
-            version = version.checked_add(1).ok_or("Too many revisions")?;
+            version = version
+                .checked_add(1)
+                .ok_or_else(|| "Too many revisions".to_owned())?;
         }
         let leaf = format!("v{version:06}");
         let staged = scratch.0.join(&leaf);
-        self.stage(&staged, pair, name)?;
+        Self::write_pair(&staged, pair, name)?;
+        self.validate(&staged, name)
+            .map_err(SaveFailure::Validation)?;
         let marker = scratch.0.join("CURRENT");
         write(&marker, format!("{version}\n").as_bytes())?;
         sync_dir(&scratch.0)?;
