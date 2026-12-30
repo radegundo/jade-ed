@@ -8,8 +8,8 @@ use bevy_egui::{EguiContexts, EguiGlobalSettings, EguiPlugin, EguiPrimaryContext
 
 pub struct UiPlugin;
 
-pub fn canvas_keys(input: Option<Res<bevy_egui::input::EguiWantsInput>>) -> bool {
-    !input.is_some_and(|i| i.wants_any_keyboard_input())
+pub fn canvas_keys(input: Option<Res<bevy_egui::input::EguiWantsInput>>, desk: Option<Res<crate::encounter::Desk>>) -> bool {
+    !desk.is_some_and(|d| d.visible) && !input.is_some_and(|i| i.wants_any_keyboard_input())
 }
 
 const SCENES: [(&str, &str, egui::Color32); 7] = [
@@ -468,7 +468,9 @@ impl Plugin for UiPlugin {
         app.world_mut()
             .resource_mut::<EguiGlobalSettings>()
             .auto_create_primary_context = false;
+        app.init_resource::<crate::encounter::Desk>();
         app.add_systems(EguiPrimaryContextPass, editor_ui);
+        app.add_systems(Update, crate::encounter::poll_playtest);
     }
 }
 
@@ -707,11 +709,17 @@ fn editor_ui(
     catalog: Res<TextureCatalog>,
     mut thumb_cache: ResMut<ThumbnailCache>,
     mut browser: Local<TextureBrowserState>,
+    mut desk: ResMut<crate::encounter::Desk>,
+    missing: Res<crate::textures::MissingPhotos>,
 ) {
     let Ok(ctx) = contexts.ctx_mut() else {
         return;
     };
 
+    if desk.visible {
+        desk.show(ctx);
+        return;
+    }
     egui::Window::new("Jade-ed").show(ctx, |ui| {
         // The non-scrolling window grows with its contents, but egui starts
         // with last frame's clip height. Paint new inspector rows immediately
@@ -725,7 +733,18 @@ fn editor_ui(
             EditorMode::View3D => "3D View (Tab for 2D)",
             EditorMode::Edit2D => "2D Edit (Tab for 3D)",
         };
-        ui.label(mode_label);
+        ui.horizontal(|ui| {
+            ui.label(mode_label);
+            if ui.button("Encounter plan").clicked() {
+                desk.open_from_editor(&map, &asset_server, &save_state.map_name);
+            }
+        });
+        if !missing.current.is_empty(){
+            ui.collapsing(format!("Missing legacy photos ({})",missing.current.len()),|ui|{
+                ui.small("Amber checks mark these missing files. Their paths are kept on save.");
+                for name in &missing.current{ui.monospace(name);}
+            });
+        }
         ui.separator();
 
         ui.horizontal_wrapped(|ui| {

@@ -1,6 +1,7 @@
 use bevy::prelude::*;
 use bevy::window::{PresentMode, WindowResolution};
 mod editor;
+mod encounter;
 mod height_handles;
 mod lighting;
 mod map;

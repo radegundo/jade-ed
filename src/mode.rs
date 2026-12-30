@@ -73,6 +73,7 @@ impl Plugin for ModePlugin {
             .add_systems(
                 PreUpdate,
                 toggle_mode
+                    .run_if(crate::encounter::closed)
                     .after(bevy::input::InputSystems)
                     .after(bevy_egui::EguiPreUpdateSet::ProcessInput)
                     .before(bevy_egui::EguiPreUpdateSet::BeginPass),
@@ -91,8 +92,8 @@ impl Plugin for ModePlugin {
 }
 
 /// Run condition: only run when in the specified mode.
-pub fn in_mode(mode: EditorMode) -> impl FnMut(Res<ModeState>) -> bool + Clone {
-    move |state: Res<ModeState>| state.mode == mode
+pub fn in_mode(mode: EditorMode) -> impl FnMut(Res<ModeState>, Option<Res<crate::encounter::Desk>>) -> bool + Clone {
+    move |state: Res<ModeState>, desk| state.mode == mode && crate::encounter::closed(desk)
 }
 
 // ── Startup: spawn both cameras, 3D visible, 2D hidden ──────────
@@ -186,7 +187,7 @@ fn toggle_mode(
     dragged: Query<Entity, With<crate::picking::drag::BeingDragged>>,
     mut cursor: Query<&mut CursorOptions>,
 ) {
-    let canvas = crate::ui::canvas_keys(input);
+    let canvas = crate::ui::canvas_keys(input, None);
     // On the canvas Tab changes views. Do not also advance focus to the
     // first widget, which would then swallow the return trip. A focused
     // text field keeps normal keyboard navigation, including Shift+Tab.
