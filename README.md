@@ -8,6 +8,8 @@ Jade-ed is the Rust and Bevy map editor for [Jade](https://github.com/radegundo/
 
 [First edit](#first-edit) · [Controls](#controls) · [Open in Jade](#open-in-jade) · [Architecture](GUIDE.md)
 
+Use the [encounter workshop](docs/Encounters.md) to edit enemy placement, patrol triggers and exits for Nightfall, then play the station in Jade.
+
 ## Run locally
 
 Use a graphics-capable desktop and a recent stable Rust toolchain. On Linux, install [Bevy’s native dependencies](https://github.com/bevyengine/bevy/blob/v0.19.0/docs/linux_dependencies.md) first. Use the `jade-ed` directory from the matching source pair. The full upstream checkout also contains a large legacy texture library.
