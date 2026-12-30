@@ -232,12 +232,17 @@ fn image_to_color_image(image: &Image) -> Option<egui::ColorImage> {
 
 //------------------------------PLUGIN-------------------------------
 
+mod missing;
+pub(crate) use missing::MissingPhotos;
+
 pub struct TexturePlugin;
 
 impl Plugin for TexturePlugin {
     fn build(&self, app: &mut App) {
         app.insert_resource(scan_texture_catalog())
-            .init_resource::<ThumbnailCache>();
+            .init_resource::<ThumbnailCache>()
+            .init_resource::<MissingPhotos>()
+            .add_systems(Update, missing::restore);
     }
 }
 
