@@ -105,7 +105,9 @@ sh tools/playtest.sh courtyard          # validate, then play
 
 Use a sibling Jade checkout with `src/cli.rs` and support for `--check` and `--map`. The launcher uses the local Jade checkout and reads the editor’s saved JSON and textures in place. It does not copy files or save unsaved edits. Set `JADE_DIR` to the absolute path of a trusted Jade checkout if it is not at `../jade`. Use a simple name with letters, digits, underscores or internal hyphens.
 
-![Atrium floor plan showing spawn, doors and a playable circuit](docs/atrium.svg)
+In Atrium, the white arrow marks spawn. Follow the gold route through the numbered gates. **1** and **10** share the same doorway, so check that you can walk through it in both directions.
+
+![Atrium. The route leaves the center through the south door and runs clockwise around the garden.](docs/atrium.svg)
 
 ### Manual transfer
 
