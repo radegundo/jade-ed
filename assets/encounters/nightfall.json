@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "map": "nightfall",
+  "title": "BOILER",
+  "spawn": [
+    50,
+    50
+  ],
+  "actors": [
+    {
+      "id": "iris",
+      "at": [
+        73,
+        50
+      ],
+      "health": 3,
+      "kind": "sentry",
+      "lane": 0,
+      "wake": null,
+      "first": 2.2
+    },
+    {
+      "id": "ash",
+      "at": [
+        84,
+        66
+      ],
+      "health": 3,
+      "kind": "sentry",
+      "lane": 0,
+      "wake": null,
+      "first": 3.3
+    },
+    {
+      "id": "slag",
+      "at": [
+        84,
+        34
+      ],
+      "health": 3,
+      "kind": "sentry",
+      "lane": 0,
+      "wake": null,
+      "first": 4.4
+    }
+  ],
+  "gates": [],
+  "exit": null,
+  "deadline": 0
+}

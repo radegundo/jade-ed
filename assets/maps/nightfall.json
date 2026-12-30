@@ -1,0 +1,1098 @@
+{
+  "version": 1,
+  "vertices": [
+    [
+      20,
+      16
+    ],
+    [
+      42,
+      16
+    ],
+    [
+      64,
+      16
+    ],
+    [
+      86,
+      16
+    ],
+    [
+      102,
+      16
+    ],
+    [
+      102,
+      36
+    ],
+    [
+      102,
+      45
+    ],
+    [
+      102,
+      55
+    ],
+    [
+      102,
+      64
+    ],
+    [
+      102,
+      84
+    ],
+    [
+      86,
+      84
+    ],
+    [
+      64,
+      84
+    ],
+    [
+      42,
+      84
+    ],
+    [
+      20,
+      84
+    ],
+    [
+      20,
+      60
+    ],
+    [
+      20,
+      40
+    ],
+    [
+      61,
+      26
+    ],
+    [
+      56,
+      26
+    ],
+    [
+      56,
+      32
+    ],
+    [
+      61,
+      32
+    ],
+    [
+      61,
+      68
+    ],
+    [
+      56,
+      68
+    ],
+    [
+      56,
+      74
+    ],
+    [
+      61,
+      74
+    ],
+    [
+      36,
+      36
+    ],
+    [
+      32,
+      36
+    ],
+    [
+      32,
+      42
+    ],
+    [
+      36,
+      42
+    ],
+    [
+      36,
+      58
+    ],
+    [
+      32,
+      58
+    ],
+    [
+      32,
+      64
+    ],
+    [
+      36,
+      64
+    ],
+    [
+      47,
+      17
+    ],
+    [
+      44,
+      17
+    ],
+    [
+      44,
+      20
+    ],
+    [
+      47,
+      20
+    ],
+    [
+      75,
+      17
+    ],
+    [
+      72,
+      17
+    ],
+    [
+      72,
+      20
+    ],
+    [
+      75,
+      20
+    ],
+    [
+      97,
+      17
+    ],
+    [
+      94,
+      17
+    ],
+    [
+      94,
+      20
+    ],
+    [
+      97,
+      20
+    ],
+    [
+      47,
+      80
+    ],
+    [
+      44,
+      80
+    ],
+    [
+      44,
+      83
+    ],
+    [
+      47,
+      83
+    ],
+    [
+      75,
+      80
+    ],
+    [
+      72,
+      80
+    ],
+    [
+      72,
+      83
+    ],
+    [
+      75,
+      83
+    ],
+    [
+      97,
+      80
+    ],
+    [
+      94,
+      80
+    ],
+    [
+      94,
+      83
+    ],
+    [
+      97,
+      83
+    ],
+    [
+      101,
+      38
+    ],
+    [
+      98,
+      38
+    ],
+    [
+      98,
+      41
+    ],
+    [
+      101,
+      41
+    ],
+    [
+      101,
+      59
+    ],
+    [
+      98,
+      59
+    ],
+    [
+      98,
+      62
+    ],
+    [
+      101,
+      62
+    ]
+  ],
+  "sectors": [
+    {
+      "id": 0,
+      "walls": [
+        {
+          "start_idx": 0,
+          "end_idx": 1,
+          "front": {
+            "upper": null,
+            "middle": "jade/forge_brick.png",
+            "lower": null,
+            "facing": 0
+          },
+          "back": null
+        },
+        {
+          "start_idx": 1,
+          "end_idx": 2,
+          "front": {
+            "upper": null,
+            "middle": "jade/forge_grate.png",
+            "lower": null,
+            "facing": 0
+          },
+          "back": null
+        },
+        {
+          "start_idx": 2,
+          "end_idx": 3,
+          "front": {
+            "upper": null,
+            "middle": "jade/forge_iron.png",
+            "lower": null,
+            "facing": 0
+          },
+          "back": null
+        },
+        {
+          "start_idx": 3,
+          "end_idx": 4,
+          "front": {
+            "upper": null,
+            "middle": "jade/forge_brick.png",
+            "lower": null,
+            "facing": 0
+          },
+          "back": null
+        },
+        {
+          "start_idx": 4,
+          "end_idx": 5,
+          "front": {
+            "upper": null,
+            "middle": "jade/forge_grate.png",
+            "lower": null,
+            "facing": 0
+          },
+          "back": null
+        },
+        {
+          "start_idx": 5,
+          "end_idx": 6,
+          "front": {
+            "upper": null,
+            "middle": "jade/forge_iron.png",
+            "lower": null,
+            "facing": 0
+          },
+          "back": null
+        },
+        {
+          "start_idx": 6,
+          "end_idx": 7,
+          "front": {
+            "upper": null,
+            "middle": "jade/panel_forge_finish.png",
+            "lower": null,
+            "facing": 0
+          },
+          "back": null
+        },
+        {
+          "start_idx": 7,
+          "end_idx": 8,
+          "front": {
+            "upper": null,
+            "middle": "jade/forge_iron.png",
+            "lower": null,
+            "facing": 0
+          },
+          "back": null
+        },
+        {
+          "start_idx": 8,
+          "end_idx": 9,
+          "front": {
+            "upper": null,
+            "middle": "jade/forge_grate.png",
+            "lower": null,
+            "facing": 0
+          },
+          "back": null
+        },
+        {
+          "start_idx": 9,
+          "end_idx": 10,
+          "front": {
+            "upper": null,
+            "middle": "jade/forge_brick.png",
+            "lower": null,
+            "facing": 0
+          },
+          "back": null
+        },
+        {
+          "start_idx": 10,
+          "end_idx": 11,
+          "front": {
+            "upper": null,
+            "middle": "jade/forge_iron.png",
+            "lower": null,
+            "facing": 0
+          },
+          "back": null
+        },
+        {
+          "start_idx": 11,
+          "end_idx": 12,
+          "front": {
+            "upper": null,
+            "middle": "jade/forge_grate.png",
+            "lower": null,
+            "facing": 0
+          },
+          "back": null
+        },
+        {
+          "start_idx": 12,
+          "end_idx": 13,
+          "front": {
+            "upper": null,
+            "middle": "jade/forge_brick.png",
+            "lower": null,
+            "facing": 0
+          },
+          "back": null
+        },
+        {
+          "start_idx": 13,
+          "end_idx": 14,
+          "front": {
+            "upper": null,
+            "middle": "jade/forge_brick.png",
+            "lower": null,
+            "facing": 0
+          },
+          "back": null
+        },
+        {
+          "start_idx": 14,
+          "end_idx": 15,
+          "front": {
+            "upper": null,
+            "middle": "jade/panel_forge_finish.png",
+            "lower": null,
+            "facing": 0
+          },
+          "back": null
+        },
+        {
+          "start_idx": 15,
+          "end_idx": 0,
+          "front": {
+            "upper": null,
+            "middle": "jade/forge_brick.png",
+            "lower": null,
+            "facing": 0
+          },
+          "back": null
+        }
+      ],
+      "obstacles": [
+        {
+          "id": 0,
+          "edges": [
+            {
+              "start_idx": 16,
+              "end_idx": 17,
+              "front": {
+                "upper": null,
+                "middle": "jade/forge_press.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 17,
+              "end_idx": 18,
+              "front": {
+                "upper": null,
+                "middle": "jade/forge_press.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 18,
+              "end_idx": 19,
+              "front": {
+                "upper": null,
+                "middle": "jade/forge_press.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 19,
+              "end_idx": 16,
+              "front": {
+                "upper": null,
+                "middle": "jade/forge_press.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            }
+          ],
+          "bottom": 0,
+          "top": 6,
+          "side_texture": "jade/forge_press.png",
+          "top_texture": "jade/forge_plate.png",
+          "bottom_texture": "jade/forge_iron.png"
+        },
+        {
+          "id": 1,
+          "edges": [
+            {
+              "start_idx": 20,
+              "end_idx": 21,
+              "front": {
+                "upper": null,
+                "middle": "jade/forge_press.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 21,
+              "end_idx": 22,
+              "front": {
+                "upper": null,
+                "middle": "jade/forge_press.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 22,
+              "end_idx": 23,
+              "front": {
+                "upper": null,
+                "middle": "jade/forge_press.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 23,
+              "end_idx": 20,
+              "front": {
+                "upper": null,
+                "middle": "jade/forge_press.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            }
+          ],
+          "bottom": 0,
+          "top": 6,
+          "side_texture": "jade/forge_press.png",
+          "top_texture": "jade/forge_plate.png",
+          "bottom_texture": "jade/forge_iron.png"
+        },
+        {
+          "id": 2,
+          "edges": [
+            {
+              "start_idx": 24,
+              "end_idx": 25,
+              "front": {
+                "upper": null,
+                "middle": "jade/forge_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 25,
+              "end_idx": 26,
+              "front": {
+                "upper": null,
+                "middle": "jade/forge_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 26,
+              "end_idx": 27,
+              "front": {
+                "upper": null,
+                "middle": "jade/forge_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 27,
+              "end_idx": 24,
+              "front": {
+                "upper": null,
+                "middle": "jade/forge_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            }
+          ],
+          "bottom": 0,
+          "top": 10,
+          "side_texture": "jade/forge_beam.png",
+          "top_texture": "jade/forge_plate.png",
+          "bottom_texture": "jade/forge_iron.png"
+        },
+        {
+          "id": 3,
+          "edges": [
+            {
+              "start_idx": 28,
+              "end_idx": 29,
+              "front": {
+                "upper": null,
+                "middle": "jade/forge_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 29,
+              "end_idx": 30,
+              "front": {
+                "upper": null,
+                "middle": "jade/forge_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 30,
+              "end_idx": 31,
+              "front": {
+                "upper": null,
+                "middle": "jade/forge_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 31,
+              "end_idx": 28,
+              "front": {
+                "upper": null,
+                "middle": "jade/forge_beam.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            }
+          ],
+          "bottom": 0,
+          "top": 10,
+          "side_texture": "jade/forge_beam.png",
+          "top_texture": "jade/forge_plate.png",
+          "bottom_texture": "jade/forge_iron.png"
+        },
+        {
+          "id": 4,
+          "edges": [
+            {
+              "start_idx": 32,
+              "end_idx": 33,
+              "front": {
+                "upper": null,
+                "middle": "jade/chimney_ember.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 33,
+              "end_idx": 34,
+              "front": {
+                "upper": null,
+                "middle": "jade/chimney_ember.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 34,
+              "end_idx": 35,
+              "front": {
+                "upper": null,
+                "middle": "jade/chimney_ember.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 35,
+              "end_idx": 32,
+              "front": {
+                "upper": null,
+                "middle": "jade/chimney_ember.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            }
+          ],
+          "bottom": 0,
+          "top": 12,
+          "side_texture": "jade/chimney_ember.png",
+          "top_texture": "jade/forge_plate.png",
+          "bottom_texture": "jade/forge_iron.png"
+        },
+        {
+          "id": 5,
+          "edges": [
+            {
+              "start_idx": 36,
+              "end_idx": 37,
+              "front": {
+                "upper": null,
+                "middle": "jade/chimney_ember.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 37,
+              "end_idx": 38,
+              "front": {
+                "upper": null,
+                "middle": "jade/chimney_ember.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 38,
+              "end_idx": 39,
+              "front": {
+                "upper": null,
+                "middle": "jade/chimney_ember.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 39,
+              "end_idx": 36,
+              "front": {
+                "upper": null,
+                "middle": "jade/chimney_ember.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            }
+          ],
+          "bottom": 0,
+          "top": 12,
+          "side_texture": "jade/chimney_ember.png",
+          "top_texture": "jade/forge_plate.png",
+          "bottom_texture": "jade/forge_iron.png"
+        },
+        {
+          "id": 6,
+          "edges": [
+            {
+              "start_idx": 40,
+              "end_idx": 41,
+              "front": {
+                "upper": null,
+                "middle": "jade/chimney_ember.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 41,
+              "end_idx": 42,
+              "front": {
+                "upper": null,
+                "middle": "jade/chimney_ember.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 42,
+              "end_idx": 43,
+              "front": {
+                "upper": null,
+                "middle": "jade/chimney_ember.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 43,
+              "end_idx": 40,
+              "front": {
+                "upper": null,
+                "middle": "jade/chimney_ember.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            }
+          ],
+          "bottom": 0,
+          "top": 12,
+          "side_texture": "jade/chimney_ember.png",
+          "top_texture": "jade/forge_plate.png",
+          "bottom_texture": "jade/forge_iron.png"
+        },
+        {
+          "id": 7,
+          "edges": [
+            {
+              "start_idx": 44,
+              "end_idx": 45,
+              "front": {
+                "upper": null,
+                "middle": "jade/chimney_ember.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 45,
+              "end_idx": 46,
+              "front": {
+                "upper": null,
+                "middle": "jade/chimney_ember.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 46,
+              "end_idx": 47,
+              "front": {
+                "upper": null,
+                "middle": "jade/chimney_ember.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 47,
+              "end_idx": 44,
+              "front": {
+                "upper": null,
+                "middle": "jade/chimney_ember.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            }
+          ],
+          "bottom": 0,
+          "top": 12,
+          "side_texture": "jade/chimney_ember.png",
+          "top_texture": "jade/forge_plate.png",
+          "bottom_texture": "jade/forge_iron.png"
+        },
+        {
+          "id": 8,
+          "edges": [
+            {
+              "start_idx": 48,
+              "end_idx": 49,
+              "front": {
+                "upper": null,
+                "middle": "jade/chimney_ember.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 49,
+              "end_idx": 50,
+              "front": {
+                "upper": null,
+                "middle": "jade/chimney_ember.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 50,
+              "end_idx": 51,
+              "front": {
+                "upper": null,
+                "middle": "jade/chimney_ember.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 51,
+              "end_idx": 48,
+              "front": {
+                "upper": null,
+                "middle": "jade/chimney_ember.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            }
+          ],
+          "bottom": 0,
+          "top": 12,
+          "side_texture": "jade/chimney_ember.png",
+          "top_texture": "jade/forge_plate.png",
+          "bottom_texture": "jade/forge_iron.png"
+        },
+        {
+          "id": 9,
+          "edges": [
+            {
+              "start_idx": 52,
+              "end_idx": 53,
+              "front": {
+                "upper": null,
+                "middle": "jade/chimney_ember.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 53,
+              "end_idx": 54,
+              "front": {
+                "upper": null,
+                "middle": "jade/chimney_ember.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 54,
+              "end_idx": 55,
+              "front": {
+                "upper": null,
+                "middle": "jade/chimney_ember.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 55,
+              "end_idx": 52,
+              "front": {
+                "upper": null,
+                "middle": "jade/chimney_ember.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            }
+          ],
+          "bottom": 0,
+          "top": 12,
+          "side_texture": "jade/chimney_ember.png",
+          "top_texture": "jade/forge_plate.png",
+          "bottom_texture": "jade/forge_iron.png"
+        },
+        {
+          "id": 10,
+          "edges": [
+            {
+              "start_idx": 56,
+              "end_idx": 57,
+              "front": {
+                "upper": null,
+                "middle": "jade/hearth_ember.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 57,
+              "end_idx": 58,
+              "front": {
+                "upper": null,
+                "middle": "jade/hearth_ember.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 58,
+              "end_idx": 59,
+              "front": {
+                "upper": null,
+                "middle": "jade/hearth_ember.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 59,
+              "end_idx": 56,
+              "front": {
+                "upper": null,
+                "middle": "jade/hearth_ember.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            }
+          ],
+          "bottom": 0,
+          "top": 12,
+          "side_texture": "jade/hearth_ember.png",
+          "top_texture": "jade/forge_plate.png",
+          "bottom_texture": "jade/forge_iron.png"
+        },
+        {
+          "id": 11,
+          "edges": [
+            {
+              "start_idx": 60,
+              "end_idx": 61,
+              "front": {
+                "upper": null,
+                "middle": "jade/hearth_ember.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 61,
+              "end_idx": 62,
+              "front": {
+                "upper": null,
+                "middle": "jade/hearth_ember.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 62,
+              "end_idx": 63,
+              "front": {
+                "upper": null,
+                "middle": "jade/hearth_ember.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            },
+            {
+              "start_idx": 63,
+              "end_idx": 60,
+              "front": {
+                "upper": null,
+                "middle": "jade/hearth_ember.png",
+                "lower": null,
+                "facing": 0
+              },
+              "back": null
+            }
+          ],
+          "bottom": 0,
+          "top": 12,
+          "side_texture": "jade/hearth_ember.png",
+          "top_texture": "jade/forge_plate.png",
+          "bottom_texture": "jade/forge_iron.png"
+        }
+      ],
+      "floor_height": 0,
+      "ceiling_height": 12,
+      "floor_texture": "jade/forge_tread.png",
+      "ceiling_texture": "jade/forge_iron.png"
+    }
+  ]
+}
