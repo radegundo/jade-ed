@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "map": "nf_platform",
+  "title": "PLATFORM",
+  "spawn": [
+    50,
+    50
+  ],
+  "actors": [
+    {
+      "id": "bell",
+      "at": [
+        66,
+        50
+      ],
+      "health": 3,
+      "kind": "sentry",
+      "lane": 0,
+      "wake": null,
+      "first": 2.1
+    },
+    {
+      "id": "axle",
+      "at": [
+        112,
+        50
+      ],
+      "health": 3,
+      "kind": "flanker",
+      "lane": 5,
+      "wake": null,
+      "first": 3.5
+    },
+    {
+      "id": "clock",
+      "at": [
+        137,
+        49
+      ],
+      "health": 3,
+      "kind": "sentry",
+      "lane": 0,
+      "wake": 1,
+      "first": 3.2
+    }
+  ],
+  "gates": [
+    {
+      "x": 74,
+      "from_y": 45,
+      "to_y": 55
+    },
+    {
+      "x": 98,
+      "from_y": 45,
+      "to_y": 55
+    }
+  ],
+  "exit": [
+    144,
+    50
+  ],
+  "deadline": 38
+}
