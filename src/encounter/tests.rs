@@ -323,3 +323,161 @@ fn busy_lock_is_retryable_and_stale_retry_cannot_overwrite_another_save() {
     ));
     assert_eq!(f.p.load("tower", true).unwrap().1, Some(second));
 }
+
+#[test]
+fn vent_revisions_save_and_reopen_legacy_and_rotated_edits() {
+    let f = Fixture::new();
+    for (name, _) in ROOMS {
+        let (mut pair, _) = f.p.load(name, false).unwrap();
+        let original = serde_json::to_value(&pair.sheet).unwrap();
+        assert_eq!(original["version"], 1);
+        assert!(original.get("vent").is_none());
+        let target = format!("custom_{name}");
+        let at = pair.sheet.spawn + Vec2::new(8., 4.);
+        pair.sheet.add_vent(at);
+        let v = pair.sheet.vent.as_mut().unwrap();
+        v.rotate();
+        v.idle = 241;
+        let first = f.p.save(&pair, &target, None).unwrap();
+        let (mut opened, r) = f.p.load(&target, true).unwrap();
+        assert_eq!(r, Some(first.clone()));
+        let json = serde_json::to_value(&opened.sheet).unwrap();
+        assert_eq!(json["version"], 2);
+        assert_eq!(
+            json["vent"],
+            serde_json::json!({
+                "at": at, "quarter": 1, "idle": 241, "warning": 108, "blast": 54, "cooldown": 120
+            })
+        );
+        let previous =
+            f.p.library
+                .join(&target)
+                .join("v000001/assets/encounters")
+                .join(format!("{target}.json"));
+        let first_bytes = fs::read(&previous).unwrap();
+        opened.sheet.remove(Mark::Vent);
+        let second = f.p.save(&opened, &target, Some(&first)).unwrap();
+        let (restored, revision) = f.p.load(&target, true).unwrap();
+        assert_eq!(revision, Some(second));
+        let mut expected = original;
+        expected["map"] = serde_json::json!(target);
+        assert_eq!(serde_json::to_value(restored.sheet).unwrap(), expected);
+        assert_eq!(fs::read(previous).unwrap(), first_bytes);
+    }
+}
+
+#[test]
+fn load_rejects_mismatched_versions_null_malformed_or_out_of_range_vents() {
+    let f = Fixture::new();
+    let (mut pair, _) = f.p.load("nf_platform", false).unwrap();
+    let name = "vent_check";
+    pair.sheet.add_vent(Vec2::new(60., 55.));
+    f.p.save(&pair, name, None).unwrap();
+    let path =
+        f.p.library
+            .join("vent_check/v000001/assets/encounters/vent_check.json");
+    let valid: serde_json::Value = serde_json::from_slice(&fs::read(&path).unwrap()).unwrap();
+    let rejected = |v| {
+        fs::write(&path, serde_json::to_vec(&v).unwrap()).unwrap();
+        assert!(f.p.load(name, true).is_err());
+    };
+    let mut legacy = valid.clone();
+    legacy["version"] = 1.into();
+    rejected(legacy.clone());
+    legacy["vent"] = serde_json::Value::Null;
+    rejected(legacy);
+    let mut missing = valid.clone();
+    missing.as_object_mut().unwrap().remove("vent");
+    rejected(missing);
+    for (key, bad) in [
+        ("quarter", 4),
+        ("idle", 59),
+        ("idle", 601),
+        ("warning", 71),
+        ("warning", 241),
+        ("blast", 23),
+        ("blast", 121),
+        ("cooldown", 35),
+        ("cooldown", 361),
+        ("extra", 12),
+    ] {
+        let mut malformed = valid.clone();
+        malformed["vent"][key] = bad.into();
+        rejected(malformed);
+    }
+    let mut incomplete = valid;
+    incomplete["vent"].as_object_mut().unwrap().remove("blast");
+    rejected(incomplete);
+}
+
+#[test]
+fn vent_add_drag_rotate_time_and_remove_are_separate_undo_steps() {
+    let f = Fixture::new();
+    let (pair, r) = f.p.load("nf_gallery", false).unwrap();
+    let mut d = Document::new(pair, r);
+    let mut steps = vec![d.pair.sheet.clone()];
+    let at = Vec2::new(64., 54.);
+    d.pair.sheet.add_vent(at);
+    d.selected = Mark::Vent;
+    d.pair.sheet.add_vent(at + Vec2::X);
+    assert_eq!(d.pair.sheet.position(Mark::Vent), Some(at));
+    assert_eq!(d.pair.sheet.marks().filter(|m| *m == Mark::Vent).count(), 1);
+    let remember = |d: &mut Document, steps: &mut Vec<Sheet>| {
+        assert!(d.history.observe(&d.pair.sheet, false));
+        steps.push(d.pair.sheet.clone());
+    };
+    remember(&mut d, &mut steps);
+    for n in 1..=4 {
+        d.pair.sheet.place(Mark::Vent, at + Vec2::X * n as f32);
+        assert!(!d.history.observe(&d.pair.sheet, true));
+    }
+    remember(&mut d, &mut steps);
+    d.pair.sheet.vent.as_mut().unwrap().rotate();
+    remember(&mut d, &mut steps);
+    d.pair.sheet.vent.as_mut().unwrap().warning = 216;
+    remember(&mut d, &mut steps);
+    d.pair.sheet.remove(Mark::Vent);
+    remember(&mut d, &mut steps);
+    for expected in steps.iter().rev().skip(1) {
+        d.restore(false);
+        assert!(d.pair.sheet == *expected);
+        assert!(d.pair.sheet.position(d.selected).is_some());
+    }
+    assert_eq!(d.selected, Mark::Spawn);
+    for expected in steps.iter().skip(1) {
+        d.restore(true);
+        assert!(d.pair.sheet == *expected);
+    }
+}
+
+#[test]
+fn vent_warns_before_blast_on_the_exact_authored_ticks() {
+    use vent::{Phase::*, Vent};
+    let mut v = Vent::new(Vec2::ZERO);
+    for (tick, expected) in [
+        (0, Idle),
+        (179, Idle),
+        (180, Warning),
+        (287, Warning),
+        (288, Blast),
+        (341, Blast),
+        (342, Cooldown),
+        (461, Cooldown),
+        (462, Idle),
+    ] {
+        assert_eq!(v.phase(tick), expected);
+    }
+    v.idle = 600;
+    v.warning = 72;
+    v.blast = 120;
+    v.cooldown = 36;
+    for (tick, expected) in [
+        (599, Idle),
+        (600, Warning),
+        (672, Blast),
+        (792, Cooldown),
+        (828, Idle),
+    ] {
+        assert_eq!(v.phase(tick), expected);
+    }
+}

@@ -201,14 +201,14 @@ impl Project {
         let geometry = checked_geometry(serde_json::from_slice(&map).map_err(|e| e.to_string())?)?;
         let sheet: Sheet = serde_json::from_slice(&data).map_err(|e| e.to_string())?;
         if sheet.map != name
-            || sheet.version != 1
+            || !sheet.valid_version()
             || sheet.gates.len() > 2
             || sheet
                 .actors
                 .iter()
                 .any(|a| a.wake.is_some_and(|j| j >= sheet.gates.len()))
         {
-            return Err("Invalid encounter version, name or wake link".into());
+            return Err("Invalid encounter version, vent, name or wake link".into());
         }
         Ok((Pair { geometry, sheet }, rev))
     }

@@ -1,3 +1,4 @@
+use super::vent::{self, Vent};
 use crate::save::{SaveLine, SaveMap};
 use bevy::prelude::*;
 use serde::{Deserialize, Serialize};
@@ -41,6 +42,12 @@ pub(super) struct Sheet {
     pub gates: Vec<Gate>,
     pub exit: Option<Vec2>,
     pub deadline: f32,
+    #[serde(
+        default,
+        deserialize_with = "vent::read_present",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub vent: Option<Vent>,
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(super) enum Mark {
@@ -48,6 +55,7 @@ pub(super) enum Mark {
     Actor(usize),
     Gate(usize),
     Exit,
+    Vent,
 }
 impl Sheet {
     pub fn marks(&self) -> impl Iterator<Item = Mark> + '_ {
@@ -55,6 +63,7 @@ impl Sheet {
             .chain((0..self.actors.len()).map(Mark::Actor))
             .chain((0..self.gates.len()).map(Mark::Gate))
             .chain(self.exit.map(|_| Mark::Exit))
+            .chain(self.vent.map(|_| Mark::Vent))
     }
     pub fn position(&self, which: Mark) -> Option<Vec2> {
         match which {
@@ -62,6 +71,7 @@ impl Sheet {
             Mark::Actor(i) => self.actors.get(i).map(|a| a.at),
             Mark::Gate(i) => self.gates.get(i).map(|g| g.center()),
             Mark::Exit => self.exit,
+            Mark::Vent => self.vent.map(|v| v.at),
         }
     }
     pub fn place(&mut self, which: Mark, at: Vec2) {
@@ -84,11 +94,32 @@ impl Sheet {
                 }
             }
             Mark::Exit => self.exit = Some(at),
+            Mark::Vent => {
+                if let Some(vent) = &mut self.vent {
+                    vent.at = at;
+                }
+            }
+        }
+    }
+    pub fn add_vent(&mut self, at: Vec2) {
+        if self.vent.is_none() && at.is_finite() {
+            self.vent = Some(Vent::new(at));
+            self.version = 2;
+        }
+    }
+    pub fn valid_version(&self) -> bool {
+        match self.vent {
+            Some(vent) => self.version == 2 && vent.valid(),
+            None => self.version == 1,
         }
     }
     pub fn remove(&mut self, m: Mark) {
         match m {
             Mark::Exit => self.exit = None,
+            Mark::Vent => {
+                self.vent = None;
+                self.version = 1;
+            }
             Mark::Gate(i) if i < self.gates.len() => {
                 self.gates.remove(i);
                 for a in &mut self.actors {

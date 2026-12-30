@@ -4,6 +4,7 @@ mod plan;
 mod store;
 #[cfg(test)]
 mod tests;
+mod vent;
 
 use crate::{
     map::Map,
@@ -43,6 +44,8 @@ struct Document {
     drag: Option<(Mark, Vec2)>,
     snap: bool,
     clock: f32,
+    placing_vent: bool,
+    vent_preview: vent::CyclePreview,
     woken: usize,
 }
 impl Document {
@@ -55,6 +58,8 @@ impl Document {
             drag: None,
             snap: true,
             clock: 0.,
+            placing_vent: false,
+            vent_preview: Default::default(),
             woken: 0,
         }
     }
@@ -65,6 +70,8 @@ impl Document {
             self.history.undo()
         } {
             self.pair.sheet = s;
+            self.placing_vent = false;
+            self.vent_preview = Default::default();
             if self.pair.sheet.position(self.selected).is_none() {
                 self.selected = Mark::Spawn
             }
@@ -411,8 +418,11 @@ fn properties(ui: &mut egui::Ui, d: &mut Document) {
             Mark::Actor(i) => format!("{}   {}", i + 1, s.actors[i].id),
             Mark::Gate(i) => format!("Gate {}", i + 1),
             Mark::Exit => "Exit".into(),
+            Mark::Vent => "Pressure vent".into(),
         };
-        ui.selectable_value(&mut d.selected, m, text);
+        if ui.selectable_value(&mut d.selected, m, text).clicked() {
+            d.placing_vent = false;
+        }
     }
     ui.horizontal(|ui| {
         if ui
@@ -425,6 +435,7 @@ fn properties(ui: &mut egui::Ui, d: &mut Document) {
                 from_y: at.y - 3.,
                 to_y: at.y + 3.,
             });
+            d.placing_vent = false;
             d.selected = Mark::Gate(s.gates.len() - 1);
         }
         if ui
@@ -432,20 +443,32 @@ fn properties(ui: &mut egui::Ui, d: &mut Document) {
             .clicked()
         {
             s.exit = Some(s.spawn + Vec2::X * 8.);
+            d.placing_vent = false;
             d.selected = Mark::Exit;
         }
         if ui
             .add_enabled(
-                matches!(d.selected, Mark::Gate(_) | Mark::Exit),
+                matches!(d.selected, Mark::Gate(_) | Mark::Exit | Mark::Vent),
                 egui::Button::new("Remove"),
             )
             .clicked()
         {
+            d.placing_vent = false;
             s.remove(d.selected);
             d.selected = Mark::Spawn;
             d.woken = d.woken.min(s.gates.len());
         }
+        let add_label = if d.placing_vent { "Cancel" } else { "+ Vent" };
+        if ui
+            .add_enabled(s.vent.is_none(), egui::Button::new(add_label))
+            .clicked()
+        {
+            d.placing_vent = !d.placing_vent;
+        }
     });
+    if d.placing_vent {
+        ui.small("Click the plan to place a pressure vent.");
+    }
     ui.separator();
     let m = d.selected;
     ui.label(
@@ -454,6 +477,7 @@ fn properties(ui: &mut egui::Ui, d: &mut Document) {
             Mark::Spawn => "Player spawn",
             Mark::Gate(_) => "Gate",
             Mark::Exit => "Exit",
+            Mark::Vent => "Pressure vent",
         })
         .strong(),
     );
@@ -481,6 +505,11 @@ fn properties(ui: &mut egui::Ui, d: &mut Document) {
         }
     }
     match m {
+        Mark::Vent => {
+            if let Some(vent) = &mut s.vent {
+                vent.controls(ui);
+            }
+        }
         Mark::Actor(i) => {
             let a = &mut s.actors[i];
             ui.horizontal(|ui| {
@@ -565,6 +594,11 @@ fn properties(ui: &mut egui::Ui, d: &mut Document) {
     }
     ui.separator();
     ui.label(egui::RichText::new("Timing preview").strong());
+    if let Some(vent) = s.vent.filter(|_| m == Mark::Vent) {
+        d.vent_preview.show(ui, vent);
+        return;
+    }
+    d.vent_preview = Default::default();
     ui.add(
         egui::Slider::new(&mut d.clock, 0.0..=23.)
             .suffix(" s")

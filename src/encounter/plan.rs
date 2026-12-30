@@ -1,6 +1,7 @@
 use super::{
     Document,
-    model::{self, Kind, Mark},
+    model::{self, Kind, Mark, Sheet},
+    vent::{Phase, Vent},
 };
 use crate::save::{SaveLine, SaveMap};
 use bevy::math::Vec2;
@@ -83,6 +84,92 @@ fn poly(p: &Painter, v: &View, map: &SaveMap, edges: &[SaveLine], color: C) {
     mesh.indices = triangles;
     p.add(Shape::mesh(mesh));
 }
+fn pick(s: &Sheet, v: &View, pos: Pos2) -> Option<Mark> {
+    s.marks()
+        .filter(|m| *m != Mark::Vent)
+        .filter_map(|m| {
+            let at = s.position(m)?;
+            let dist = if let Mark::Gate(i) = m {
+                let g = s.gates[i];
+                let y = v
+                    .world(pos)
+                    .y
+                    .clamp(g.from_y.min(g.to_y), g.from_y.max(g.to_y));
+                v.plot(Vec2::new(g.x, y)).distance(pos)
+            } else {
+                v.plot(at).distance(pos)
+            };
+            (dist <= 13.).then_some((dist, m))
+        })
+        .min_by(|a, b| a.0.total_cmp(&b.0))
+        .map(|(_, m)| m)
+        .or_else(|| {
+            let rect = vent_rect(v, s.vent?);
+            rect.expand(3.).contains(pos).then_some(Mark::Vent)
+        })
+}
+
+fn snapped(at: Vec2, snap: bool) -> Vec2 {
+    if snap { (at * 2.).round() * 0.5 } else { at }
+}
+
+fn vent_rect(v: &View, vent: Vent) -> Rect {
+    let half = vent.half_size();
+    Rect::from_two_pos(v.plot(vent.at - half), v.plot(vent.at + half))
+}
+
+fn draw_vent(p: &Painter, v: &View, vent: Vent, phase: Phase, selected: bool, placing: bool) {
+    let rect = vent_rect(v, vent);
+    let col = phase.color();
+    let fill = if phase == Phase::Blast { 0.78 } else { 0.37 };
+    p.rect_filled(rect, 0., col.gamma_multiply(fill));
+    p.rect_stroke(rect, 0., Stroke::new(1.6, col), egui::StrokeKind::Inside);
+    let axis = vent.axis();
+    let across = axis.perp() * 1.15;
+    for offset in [-2., -1., 0., 1., 2.] {
+        let rib = vent.at + axis * offset;
+        line(
+            p,
+            v.plot(rib - across),
+            v.plot(rib + across),
+            col.gamma_multiply(0.6),
+            1.,
+        );
+    }
+    if selected {
+        let stroke = if phase == Phase::Warning {
+            Stroke::new(3., col)
+        } else {
+            Stroke::new(1., C::WHITE)
+        };
+        p.rect_stroke(rect.expand(2.), 1., stroke, egui::StrokeKind::Outside);
+    }
+    let from = v.plot(vent.at - axis * 2.);
+    let to = v.plot(vent.at + axis * 2.);
+    p.arrow(from, to - from, Stroke::new(2., C::WHITE));
+    let caption = if placing {
+        "PLACE VENT"
+    } else if selected {
+        match phase {
+            Phase::Warning => "VENT ! WARNING",
+            Phase::Blast => "VENT * BLAST",
+            Phase::Cooldown => "VENT / COOLDOWN",
+            Phase::Idle => "VENT / IDLE",
+        }
+    } else {
+        "VENT"
+    };
+    let galley = p.layout_no_wrap(caption.to_owned(), FontId::monospace(11.5), col);
+    let clip = p.clip_rect();
+    let x = rect.center().x - galley.size().x * 0.5;
+    let x = x.clamp(
+        clip.left(),
+        (clip.right() - galley.size().x).max(clip.left()),
+    );
+    let y = (rect.top() - galley.size().y - 4.).max(clip.top());
+    p.galley(egui::pos2(x, y), galley, col);
+}
+
 pub(super) fn show(ui: &mut egui::Ui, d: &mut Document) {
     let (response, p) = ui.allocate_painter(
         ui.available_size().max(egui::vec2(150., 180.)),
@@ -93,34 +180,29 @@ pub(super) fn show(ui: &mut egui::Ui, d: &mut Document) {
     let map = &d.pair.geometry;
     let v = View::fit(&map.vertices, rect);
     let s = &mut d.pair.sheet;
-    let pick = |pos: Pos2| {
-        s.marks()
-            .filter_map(|m| {
-                let at = s.position(m)?;
-                let dist = if let Mark::Gate(i) = m {
-                    let g = s.gates[i];
-                    let y = v
-                        .world(pos)
-                        .y
-                        .clamp(g.from_y.min(g.to_y), g.from_y.max(g.to_y));
-                    v.plot(Vec2::new(g.x, y)).distance(pos)
-                } else {
-                    v.plot(at).distance(pos)
-                };
-                (dist <= 13.).then_some((dist, m))
-            })
-            .min_by(|a, b| a.0.total_cmp(&b.0))
-            .map(|(_, m)| m)
-    };
-    if response.drag_started() {
+    if d.placing_vent {
+        if let Some(pos) = response.hover_pos() {
+            response
+                .clone()
+                .on_hover_cursor(egui::CursorIcon::Crosshair);
+            if response.clicked() {
+                let at = snapped(v.world(pos), d.snap);
+                s.add_vent(at);
+                d.selected = Mark::Vent;
+                d.placing_vent = false;
+            }
+        }
+    } else if response.drag_started() {
         if let Some(pos) = ui.input(|i| i.pointer.press_origin())
-            && let Some(m) = pick(pos)
+            && let Some(m) = pick(s, &v, pos)
         {
             d.selected = m;
             d.drag = s.position(m).map(|pt| (m, pt - v.world(pos)));
         }
     } else if response.clicked()
-        && let Some(m) = response.interact_pointer_pos().and_then(pick)
+        && let Some(m) = response
+            .interact_pointer_pos()
+            .and_then(|pos| pick(s, &v, pos))
     {
         d.selected = m;
     }
@@ -130,14 +212,17 @@ pub(super) fn show(ui: &mut egui::Ui, d: &mut Document) {
             .interact_pointer_pos()
             .or_else(|| ui.input(|i| i.pointer.latest_pos()))
     {
-        let mut at = v.world(pos) + offset;
-        if d.snap {
-            at = (at * 2.).round() * 0.5;
-        }
-        s.place(m, at);
+        s.place(m, snapped(v.world(pos) + offset, d.snap));
     }
     if response.drag_stopped() {
         d.drag = None
+    }
+    if response.hovered()
+        && !ui.ctx().text_edit_focused()
+        && let Some(vent) = s.vent.as_mut().filter(|_| d.selected == Mark::Vent)
+        && ui.input_mut(|i| i.consume_key(egui::Modifiers::NONE, egui::Key::R))
+    {
+        vent.rotate();
     }
     for r in &map.sectors {
         poly(&p, &v, map, &r.walls, FLOOR);
@@ -236,6 +321,20 @@ pub(super) fn show(ui: &mut egui::Ui, d: &mut Document) {
         p.arrow(c, egui::vec2(16., 0.), Stroke::new(1.7, col));
         label(&p, b + egui::vec2(5., -9.), format!("G{}", i + 1), col);
     }
+    if let Some(vent) = s.vent {
+        let selected = d.selected == Mark::Vent;
+        let phase = if selected {
+            vent.phase(d.vent_preview.tick)
+        } else {
+            Phase::Idle
+        };
+        draw_vent(&p, &v, vent, phase, selected, false);
+    } else if d.placing_vent
+        && let Some(pos) = response.hover_pos()
+    {
+        let at = snapped(v.world(pos), d.snap);
+        draw_vent(&p, &v, Vent::new(at), Phase::Idle, true, true);
+    }
     for m in s.marks() {
         let pt = v.plot(s.position(m).unwrap());
         let (col, txt) = match m {
@@ -243,12 +342,13 @@ pub(super) fn show(ui: &mut egui::Ui, d: &mut Document) {
             Mark::Actor(i) => (ALERT, s.actors[i].id.as_str()),
             Mark::Gate(_) => (GATE, ""),
             Mark::Exit => (EXIT, "EXIT"),
+            Mark::Vent => continue,
         };
         if m == d.selected {
             p.circle_stroke(pt, 11., Stroke::new(1.5, C::WHITE));
         }
         match m {
-            Mark::Gate(_) => {}
+            Mark::Gate(_) | Mark::Vent => {}
             Mark::Spawn => {
                 p.add(Shape::convex_polygon(
                     vec![
@@ -293,7 +393,11 @@ pub(super) fn show(ui: &mut egui::Ui, d: &mut Document) {
     label(
         &p,
         rect.left_bottom() + egui::vec2(14., -18.),
-        "Drag a marker to move it",
+        if d.placing_vent {
+            "Click to place the vent"
+        } else {
+            "Drag a marker to move it"
+        },
         DIM,
     );
 }
@@ -392,5 +496,35 @@ mod tests {
         assert_eq!(px.y, 0.);
         assert_eq!(py.x, 0.);
         assert!((px.x + py.y).abs() < 1e-4);
+    }
+    #[test]
+    fn vent_picks_the_rotated_six_by_three_footprint_and_leaves_other_markers_selectable() {
+        let mut s = Sheet::defaults();
+        let at = Vec2::new(80., 30.);
+        s.add_vent(at);
+        let v = View {
+            center: at,
+            screen: egui::pos2(150., 120.),
+            k: 20.,
+        };
+        for axis in [Vec2::X, Vec2::Y, Vec2::NEG_X, Vec2::NEG_Y] {
+            let vent = s.vent.unwrap();
+            assert_eq!(vent.axis(), axis);
+            let area = vent_rect(&v, vent);
+            assert_eq!(area.center(), v.plot(at));
+            let size = area.size();
+            assert_eq!(size.x.max(size.y), 120.);
+            assert_eq!(size.x.min(size.y), 60.);
+            let corner = at + axis * 2.98 + axis.perp() * 1.48;
+            assert_eq!(pick(&s, &v, v.plot(corner)), Some(Mark::Vent));
+            assert_ne!(
+                pick(&s, &v, v.plot(at + axis.perp() * 2.)),
+                Some(Mark::Vent)
+            );
+            s.vent.as_mut().unwrap().rotate();
+        }
+        assert_eq!(s.vent.unwrap().quarter, 0);
+        s.spawn = at;
+        assert_eq!(pick(&s, &v, v.plot(at)), Some(Mark::Spawn));
     }
 }
