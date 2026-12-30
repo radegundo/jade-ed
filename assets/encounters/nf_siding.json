@@ -1,0 +1,64 @@
+{
+  "version": 2,
+  "map": "nf_siding",
+  "title": "SIDING",
+  "spawn": [
+    50,
+    50
+  ],
+  "actors": [
+    {
+      "id": "bell",
+      "at": [
+        72,
+        50
+      ],
+      "health": 3,
+      "kind": "sentry",
+      "lane": 0,
+      "wake": null,
+      "first": 2.4
+    },
+    {
+      "id": "shunt",
+      "at": [
+        96,
+        42
+      ],
+      "health": 3,
+      "kind": "flanker",
+      "lane": 4,
+      "wake": null,
+      "first": 3.25
+    },
+    {
+      "id": "lever",
+      "at": [
+        104,
+        59
+      ],
+      "health": 3,
+      "kind": "sentry",
+      "lane": 0,
+      "wake": null,
+      "first": 4.0
+    }
+  ],
+  "gates": [],
+  "exit": [
+    108,
+    50
+  ],
+  "deadline": 0,
+  "vent": {
+    "at": [
+      77,
+      88
+    ],
+    "quarter": 1,
+    "idle": 180,
+    "warning": 108,
+    "blast": 54,
+    "cooldown": 120
+  }
+}

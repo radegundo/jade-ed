@@ -30,10 +30,11 @@ pub(crate) fn poll_playtest(
     }
 }
 
-const ROOMS: [(&str, &str); 3] = [
+const ROOMS: [(&str, &str); 4] = [
     ("nightfall", "Boiler Floor"),
     ("nf_gallery", "Gallery"),
     ("nf_platform", "Platform"),
+    ("nf_siding", "Steam Siding"),
 ];
 
 struct Document {
@@ -119,7 +120,10 @@ impl Default for Desk {
         };
         if direct {
             let n = initial.as_deref().unwrap_or("nightfall");
-            s.load(n, !ROOMS.iter().any(|(key, _)| *key == n));
+            // An earlier workshop may already have a drawing called nf_siding.
+            // Keep it reachable by name. Open station always lists the template.
+            let user_pair = n == "nf_siding" && s.project.saved().iter().any(|name| name == n);
+            s.load(n, user_pair || !ROOMS.iter().any(|(key, _)| *key == n));
         }
         s
     }

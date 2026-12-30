@@ -327,7 +327,7 @@ fn busy_lock_is_retryable_and_stale_retry_cannot_overwrite_another_save() {
 #[test]
 fn vent_revisions_save_and_reopen_legacy_and_rotated_edits() {
     let f = Fixture::new();
-    for (name, _) in ROOMS {
+    for (name, _) in ROOMS.into_iter().filter(|(name, _)| *name != "nf_siding") {
         let (mut pair, _) = f.p.load(name, false).unwrap();
         let original = serde_json::to_value(&pair.sheet).unwrap();
         assert_eq!(original["version"], 1);
@@ -480,4 +480,34 @@ fn vent_warns_before_blast_on_the_exact_authored_ticks() {
     ] {
         assert_eq!(v.phase(tick), expected);
     }
+}
+
+#[test]
+fn siding_template_keeps_its_train_and_rotated_vent_when_saved_as_a_new_pair() {
+    let f = Fixture::new();
+    let (mut pair, r) = f.p.load("nf_siding", false).unwrap();
+    assert!(r.is_none());
+    assert_eq!(pair.sheet.version, 2);
+    let mut grate = pair.sheet.vent.unwrap();
+    assert_eq!(grate.at, Vec2::new(77., 88.));
+    assert_eq!(grate.quarter, 1);
+    assert_eq!(
+        (grate.idle, grate.warning, grate.blast, grate.cooldown),
+        (180, 108, 54, 120)
+    );
+    assert!(matches!(
+        f.p.save(&pair, "nf_siding", None),
+        Err(SaveFailure::Name)
+    ));
+    grate.rotate();
+    grate.warning = 96;
+    pair.sheet.vent = Some(grate);
+    let saved = f.p.save(&pair, "westspur", None).unwrap();
+    let (copy, revision) = f.p.load("westspur", true).unwrap();
+    assert_eq!(revision, Some(saved));
+    assert_eq!(copy.sheet.vent, Some(grate));
+    assert_eq!(copy.sheet.exit, pair.sheet.exit);
+    let (still, _) = f.p.load("nf_siding", false).unwrap();
+    assert_eq!(still.sheet.vent.unwrap().quarter, 1);
+    assert_eq!(still.sheet.vent.unwrap().warning, 108);
 }
