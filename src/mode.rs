@@ -92,7 +92,9 @@ impl Plugin for ModePlugin {
 }
 
 /// Run condition: only run when in the specified mode.
-pub fn in_mode(mode: EditorMode) -> impl FnMut(Res<ModeState>, Option<Res<crate::encounter::Desk>>) -> bool + Clone {
+pub fn in_mode(
+    mode: EditorMode,
+) -> impl FnMut(Res<ModeState>, Option<Res<crate::encounter::Desk>>) -> bool + Clone {
     move |state: Res<ModeState>, desk| state.mode == mode && crate::encounter::closed(desk)
 }
 

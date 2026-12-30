@@ -8,7 +8,10 @@ use bevy_egui::{EguiContexts, EguiGlobalSettings, EguiPlugin, EguiPrimaryContext
 
 pub struct UiPlugin;
 
-pub fn canvas_keys(input: Option<Res<bevy_egui::input::EguiWantsInput>>, desk: Option<Res<crate::encounter::Desk>>) -> bool {
+pub fn canvas_keys(
+    input: Option<Res<bevy_egui::input::EguiWantsInput>>,
+    desk: Option<Res<crate::encounter::Desk>>,
+) -> bool {
     !desk.is_some_and(|d| d.visible) && !input.is_some_and(|i| i.wants_any_keyboard_input())
 }
 
