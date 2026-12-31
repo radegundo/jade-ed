@@ -256,7 +256,7 @@ pub(super) fn show(ui: &mut egui::Ui, d: &mut Document) {
     let eye = model::ground(map, s.spawn).unwrap_or_default() + 1.6;
     for (i, a) in s.actors.iter().enumerate() {
         let at = v.plot(a.at);
-        if a.lane > 0. {
+        if s.lineup.is_none() && a.lane > 0. {
             let l = Vec2::Y * a.lane;
             let q = v.plot(a.at - l);
             let t = v.plot(a.at + l);
@@ -274,7 +274,15 @@ pub(super) fn show(ui: &mut egui::Ui, d: &mut Document) {
         if let Some(g) = a.wake.and_then(|k| s.gates.get(k)) {
             dashed(&p, v.plot(g.center()), at, GATE);
         }
-        if d.selected == Mark::Spawn || d.selected == Mark::Actor(i) {
+        if let Some(ids) = s.lineup {
+            let asleep = a.wake.is_some_and(|j| j >= d.woken);
+            label(
+                &p,
+                at + egui::vec2(11., 14.),
+                model::MACHINES[usize::from(ids[i]) - 1],
+                if asleep { DIM } else { GATE },
+            );
+        } else if d.selected == Mark::Spawn || d.selected == Mark::Actor(i) {
             let height = if a.kind == Kind::Sentry { 1.8 } else { 1.3 };
             let z = model::ground(map, a.at).unwrap_or_default() + height;
             let block = model::sight(map, s.spawn.extend(eye), a.at.extend(z));
@@ -377,12 +385,14 @@ pub(super) fn show(ui: &mut egui::Ui, d: &mut Document) {
         "PLAN   +X RIGHT   +Y UP",
         DIM,
     );
-    if map.sectors.iter().flat_map(|r| &r.walls).any(|e| {
-        matches!(
-            e.front.lower.as_deref(),
-            Some("jade/flight_rail.png" | "jade/flight_matinee.png")
-        )
-    }) {
+    if s.lineup.is_none()
+        && map.sectors.iter().flat_map(|r| &r.walls).any(|e| {
+            matches!(
+                e.front.lower.as_deref(),
+                Some("jade/flight_rail.png" | "jade/flight_matinee.png")
+            )
+        })
+    {
         label(
             &p,
             rect.left_top() + egui::vec2(14., 38.),

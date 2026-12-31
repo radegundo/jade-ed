@@ -2,7 +2,44 @@ use super::pigments::{self, Inks};
 use super::vent::{self, Vent};
 use crate::save::{SaveLine, SaveMap};
 use bevy::prelude::*;
-use serde::{Deserialize, Serialize};
+use serde::{Deserialize, Deserializer, Serialize};
+
+// Machine IDs match Nightfall Preview's Hunt roster, starting at 1.
+pub(super) const MACHINES: [&str; 16] = [
+    "STILT",
+    "SPUR",
+    "TOLL",
+    "SHEARS",
+    "WICK",
+    "NEEDLE",
+    "SHROUD",
+    "CHIME",
+    "SURVEYOR",
+    "WELDER",
+    "SWITCHMAN",
+    "PILE DRIVER",
+    "TENDER",
+    "LATTICE",
+    "MAGPIE",
+    "TURNTABLE",
+];
+pub(super) type Lineup = [u8; 3];
+pub(super) const DEFAULT_LINEUP: Lineup = [1, 8, 9];
+
+fn valid_lineup(ids: Lineup) -> bool {
+    ids.into_iter()
+        .all(|id| (1..=MACHINES.len()).contains(&usize::from(id)))
+}
+
+// Missing means classic patrols. An explicit null is a broken roster.
+fn read_lineup<'de, D: Deserializer<'de>>(d: D) -> Result<Option<Lineup>, D::Error> {
+    let ids = Lineup::deserialize(d)?;
+    if !valid_lineup(ids) {
+        return Err(serde::de::Error::custom("Machine IDs must be 1 through 16"));
+    }
+    Ok(Some(ids))
+}
+
 #[derive(Clone, Copy, PartialEq, Eq, Debug, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub(super) enum Kind {
@@ -55,6 +92,12 @@ pub(super) struct Sheet {
         skip_serializing_if = "Option::is_none"
     )]
     pub pigments: Option<Inks>,
+    #[serde(
+        default,
+        deserialize_with = "read_lineup",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub lineup: Option<Lineup>,
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(super) enum Mark {
@@ -115,7 +158,9 @@ impl Sheet {
         }
     }
     fn required_version(&self) -> u8 {
-        if self.pigments.is_some() {
+        if self.lineup.is_some() {
+            4
+        } else if self.pigments.is_some() {
             3
         } else if self.vent.is_some() {
             2
@@ -127,8 +172,13 @@ impl Sheet {
         self.pigments = pigments;
         self.version = self.required_version();
     }
+    pub fn set_lineup(&mut self, lineup: Option<Lineup>) {
+        self.lineup = lineup;
+        self.version = self.required_version();
+    }
     pub fn valid_version(&self) -> bool {
         self.version == self.required_version()
+            && self.lineup.is_none_or(valid_lineup)
             && self.vent.is_none_or(Vent::valid)
             && self
                 .pigments

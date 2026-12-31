@@ -614,9 +614,118 @@ fn station_colours_reject_partial_out_of_range_duplicate_and_flat_ramps() {
 }
 
 #[test]
-fn custom_station_preserves_pigments_through_vent_changes_and_playtest_staging() {
+fn machine_lineup_round_trips_by_slot_and_restores_classic_revisions() {
     let f = Fixture::new();
-    let (pair, rev) = f.p.load("nf_gallery", false).unwrap();
+    for (room, colours, version) in [
+        ("nf_gallery", false, 1),
+        ("nf_siding", false, 2),
+        ("nf_gallery", true, 3),
+        ("nf_siding", true, 3),
+    ] {
+        let name = format!("{room}_{version}");
+        let (mut pair, _) = f.p.load(room, false).unwrap();
+        if colours {
+            pair.sheet.set_pigments(Some(pigments::PRESETS[1]));
+        }
+        let first = f.p.save(&pair, &name, None).unwrap();
+        let (pair, rev) = f.p.load(&name, true).unwrap();
+        let mut d = Document::new(pair, rev);
+        let original = d.pair.sheet.clone();
+        let path =
+            f.p.library
+                .join(&name)
+                .join("v000001/assets/encounters")
+                .join(format!("{name}.json"));
+        let bytes = fs::read(&path).unwrap();
+        let data: serde_json::Value = serde_json::from_slice(&bytes).unwrap();
+        assert!(data.get("lineup").is_none());
+        assert_eq!(original.version, version);
+        d.pair.sheet.set_lineup(Some(model::DEFAULT_LINEUP));
+        assert!(d.history.observe(&d.pair.sheet, false));
+        let ids = [16, 1, 16];
+        d.pair.sheet.set_lineup(Some(ids));
+        assert!(d.history.observe(&d.pair.sheet, false));
+        d.restore(false);
+        assert_eq!(d.pair.sheet.lineup, Some([1, 8, 9]));
+        d.restore(false);
+        assert!(d.pair.sheet == original);
+        d.restore(true);
+        d.restore(true);
+        assert_eq!(d.pair.sheet.version, 4);
+        let next = f.p.save(&d.pair, &name, Some(&first)).unwrap();
+        let (mut custom, _) = f.p.load(&name, true).unwrap();
+        assert!(custom.sheet == d.pair.sheet);
+        assert_eq!(custom.sheet.lineup, Some(ids));
+        custom.sheet.set_lineup(None);
+        assert!(custom.sheet == original);
+        f.p.save(&custom, &name, Some(&next)).unwrap();
+        assert!(f.p.load(&name, true).unwrap().0.sheet == original);
+        assert_eq!(fs::read(path).unwrap(), bytes);
+    }
+}
+
+#[test]
+fn machine_lineup_rejects_bad_slots_and_wrong_versions() {
+    use serde_json::json;
+    let f = Fixture::new();
+    let (mut pair, _) = f.p.load("nf_siding", false).unwrap();
+    pair.sheet.set_lineup(Some(model::DEFAULT_LINEUP));
+    pair.sheet.set_pigments(Some(pigments::PRESETS[1]));
+    f.p.save(&pair, "machines", None).unwrap();
+    let path =
+        f.p.library
+            .join("machines/v000001/assets/encounters/machines.json");
+    let original: serde_json::Value = serde_json::from_slice(&fs::read(&path).unwrap()).unwrap();
+    let reject = |data| {
+        fs::write(&path, serde_json::to_vec(&data).unwrap()).unwrap();
+        assert!(f.p.load("machines", true).is_err());
+    };
+    for version in [0, 1, 2, 3, 5] {
+        let mut data = original.clone();
+        data["version"] = version.into();
+        reject(data);
+    }
+    let mut missing = original.clone();
+    missing.as_object_mut().unwrap().remove("lineup");
+    reject(missing);
+    for value in [
+        json!(null),
+        json!("189"),
+        json!([]),
+        json!([1, 8]),
+        json!([1, 8, 9, 10]),
+        json!([0, 8, 9]),
+        json!([1, 17, 9]),
+        json!([1, 8, -1]),
+        json!([1, 8, 256]),
+        json!([1, "8", 9]),
+        json!([1, 8.5, 9]),
+        json!([1, 8, null]),
+    ] {
+        let mut data = original.clone();
+        data["lineup"] = value;
+        reject(data);
+    }
+    pair.sheet.set_lineup(Some([1, 8, 17]));
+    assert!(matches!(
+        f.p.save(&pair, "bad", None),
+        Err(SaveFailure::Validation(_))
+    ));
+    assert!(f.p.check(&pair).is_err());
+    assert!(f.p.launch(&pair, "bad").is_err());
+}
+
+#[test]
+fn custom_station_preserves_pigments_through_vent_changes_and_playtest_staging() {
+    for lineup in [None, Some([4, 5, 6])] {
+        check_custom_station(lineup);
+    }
+}
+
+fn check_custom_station(lineup: Option<model::Lineup>) {
+    let f = Fixture::new();
+    let (mut pair, rev) = f.p.load("nf_gallery", false).unwrap();
+    pair.sheet.set_lineup(lineup);
     let mut d = Document::new(pair, rev);
     let original = d.pair.sheet.clone();
     let inks = pigments::PRESETS[2];
@@ -631,7 +740,9 @@ fn custom_station_preserves_pigments_through_vent_changes_and_playtest_staging()
             _ => s.set_pigments(None),
         }
         assert!(s.valid_version());
-        assert_eq!(s.version, if step == 4 { 1 } else { 3 });
+        assert_eq!(s.lineup, lineup);
+        let classic = if step == 4 { 1 } else { 3 };
+        assert_eq!(s.version, if lineup.is_some() { 4 } else { classic });
         assert!(d.history.observe(s, false));
         states.push(s.clone());
     }

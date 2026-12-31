@@ -4,7 +4,7 @@ Open a station, move a guard and launch the edited pair from the same window. Th
 
 ## Connect the game
 
-Use sibling checkouts of Jade-ed and [Jade](https://github.com/radegundo/jade) that support version 3 encounter files. Start in the Jade-ed repository root. The game must support `--check-encounter` and `--nightfall`.
+Use sibling checkouts of Jade-ed and [Jade](https://github.com/radegundo/jade). Start in the Jade-ed repository root. Jade builds Nightfall Preview by default, including support for [machine lineups](#choose-a-machine-lineup).
 
 ```sh
 (cd ../jade && cargo build --release --locked)
@@ -20,8 +20,20 @@ The asset root is the directory **containing** `assets/`. The game variable poin
 1. Select the sentry at (107, 50) in Gallery. Drag it one unit to the right, or enter 108 for its X coordinate. Try **Undo** and **Redo**.
 2. Scrub through Rest, Charge and Fire. Arrowheads show which way a gate must be crossed. A dashed line identifies the guard it wakes.
 3. Choose **Check** to run the game's validator. Give **Pair name** a new value such as `my_yard`. Choose **Save pair**. A revision stores the geometry and the encounter together.
-4. Choose **Playtest**. The editor validates a temporary copy and opens the game. Close its window to return to the desk. Use **V** for low motion and **M** for mute.
+4. Choose **Playtest**. The editor validates a temporary copy and opens the game. If the game opens paused, press **Esc** to resume. Use **V** for low motion and **M** for mute. Close the game window to return to the desk.
 5. Reopen the saved pair through **Open station** or run `cargo run --release --locked -- --encounters my_yard`.
+
+## Choose a machine lineup
+
+Point `JADE_NIGHTFALL_GAME` at the Preview executable from [Connect the game](#connect-the-game). **Check**, **Save pair** and **Playtest** all use it.
+
+1. Turn on **Preview machines** beside **Markers**. The first lineup is Stilt, Chime and Surveyor.
+2. Choose a machine beside each numbered guard. Repeats are allowed. Select a guard to edit its position, health, wake gate and first shot. The plan shows its starting point. Use **Playtest** to see how it moves and attacks.
+3. Use **Undo** and **Redo** to compare lineups. **Save pair** writes version 4, with `"lineup": [1, 8, 9]` for the default trio. Each number is a machine ID from 1 to 16, in actor order. Vents and colours remain optional.
+
+Turn off **Preview machines** to restore the saved sentry and flanker patrols. Save a new revision to use it in the regular game. **Undo** brings back the previous lineup.
+
+The regular game reads versions 1–3. To test that build separately, run `(cd ../jade && cargo build --release --locked --no-default-features --target-dir target/regular)` and point `JADE_NIGHTFALL_GAME` at `$JADE_NIGHTFALL_ASSET_ROOT/target/regular/release/jade` before starting Jade-ed.
 
 ## Change the station colours
 
@@ -45,7 +57,7 @@ If a prior project already uses the name `nf_siding`, open it from the saved lis
 
 ## Keep the drafts
 
-The map format stays the same. With stock colours, the encounter file uses **version 1** without a vent or **version 2** with one. Custom colours use **version 3** with or without a vent. For an older build, reset to stock and save a new revision. Remove the vent too if the build only reads version 1.
+The map format stays the same. With **Preview machines** off and stock colours, the encounter file uses **version 1** without a vent or **version 2** with one. Custom colours use **version 3** with or without a vent. For an older build, reset to stock and save a new revision. Remove the vent too if the build only reads version 1.
 
 Revisions live under `encounter-workshop/<name>/v000001/` and continue in numbered directories. The `CURRENT` file selects the saved revision. Back up the entire workshop. To share a particular revision, take the matching map and encounter JSON from its `assets/` subdirectories. Keep their names identical. Playtest uses disposable files, so use **Save pair** to retain edits.
 

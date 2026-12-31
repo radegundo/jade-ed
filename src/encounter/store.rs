@@ -208,7 +208,9 @@ impl Project {
                 .iter()
                 .any(|a| a.wake.is_some_and(|j| j >= sheet.gates.len()))
         {
-            return Err("Invalid encounter version, colours, vent, name or wake link".into());
+            return Err(
+                "Invalid encounter version, lineup, colours, vent, name or wake link".into(),
+            );
         }
         Ok((Pair { geometry, sheet }, rev))
     }
@@ -232,7 +234,7 @@ impl Project {
     }
     fn stage(&self, root: &Path, pair: &Pair, name: &str) -> Result<(), String> {
         if !pair.sheet.valid_version() {
-            return Err("Check sheet version, colours and vent.".into());
+            return Err("Check sheet version, lineup, colours and vent.".into());
         }
         Self::write_pair(root, pair, name)?;
         self.validate(root, name)
@@ -330,7 +332,7 @@ impl Project {
         let staged = scratch.0.join(&leaf);
         if !pair.sheet.valid_version() {
             return Err(SaveFailure::Validation(
-                "Check sheet version, colours and vent.".into(),
+                "Check sheet version, lineup, colours and vent.".into(),
             ));
         }
         Self::write_pair(&staged, pair, name)?;

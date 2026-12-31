@@ -10,6 +10,8 @@ Jade-ed is the Rust and Bevy map editor for [Jade](https://github.com/radegundo/
 
 Use the [encounter workshop](docs/Encounters.md) to place enemies, patrol triggers, vents and exits for Nightfall. Press **F6** to [change the station colours](docs/Encounters.md#change-the-station-colours), then choose **Playtest** to see them in Jade.
 
+With Jade Preview, [choose from 16 machines](docs/Encounters.md#choose-a-machine-lineup) for the three guard slots. Turn off **Preview machines** to restore their regular patrols.
+
 ## Run locally
 
 Use a graphics-capable desktop and a recent stable Rust toolchain. On Linux, install [Bevy’s native dependencies](https://github.com/bevyengine/bevy/blob/v0.19.0/docs/linux_dependencies.md) first. Use the `jade-ed` directory from the matching source pair. The full upstream checkout also contains a large legacy texture library.

@@ -421,6 +421,59 @@ fn number(ui: &mut egui::Ui, label: &str, v: &mut f32, speed: f32) {
         ui.add(egui::DragValue::new(v).speed(speed).max_decimals(2));
     });
 }
+fn markers(ui: &mut egui::Ui, d: &mut Document) {
+    let s = &mut d.pair.sheet;
+    let mut lineup = s.lineup;
+    ui.horizontal(|ui| {
+        ui.strong("Markers");
+        let mut enabled = lineup.is_some();
+        if ui.checkbox(&mut enabled, "Preview machines").changed() {
+            lineup = enabled.then_some(model::DEFAULT_LINEUP);
+        }
+    });
+    if lineup.is_some() {
+        ui.small("Requires Jade Preview. Turn off to restore patrols.");
+    }
+    for m in s.marks() {
+        let text = match m {
+            Mark::Spawn => "Player spawn".into(),
+            Mark::Actor(i) => format!("{}   {}", i + 1, s.actors[i].id),
+            Mark::Gate(i) => format!("Gate {}", i + 1),
+            Mark::Exit => "Exit".into(),
+            Mark::Vent => "Pressure vent".into(),
+        };
+        let clicked = if let (Mark::Actor(i), Some(ids)) = (m, &mut lineup) {
+            ui.horizontal(|ui| {
+                let button = egui::Button::selectable(d.selected == m, text.as_str()).truncate();
+                let clicked = ui
+                    .add_sized([92., 20.], button)
+                    .on_hover_text(text)
+                    .clicked();
+                let old = ids[i];
+                egui::ComboBox::from_id_salt(("machine", i))
+                    .width(132.)
+                    .selected_text(model::MACHINES[usize::from(old) - 1])
+                    .show_ui(ui, |ui| {
+                        for (id, name) in (1_u8..).zip(model::MACHINES) {
+                            ui.selectable_value(&mut ids[i], id, format!("{id:02}  {name}"));
+                        }
+                    });
+                clicked || ids[i] != old
+            })
+            .inner
+        } else {
+            ui.selectable_label(d.selected == m, text).clicked()
+        };
+        if clicked {
+            d.selected = m;
+            d.placing_vent = false;
+        }
+    }
+    if s.lineup != lineup {
+        s.set_lineup(lineup);
+    }
+}
+
 fn properties(ui: &mut egui::Ui, d: &mut Document) {
     let s = &mut d.pair.sheet;
     let heading = ui.label(egui::RichText::new("Station").strong());
@@ -438,19 +491,8 @@ fn properties(ui: &mut egui::Ui, d: &mut Document) {
     });
     number(ui, "Deadline (0 = off)", &mut s.deadline, 0.5);
     ui.separator();
-    ui.label(egui::RichText::new("Markers").strong());
-    for m in s.marks() {
-        let text = match m {
-            Mark::Spawn => "Player spawn".into(),
-            Mark::Actor(i) => format!("{}   {}", i + 1, s.actors[i].id),
-            Mark::Gate(i) => format!("Gate {}", i + 1),
-            Mark::Exit => "Exit".into(),
-            Mark::Vent => "Pressure vent".into(),
-        };
-        if ui.selectable_value(&mut d.selected, m, text).clicked() {
-            d.placing_vent = false;
-        }
-    }
+    markers(ui, d);
+    let s = &mut d.pair.sheet;
     ui.horizontal(|ui| {
         if ui
             .add_enabled(s.gates.len() < 2, egui::Button::new("+ Gate"))
@@ -547,22 +589,24 @@ fn properties(ui: &mut egui::Ui, d: &mut Document) {
                 ui.label("Health");
                 ui.add(egui::DragValue::new(&mut a.health).range(1..=3));
             });
-            ui.horizontal(|ui| {
-                for (k, label) in [(Kind::Sentry, "Sentry"), (Kind::Flanker, "Flanker")] {
-                    if ui.selectable_value(&mut a.kind, k, label).changed() {
-                        a.lane = if k == Kind::Flanker { 3. } else { 0. };
-                    }
-                }
-            });
-            if a.kind == Kind::Flanker {
+            if s.lineup.is_none() {
                 ui.horizontal(|ui| {
-                    ui.label("Lane ±Y");
-                    ui.add(
-                        egui::DragValue::new(&mut a.lane)
-                            .speed(0.1)
-                            .range(2.0..=10.0),
-                    );
+                    for (k, label) in [(Kind::Sentry, "Sentry"), (Kind::Flanker, "Flanker")] {
+                        if ui.selectable_value(&mut a.kind, k, label).changed() {
+                            a.lane = if k == Kind::Flanker { 3. } else { 0. };
+                        }
+                    }
                 });
+                if a.kind == Kind::Flanker {
+                    ui.horizontal(|ui| {
+                        ui.label("Lane ±Y");
+                        ui.add(
+                            egui::DragValue::new(&mut a.lane)
+                                .speed(0.1)
+                                .range(2.0..=10.0),
+                        );
+                    });
+                }
             }
             ui.horizontal(|ui| {
                 ui.label("First fire (s)");
@@ -616,7 +660,9 @@ fn properties(ui: &mut egui::Ui, d: &mut Document) {
             if !model::clear_point(&d.pair.geometry, s.spawn) {
                 ui.colored_label(plan::ALERT, "Blocked spawn clearance");
             }
-            ui.small("Sight lines start at the player eye.");
+            if s.lineup.is_none() {
+                ui.small("Sight lines start at the player eye.");
+            }
         }
     }
     ui.separator();
@@ -626,15 +672,19 @@ fn properties(ui: &mut egui::Ui, d: &mut Document) {
         return;
     }
     d.vent_preview = Default::default();
-    ui.add(
-        egui::Slider::new(&mut d.clock, 0.0..=23.)
-            .suffix(" s")
-            .text("Since wake"),
-    );
+    if s.lineup.is_none() {
+        ui.add(
+            egui::Slider::new(&mut d.clock, 0.0..=23.)
+                .suffix(" s")
+                .text("Since wake"),
+        );
+    }
     if !s.gates.is_empty() {
         ui.add(egui::Slider::new(&mut d.woken, 0..=s.gates.len()).text("Gates crossed"));
     }
-    if let Mark::Actor(i) = d.selected {
+    if s.lineup.is_some() {
+        ui.small("Use Playtest to see machine movement and attacks.");
+    } else if let Mark::Actor(i) = d.selected {
         let first = d.pair.sheet.actors[i].first;
         ui.horizontal(|ui| {
             for (text, t) in [("Rest", 0.), ("Charge", first - 0.18), ("Fire", first)] {
