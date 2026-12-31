@@ -4,7 +4,7 @@ Open a station, move a guard and launch the edited pair from the same window. Th
 
 ## Connect the game
 
-Use sibling checkouts of this branch and [Jade](https://github.com/radegundo/jade) with the matching Steam Siding build. Start in the Jade-ed repository root. The game must support `--check-encounter` and `--nightfall`.
+Use sibling checkouts of Jade-ed and [Jade](https://github.com/radegundo/jade) that support version 3 encounter files. Start in the Jade-ed repository root. The game must support `--check-encounter` and `--nightfall`.
 
 ```sh
 (cd ../jade && cargo build --release --locked)
@@ -23,15 +23,29 @@ The asset root is the directory **containing** `assets/`. The game variable poin
 4. Choose **Playtest**. The editor validates a temporary copy and opens the game. Close its window to return to the desk. Use **V** for low motion and **M** for mute.
 5. Reopen the saved pair through **Open station** or run `cargo run --release --locked -- --encounters my_yard`.
 
+## Change the station colours
+
+Press **F6** or click **Colours** beside **Station**. The preview shows the masonry (1–5) and reflected light (6–8). Enemies and the HUD keep their own colours.
+
+1. Start with the current colours or copy a preset with **F1** Boiler, **F2** Gallery, **F3** Platform or **F4** Siding.
+2. Click a swatch or press **1–8** outside a text field. Drag the RGB values or press **F7** to focus **Hex**. Try Gallery, select **8**, then press **F7**, **Ctrl+A** and type `92ECFF` for pale blue light.
+3. Keep all eight colours distinct. Each group must run from dark to light. Choose **Apply** or press **Ctrl+Enter**. **Undo** and **Redo** cover the whole change in one step. **Esc** discards the draft.
+
+To remove custom colours, press **F5** for **Reset to stock**, then **Apply**. The editor recognises a renamed station by its layout. Unrecognised layouts use Boiler Floor. Picking a preset still counts as a custom palette, even if it matches the station.
+
+Choose **Playtest** to see the result and **Save pair** to keep it.
+
 ## Edit a pressure vent
 
 Choose **Open station → Steam Siding** to edit the existing grate. To create one on another plan, choose **+ Vent** and click a clear patch of floor. Drag the centre or use the coordinate fields. **Rotate 90°** turns both the six-by-three footprint and the warning arrow. Undo and redo also restore timing changes.
 
 Adjust **Idle**, **Warning**, **Blast** and **Cooldown** in ticks at 120 ticks per second. Choose **First shot** to preview a cycle, then pause or scrub the tick slider. The stock warning begins at tick 180 and release at 288. The cycle repeats at 462. Leave space for a route around the plate. Check the pair and use a new name before playtesting.
 
-A station with a vent uses encounter version 2. Removing the vent returns it to version 1. The map format stays the same. Keep both JSON files from the same revision. If a prior project already uses the name `nf_siding`, open it from the saved list and save under a fresh name.
+If a prior project already uses the name `nf_siding`, open it from the saved list and save under a fresh name.
 
 ## Keep the drafts
+
+The map format stays the same. With stock colours, the encounter file uses **version 1** without a vent or **version 2** with one. Custom colours use **version 3** with or without a vent. For an older build, reset to stock and save a new revision. Remove the vent too if the build only reads version 1.
 
 Revisions live under `encounter-workshop/<name>/v000001/` and continue in numbered directories. The `CURRENT` file selects the saved revision. Back up the entire workshop. To share a particular revision, take the matching map and encounter JSON from its `assets/` subdirectories. Keep their names identical. Playtest uses disposable files, so use **Save pair** to retain edits.
 

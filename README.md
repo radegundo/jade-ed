@@ -8,7 +8,7 @@ Jade-ed is the Rust and Bevy map editor for [Jade](https://github.com/radegundo/
 
 [First edit](#first-edit) · [Controls](#controls) · [Open in Jade](#open-in-jade) · [Architecture](GUIDE.md)
 
-Use the [encounter workshop](docs/Encounters.md) to edit enemy placement, patrol triggers and exits for Nightfall, then play the station in Jade.
+Use the [encounter workshop](docs/Encounters.md) to place enemies, patrol triggers, vents and exits for Nightfall. Press **F6** to [change the station colours](docs/Encounters.md#change-the-station-colours), then choose **Playtest** to see them in Jade.
 
 ## Run locally
 
