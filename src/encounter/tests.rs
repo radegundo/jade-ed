@@ -511,3 +511,221 @@ fn siding_template_keeps_its_train_and_rotated_vent_when_saved_as_a_new_pair() {
     assert_eq!(still.sheet.vent.unwrap().quarter, 1);
     assert_eq!(still.sheet.vent.unwrap().warning, 108);
 }
+
+#[test]
+fn station_colours_match_renamed_geometry_and_keep_old_revisions_intact() {
+    let f = Fixture::new();
+    for (index, (name, _)) in ROOMS.into_iter().enumerate() {
+        let (mut pair, _) = f.p.load(name, false).unwrap();
+        let target = format!("ink_{name}");
+        let legacy = pair.sheet.version;
+        assert!(pair.sheet.pigments.is_none());
+        let first = f.p.save(&pair, &target, None).unwrap();
+        let original =
+            f.p.library
+                .join(&target)
+                .join("v000001/assets/encounters")
+                .join(format!("{target}.json"));
+        let bytes = fs::read(&original).unwrap();
+        assert!(
+            !serde_json::from_slice::<serde_json::Value>(&bytes)
+                .unwrap()
+                .as_object()
+                .unwrap()
+                .contains_key("pigments")
+        );
+        let (reopened, _) = f.p.load(&target, true).unwrap();
+        assert_eq!(pigments::stock(&reopened.geometry), index);
+        assert_eq!(reopened.sheet.version, legacy);
+        let mut inks = pigments::PRESETS[(index + 1) % 4];
+        inks[7] = 0x92ecff;
+        pair.sheet.set_pigments(Some(inks));
+        let next = f.p.save(&pair, &target, Some(&first)).unwrap();
+        let (mut custom, _) = f.p.load(&target, true).unwrap();
+        assert_eq!(custom.sheet.version, 3);
+        assert_eq!(custom.sheet.pigments, Some(inks));
+        assert_eq!(custom.sheet.vent, pair.sheet.vent);
+        custom.sheet.set_pigments(None);
+        assert_eq!(custom.sheet.version, legacy);
+        f.p.save(&custom, &target, Some(&next)).unwrap();
+        assert!(f.p.load(&target, true).unwrap().0.sheet == reopened.sheet);
+        assert_eq!(fs::read(original).unwrap(), bytes);
+        custom.geometry.sectors[0].floor_texture = "another.png".into();
+        assert_eq!(pigments::stock(&custom.geometry), index);
+        custom.geometry.sectors[0].ceiling_height += 1.;
+        assert_eq!(pigments::stock(&custom.geometry), 0);
+    }
+}
+
+#[test]
+fn station_colours_reject_partial_out_of_range_duplicate_and_flat_ramps() {
+    let f = Fixture::new();
+    let (mut pair, _) = f.p.load("nf_siding", false).unwrap();
+    let name = "bad_print";
+    pair.sheet.set_pigments(Some(pigments::PRESETS[1]));
+    f.p.save(&pair, name, None).unwrap();
+    let path =
+        f.p.library
+            .join("bad_print/v000001/assets/encounters/bad_print.json");
+    let original: serde_json::Value = serde_json::from_slice(&fs::read(&path).unwrap()).unwrap();
+    let reject = |value| {
+        fs::write(&path, serde_json::to_vec(&value).unwrap()).unwrap();
+        assert!(f.p.load(name, true).is_err());
+    };
+    for version in [0, 1, 2, 4] {
+        let mut data = original.clone();
+        data["version"] = version.into();
+        reject(data);
+    }
+    let mut missing = original.clone();
+    missing.as_object_mut().unwrap().remove("pigments");
+    reject(missing);
+    let mut vent = original.clone();
+    vent["vent"]["warning"] = 0.into();
+    reject(vent);
+    use serde_json::json;
+    for malformed in [
+        json!(null),
+        json!([0, 1, 2, 3, 4, 5, 6]),
+        json!([0, 1, 2, 3, 4, 5, 6, 7, 8]),
+        json!([-1, 1, 2, 3, 4, 5, 6, 7]),
+        json!([0.1, 1, 2, 3, 4, 5, 6, 7]),
+        json!([0, 1, 2, 3, 4, 5, 6, 16777216]),
+        json!([0, 1, 2, 3, 4, 2, 5, 6]),
+        json!([0, 1, 3, 2, 4, 5, 6, 7]),
+        json!([0, 1, 2, 3, 4, 5, 7, 6]),
+        // Different triplets with exactly equal integer luma.
+        json!([0, 1, 2, 0x303030, 0x412661, 3, 4, 5]),
+    ] {
+        let mut data = original.clone();
+        data["pigments"] = malformed;
+        reject(data);
+    }
+    pair.sheet
+        .set_pigments(Some([0, 1, 2, 3, 4, 5, 6, 0xffffff]));
+    assert!(pair.sheet.valid_version());
+    pair.sheet.version = 2;
+    assert!(matches!(
+        f.p.save(&pair, "invalid", None),
+        Err(SaveFailure::Validation(_))
+    ));
+    assert!(f.p.check(&pair).is_err());
+    assert!(f.p.launch(&pair, "invalid").is_err());
+}
+
+#[test]
+fn custom_station_preserves_pigments_through_vent_changes_and_playtest_staging() {
+    let f = Fixture::new();
+    let (pair, rev) = f.p.load("nf_gallery", false).unwrap();
+    let mut d = Document::new(pair, rev);
+    let original = d.pair.sheet.clone();
+    let inks = pigments::PRESETS[2];
+    let mut states = vec![original];
+    for step in 0..5 {
+        let s = &mut d.pair.sheet;
+        match step {
+            0 => s.set_pigments(Some(inks)),
+            1 => s.add_vent(Vec2::new(64., 54.)),
+            2 => s.vent.as_mut().unwrap().rotate(),
+            3 => s.remove(Mark::Vent),
+            _ => s.set_pigments(None),
+        }
+        assert!(s.valid_version());
+        assert_eq!(s.version, if step == 4 { 1 } else { 3 });
+        assert!(d.history.observe(s, false));
+        states.push(s.clone());
+    }
+    for previous in states.iter().rev().skip(1) {
+        d.restore(false);
+        assert!(d.pair.sheet == *previous);
+    }
+    assert!(!d.history.dirty(&d.pair.sheet));
+    for next in states.iter().skip(1).take(3) {
+        d.restore(true);
+        assert!(d.pair.sheet == *next);
+    }
+    // The fixture only exercises staging. Actual gameplay uses the paired binary.
+    let preview = f.p.launch(&d.pair, "custom").unwrap();
+    let staged = fs::read_dir(&f.p.library)
+        .unwrap()
+        .next()
+        .unwrap()
+        .unwrap()
+        .path();
+    let bytes = fs::read(staged.join("assets/encounters/custom.json")).unwrap();
+    let mut expected = d.pair.sheet.clone();
+    expected.map = "custom".into();
+    assert!(serde_json::from_slice::<Sheet>(&bytes).unwrap() == expected);
+    drop(preview);
+    assert!(!staged.exists());
+}
+
+#[test]
+fn station_colour_dialog_stages_keyboard_edits_until_apply_and_resets_to_stock() {
+    use egui::{Event, Key, Modifiers};
+    let f = Fixture::new();
+    let mut desk = Desk::default();
+    let (pair, rev) = f.p.load("nf_siding", false).unwrap();
+    desk.install(pair, rev);
+    let ctx = egui::Context::default();
+    let frame = |desk: &mut Desk, events| {
+        let _ = ctx.run_ui(
+            egui::RawInput {
+                screen_rect: Some(egui::Rect::from_min_size(
+                    egui::Pos2::ZERO,
+                    egui::vec2(740., 420.),
+                )),
+                events,
+                ..default()
+            },
+            |ui| desk.show(ui.ctx()),
+        );
+    };
+    let key = |key, modifiers| Event::Key {
+        key,
+        physical_key: None,
+        pressed: true,
+        repeat: false,
+        modifiers,
+    };
+    let tap = |desk: &mut Desk, k| frame(desk, vec![key(k, Modifiers::NONE)]);
+    let apply = |desk: &mut Desk| frame(desk, vec![key(Key::Enter, Modifiers::COMMAND)]);
+    frame(&mut desk, vec![]);
+    tap(&mut desk, Key::F6);
+    tap(&mut desk, Key::F3);
+    tap(&mut desk, Key::Escape);
+    let d = desk.doc.as_ref().unwrap();
+    assert!(d.palette.is_none() && !d.history.can_undo());
+    for k in [Key::F6, Key::F2, Key::Num8, Key::F7] {
+        tap(&mut desk, k);
+    }
+    let replace = |desk: &mut Desk, hex: &str| {
+        frame(
+            desk,
+            vec![key(Key::A, Modifiers::COMMAND), Event::Text(hex.into())],
+        )
+    };
+    replace(&mut desk, "000000");
+    apply(&mut desk);
+    let d = desk.doc.as_ref().unwrap();
+    assert!(d.palette.is_some() && d.pair.sheet.pigments.is_none());
+    tap(&mut desk, Key::F7);
+    replace(&mut desk, "#92ecff");
+    apply(&mut desk);
+    let mut inks = pigments::PRESETS[1];
+    inks[7] = 0x92ecff;
+    let d = desk.doc.as_mut().unwrap();
+    assert_eq!(d.pair.sheet.pigments, Some(inks));
+    assert!(d.palette.is_none());
+    d.restore(false);
+    assert!(!d.history.can_undo());
+    assert_eq!(d.pair.sheet.version, 2);
+    d.restore(true);
+    assert_eq!(d.pair.sheet.pigments, Some(inks));
+    tap(&mut desk, Key::F6);
+    tap(&mut desk, Key::F5);
+    apply(&mut desk);
+    let d = desk.doc.as_ref().unwrap();
+    assert_eq!(d.pair.sheet.version, 2);
+    assert!(!d.history.dirty(&d.pair.sheet));
+}

@@ -1,5 +1,7 @@
 //! Nightfall station sheets share Jade-ed's validated map geometry and undo semantics.
+mod ink;
 mod model;
+mod pigments;
 mod plan;
 mod store;
 #[cfg(test)]
@@ -39,6 +41,8 @@ const ROOMS: [(&str, &str); 4] = [
 
 struct Document {
     pair: Pair,
+    stock: usize,
+    palette: Option<ink::Draft>,
     history: History<Sheet>,
     origin: Option<Revision>,
     selected: Mark,
@@ -53,6 +57,8 @@ impl Document {
     fn new(pair: Pair, origin: Option<Revision>) -> Self {
         Self {
             history: History::new(&pair.sheet),
+            stock: pigments::stock(&pair.geometry),
+            palette: None,
             pair,
             origin,
             selected: Mark::Spawn,
@@ -234,6 +240,15 @@ impl Desk {
 
     pub fn show(&mut self, ctx: &egui::Context) {
         let bounds = ctx.content_rect();
+        if self.save_failure.is_none()
+            && self.open_request.is_none()
+            && let Some(d) = self.doc.as_mut()
+            && d.palette.is_none()
+            && !ctx.input(|i| i.pointer.any_down())
+            && ctx.input_mut(|i| i.consume_key(egui::Modifiers::NONE, egui::Key::F6))
+        {
+            d.palette = Some(ink::Draft::new(d.stock, d.pair.sheet.pigments));
+        }
         let mut save_requested = self.save_failure.is_none()
             && self.open_request.is_none()
             && ctx.input(|i| {
@@ -391,6 +406,10 @@ impl Desk {
                 });
                 d.history.observe(&d.pair.sheet, dragging);
             });
+        if let Some(d) = self.doc.as_mut().filter(|d| d.palette.is_some()) {
+            ink::dialog(ctx, d);
+            return;
+        }
         if self.recovery_dialog(ctx) || save_requested {
             self.save_pair();
         }
@@ -404,7 +423,11 @@ fn number(ui: &mut egui::Ui, label: &str, v: &mut f32, speed: f32) {
 }
 fn properties(ui: &mut egui::Ui, d: &mut Document) {
     let s = &mut d.pair.sheet;
-    ui.label(egui::RichText::new("Station").strong());
+    let heading = ui.label(egui::RichText::new("Station").strong());
+    let inks = s.pigments.unwrap_or(pigments::PRESETS[d.stock]);
+    if ink::button(ui, heading.rect, inks) && d.palette.is_none() {
+        d.palette = Some(ink::Draft::new(d.stock, s.pigments));
+    }
     ui.horizontal(|ui| {
         ui.label("HUD title");
         ui.add(

@@ -1,3 +1,4 @@
+use super::pigments::{self, Inks};
 use super::vent::{self, Vent};
 use crate::save::{SaveLine, SaveMap};
 use bevy::prelude::*;
@@ -48,6 +49,12 @@ pub(super) struct Sheet {
         skip_serializing_if = "Option::is_none"
     )]
     pub vent: Option<Vent>,
+    #[serde(
+        default,
+        deserialize_with = "pigments::read_present",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub pigments: Option<Inks>,
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(super) enum Mark {
@@ -104,21 +111,36 @@ impl Sheet {
     pub fn add_vent(&mut self, at: Vec2) {
         if self.vent.is_none() && at.is_finite() {
             self.vent = Some(Vent::new(at));
-            self.version = 2;
+            self.version = self.required_version();
         }
     }
-    pub fn valid_version(&self) -> bool {
-        match self.vent {
-            Some(vent) => self.version == 2 && vent.valid(),
-            None => self.version == 1,
+    fn required_version(&self) -> u8 {
+        if self.pigments.is_some() {
+            3
+        } else if self.vent.is_some() {
+            2
+        } else {
+            1
         }
+    }
+    pub fn set_pigments(&mut self, pigments: Option<Inks>) {
+        self.pigments = pigments;
+        self.version = self.required_version();
+    }
+    pub fn valid_version(&self) -> bool {
+        self.version == self.required_version()
+            && self.vent.is_none_or(Vent::valid)
+            && self
+                .pigments
+                .as_ref()
+                .is_none_or(|p| pigments::validate(p).is_ok())
     }
     pub fn remove(&mut self, m: Mark) {
         match m {
             Mark::Exit => self.exit = None,
             Mark::Vent => {
                 self.vent = None;
-                self.version = 1;
+                self.version = self.required_version();
             }
             Mark::Gate(i) if i < self.gates.len() => {
                 self.gates.remove(i);
