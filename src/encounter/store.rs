@@ -1,4 +1,4 @@
-use super::model::Sheet;
+use super::{HIGH_LINE_START, ROOMS, model::Sheet};
 use crate::save::{SaveMap, checked_geometry};
 use std::{
     fs,
@@ -185,6 +185,13 @@ impl Project {
             .collect();
         names.sort();
         names
+    }
+    // A real workshop revision can predate Steam Siding or a High Line
+    // template. The menu offers both sources explicitly. The command line
+    // favours the author's pair while the original reserved names stay stock.
+    pub fn prefers_saved(&self, name: &str) -> bool {
+        !ROOMS.iter().any(|&(id, _)| id == name)
+            || (!LEGACY.contains(&name) && self.revision(name).is_ok())
     }
     fn revision(&self, name: &str) -> Result<Revision, String> {
         if !valid(name) {
@@ -386,6 +393,13 @@ impl Project {
         if !valid(name) {
             return Err("Invalid playtest name".into());
         }
+        // Even a pre-existing, identically named workshop revision is a
+        // single encounter. Never opt it into the game's stock crew sequence.
+        let name = if ROOMS[HIGH_LINE_START..].iter().any(|&(id, _)| id == name) {
+            "preview"
+        } else {
+            name
+        };
         self.stage(&temp.0, pair, name)?;
         let child = self
             .command(&temp.0)?

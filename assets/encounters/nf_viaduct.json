@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "map": "nf_viaduct",
+  "title": "VIADUCT",
+  "spawn": [
+    50,
+    50
+  ],
+  "actors": [
+    {
+      "id": "point",
+      "at": [
+        89,
+        51
+      ],
+      "health": 3,
+      "kind": "sentry",
+      "lane": 0,
+      "wake": null,
+      "first": 2.15
+    },
+    {
+      "id": "port",
+      "at": [
+        75,
+        88
+      ],
+      "health": 3,
+      "kind": "sentry",
+      "lane": 0,
+      "wake": null,
+      "first": 3.0
+    },
+    {
+      "id": "rear",
+      "at": [
+        52,
+        116
+      ],
+      "health": 3,
+      "kind": "sentry",
+      "lane": 0,
+      "wake": null,
+      "first": 3.85
+    }
+  ],
+  "gates": [],
+  "exit": [
+    362,
+    79
+  ],
+  "deadline": 0
+}

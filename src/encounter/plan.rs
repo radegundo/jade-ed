@@ -508,6 +508,28 @@ mod tests {
         assert!((px.x + py.y).abs() < 1e-4);
     }
     #[test]
+    fn high_line_fits_both_small_and_wide_plans_and_keeps_each_marker_pickable() {
+        use super::super::{HIGH_LINE_START, Project, ROOMS};
+        let project = Project::default();
+        for &(name, _) in &ROOMS[HIGH_LINE_START..] {
+            let (pair, _) = project.load(name, false).unwrap();
+            for size in [egui::vec2(416., 245.), egui::vec2(1280., 590.)] {
+                let area = Rect::from_min_size(egui::pos2(288., 102.), size);
+                let view = View::fit(&pair.geometry.vertices, area);
+                for &point in &pair.geometry.vertices {
+                    assert!(area.shrink(50.).contains(view.plot(point)), "{name}");
+                }
+                for mark in pair.sheet.marks() {
+                    let at = pair.sheet.position(mark).unwrap();
+                    let pointer = view.plot(at);
+                    assert_eq!(pick(&pair.sheet, &view, pointer), Some(mark), "{name}");
+                    assert!(view.world(pointer).distance(at) < 0.001);
+                }
+            }
+        }
+    }
+
+    #[test]
     fn vent_picks_the_rotated_six_by_three_footprint_and_leaves_other_markers_selectable() {
         let mut s = Sheet::defaults();
         let at = Vec2::new(80., 30.);

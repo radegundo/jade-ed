@@ -6,7 +6,7 @@ use std::sync::OnceLock;
 pub(super) type Inks = [u32; 8];
 
 // Order follows ROOMS and Nightfall's default stock in nightfall/light.rs.
-pub(super) const PRESETS: [Inks; 4] = [
+pub(super) const PRESETS: [Inks; super::ROOMS.len()] = [
     [
         0x0b0b11, 0x1b1924, 0x33303c, 0x555360, 0x96939b, 0x58202a, 0xa7302a, 0xf3ac87,
     ],
@@ -18,6 +18,15 @@ pub(super) const PRESETS: [Inks; 4] = [
     ],
     [
         0x0c0d10, 0x191e21, 0x2a3a3b, 0x4c6060, 0x95a3a0, 0x612f25, 0xbb5530, 0xffcd86,
+    ],
+    [
+        0x0e0b0c, 0x211c1a, 0x393336, 0x625451, 0xa2998c, 0x632122, 0xba3924, 0xffcb82,
+    ],
+    [
+        0x080e13, 0x141e25, 0x273b42, 0x425d62, 0x829e9d, 0x54232a, 0xa7342b, 0xf5c584,
+    ],
+    [
+        0x09090f, 0x171720, 0x323441, 0x51556a, 0x9295a7, 0x611c29, 0xc93225, 0xffce97,
     ],
 ];
 
@@ -51,13 +60,16 @@ pub(super) fn validate(palette: &Inks) -> Result<(), String> {
 // The game recognises its architecture by geometry. A renamed station keeps
 // its stock. A new drawing uses Boiler Floor, including after a sector edit.
 pub(super) fn stock(map: &SaveMap) -> usize {
-    static PLANS: OnceLock<[SaveMap; 4]> = OnceLock::new();
+    static PLANS: OnceLock<[SaveMap; super::ROOMS.len()]> = OnceLock::new();
     let plans = PLANS.get_or_init(|| {
         [
             include_str!("../../assets/maps/nightfall.json"),
             include_str!("../../assets/maps/nf_gallery.json"),
             include_str!("../../assets/maps/nf_platform.json"),
             include_str!("../../assets/maps/nf_siding.json"),
+            include_str!("../../assets/maps/nf_freight.json"),
+            include_str!("../../assets/maps/nf_spillway.json"),
+            include_str!("../../assets/maps/nf_viaduct.json"),
         ]
         .map(|json| serde_json::from_str(json).expect("bundled station plan"))
     });

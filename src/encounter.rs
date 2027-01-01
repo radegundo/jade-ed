@@ -32,11 +32,15 @@ pub(crate) fn poll_playtest(
     }
 }
 
-const ROOMS: [(&str, &str); 4] = [
+const HIGH_LINE_START: usize = 4;
+const ROOMS: [(&str, &str); 7] = [
     ("nightfall", "Boiler Floor"),
     ("nf_gallery", "Gallery"),
     ("nf_platform", "Platform"),
     ("nf_siding", "Steam Siding"),
+    ("nf_freight", "Freight Yard"),
+    ("nf_spillway", "Spillway"),
+    ("nf_viaduct", "Viaduct"),
 ];
 
 struct Document {
@@ -126,10 +130,7 @@ impl Default for Desk {
         };
         if direct {
             let n = initial.as_deref().unwrap_or("nightfall");
-            // An earlier workshop may already have a drawing called nf_siding.
-            // Keep it reachable by name. Open station always lists the template.
-            let user_pair = n == "nf_siding" && s.project.saved().iter().any(|name| name == n);
-            s.load(n, user_pair || !ROOMS.iter().any(|(key, _)| *key == n));
+            s.load(n, s.project.prefers_saved(n));
         }
         s
     }
@@ -187,6 +188,50 @@ impl Desk {
             self.open_request = Some((n, saved));
         } else {
             self.load(&n, saved)
+        }
+    }
+    fn station_menu(&mut self, ui: &mut egui::Ui) {
+        let mut choice = None;
+        let height = (ui.ctx().content_rect().height() - 112.).clamp(72., 440.);
+        ui.set_width(206.);
+        egui::ScrollArea::vertical()
+            .id_salt("station-library")
+            .max_height(height)
+            .show(ui, |ui| {
+                if self.sector_import.is_some() {
+                    if ui.button("Current sector geometry").clicked() {
+                        choice = Some(("@sector".into(), false));
+                    }
+                    ui.separator();
+                }
+                ui.small("Nightfall");
+                for (i, (name, title)) in ROOMS.into_iter().enumerate() {
+                    if i == HIGH_LINE_START {
+                        ui.separator();
+                        ui.small("High Line");
+                    }
+                    if ui.button(title).clicked() {
+                        choice = Some((name.into(), false));
+                    }
+                }
+                let saves = self.project.saved();
+                if !saves.is_empty() {
+                    ui.separator();
+                    ui.small("Saved pairs");
+                }
+                for name in saves {
+                    if ui
+                        .add(egui::Button::new(name.as_str()).truncate())
+                        .on_hover_text(name.as_str())
+                        .clicked()
+                    {
+                        choice = Some((name, true));
+                    }
+                }
+            });
+        if let Some((name, saved)) = choice {
+            self.request(name, saved);
+            ui.close();
         }
     }
     fn save_pair(&mut self) {
@@ -275,30 +320,7 @@ impl Desk {
                 ui.horizontal(|ui| {
                     ui.heading("Encounter plan");
                     ui.separator();
-                    ui.menu_button("Open station", |ui| {
-                        if self.sector_import.is_some()
-                            && ui.button("Current sector geometry").clicked()
-                        {
-                            self.request("@sector".into(), false);
-                            ui.close();
-                        }
-                        for (n, title) in ROOMS {
-                            if ui.button(title).clicked() {
-                                self.request(n.into(), false);
-                                ui.close()
-                            }
-                        }
-                        let saves = self.project.saved();
-                        if !saves.is_empty() {
-                            ui.separator();
-                        }
-                        for n in saves {
-                            if ui.button(&n).clicked() {
-                                self.request(n, true);
-                                ui.close()
-                            }
-                        }
-                    });
+                    ui.menu_button("Open station", |ui| self.station_menu(ui));
                     if ui.button("Sector editor").clicked() {
                         self.visible = false;
                     }

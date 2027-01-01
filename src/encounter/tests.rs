@@ -38,7 +38,9 @@ impl Drop for Fixture {
 #[test]
 fn station_templates_load_with_the_distinct_course_and_test_maps_present() {
     let f = Fixture::new();
+    assert_eq!(ROOMS.len(), 7);
     for (n, _) in ROOMS {
+        assert!(!f.p.prefers_saved(n));
         let (pair, rev) = f.p.load(n, false).unwrap();
         assert!(rev.is_none());
         assert_eq!(pair.sheet.map, n);
@@ -56,6 +58,94 @@ fn station_templates_load_with_the_distinct_course_and_test_maps_present() {
     ] {
         assert!(f.p.assets.join(format!("maps/{n}.json")).is_file());
         assert!(f.p.load(n, false).is_err());
+    }
+}
+#[test]
+fn high_line_round_trips_three_actor_copies_and_preserves_originals() {
+    let f = Fixture::new();
+    for (i, (name, title, exit)) in [
+        ("nf_freight", "FREIGHT", Vec2::new(309., 64.)),
+        ("nf_spillway", "SPILLWAY", Vec2::new(216., 254.)),
+        ("nf_viaduct", "VIADUCT", Vec2::new(362., 79.)),
+    ]
+    .into_iter()
+    .enumerate()
+    {
+        let stock = HIGH_LINE_START + i;
+        assert_eq!(ROOMS[stock].0, name);
+        let (mut pair, _) = f.p.load(name, false).unwrap();
+        let original = pair.sheet.clone();
+        assert_eq!(original.version, 1);
+        assert_eq!(original.title, title);
+        assert_eq!(original.exit, Some(exit));
+        assert_eq!(original.actors.len(), 3);
+        assert_eq!(pair.geometry.sectors.len(), 7);
+        for mark in original.marks() {
+            assert!(
+                model::clear_point(&pair.geometry, original.position(mark).unwrap()),
+                "{name} {mark:?}"
+            );
+        }
+        assert_eq!(pigments::stock(&pair.geometry), stock);
+        pigments::validate(&pigments::PRESETS[stock]).unwrap();
+        f.p.check(&pair).unwrap();
+        assert!(matches!(
+            f.p.save(&pair, name, None),
+            Err(SaveFailure::Name)
+        ));
+        pair.sheet.actors[0].health -= 1;
+        pair.sheet.set_lineup(Some([2, 5, 16]));
+        let target = format!("custom_{name}");
+        let rev = f.p.save(&pair, &target, None).unwrap();
+        let (copy, saved) = f.p.load(&target, f.p.prefers_saved(&target)).unwrap();
+        assert_eq!(saved, Some(rev));
+        assert_eq!(copy.sheet.version, 4);
+        pair.sheet.map = target;
+        assert!(copy.sheet == pair.sheet);
+        assert_eq!(pigments::stock(&copy.geometry), stock);
+        assert!(f.p.load(name, false).unwrap().0.sheet == original);
+    }
+}
+
+#[test]
+fn older_workshop_names_open_the_saved_revision_and_play_as_standalone_pairs() {
+    let f = Fixture::new();
+    // Simulate an installation from before these templates shipped.
+    let previous = Project {
+        assets: f.dir.join("older/assets"),
+        library: f.p.library.clone(),
+        game: f.p.game.clone(),
+    };
+    for name in ["nf_siding", "nf_freight", "nf_spillway", "nf_viaduct"] {
+        let (template, _) = f.p.load(name, false).unwrap();
+        // Even an exact High Line copy must not activate fixed crews in Playtest.
+        let rev = previous.save(&template, name, None).unwrap();
+        assert!(f.p.prefers_saved(name));
+        let (saved, origin) = f.p.load(name, f.p.prefers_saved(name)).unwrap();
+        assert_eq!(origin, Some(rev));
+        assert!(matches!(
+            f.p.save(&saved, name, origin.as_ref()),
+            Err(SaveFailure::Name)
+        ));
+        assert!(f.p.load(name, false).unwrap().1.is_none());
+        let preview = f.p.launch(&saved, name).unwrap();
+        let staged = fs::read_dir(&f.p.library)
+            .unwrap()
+            .flatten()
+            .find(|e| e.file_name().to_string_lossy().starts_with(".draft-"))
+            .unwrap()
+            .path();
+        let alias = if name == "nf_siding" { name } else { "preview" };
+        assert!(staged.join(format!("assets/maps/{alias}.json")).is_file());
+        let data = fs::read(staged.join(format!("assets/encounters/{alias}.json"))).unwrap();
+        let mut expected = saved.sheet.clone();
+        expected.map = alias.into();
+        assert!(serde_json::from_slice::<Sheet>(&data).unwrap() == expected);
+        drop(preview);
+        assert!(!staged.exists());
+        let (unchanged, current) = f.p.load(name, true).unwrap();
+        assert_eq!(current, origin);
+        assert!(unchanged.sheet == template.sheet);
     }
 }
 #[test]
@@ -533,7 +623,7 @@ fn station_colours_match_renamed_geometry_and_keep_old_revisions_intact() {
         let (reopened, _) = f.p.load(&target, true).unwrap();
         assert_eq!(pigments::stock(&reopened.geometry), index);
         assert_eq!(reopened.sheet.version, legacy);
-        let mut inks = pigments::PRESETS[(index + 1) % 4];
+        let mut inks = pigments::PRESETS[(index + 1) % pigments::PRESETS.len()];
         inks[7] = 0x92ecff;
         pair.sheet.set_pigments(Some(inks));
         let next = f.p.save(&pair, &target, Some(&first)).unwrap();
@@ -835,4 +925,20 @@ fn station_colour_dialog_stages_keyboard_edits_until_apply_and_resets_to_stock()
     let d = desk.doc.as_ref().unwrap();
     assert_eq!(d.pair.sheet.version, 2);
     assert!(!d.history.dirty(&d.pair.sheet));
+    for (key, stock) in [(Key::F8, 4), (Key::F9, 5), (Key::F10, 6)] {
+        tap(&mut desk, Key::F6);
+        tap(&mut desk, key);
+        apply(&mut desk);
+        assert_eq!(
+            desk.doc.as_ref().unwrap().pair.sheet.pigments,
+            Some(pigments::PRESETS[stock])
+        );
+        tap(&mut desk, Key::F6);
+        tap(&mut desk, Key::F5);
+        apply(&mut desk);
+        let restored = desk.doc.as_ref().unwrap();
+        assert_eq!(restored.stock, 3);
+        assert!(restored.pair.sheet.pigments.is_none());
+        assert!(!restored.history.dirty(&restored.pair.sheet));
+    }
 }

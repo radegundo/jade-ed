@@ -1,6 +1,6 @@
 //! Stage the entire print in a modal. One Apply is one undo step.
 use super::{
-    Document, ROOMS,
+    Document, HIGH_LINE_START, ROOMS,
     pigments::{self, Inks, PRESETS},
     plan::ALERT,
 };
@@ -73,23 +73,29 @@ impl Draft {
         ui.add_space(5.);
         proof(ui, self.inks);
         ui.add_space(5.);
-        ui.horizontal_wrapped(|ui| {
-            ui.spacing_mut().item_spacing.x = 5.;
-            for (i, (name, key)) in ["Boiler", "Gallery", "Platform", "Siding"]
-                .into_iter()
-                .zip([Key::F1, Key::F2, Key::F3, Key::F4])
-                .enumerate()
-            {
-                let active = self.custom && self.inks == PRESETS[i];
-                if ui
-                    .selectable_label(active, format!("F{}  {name}", i + 1))
-                    .clicked()
-                    || ui.input_mut(|input| input.consume_key(Modifiers::NONE, key))
-                {
-                    self.preset(i, true);
+        const SHORTCUTS: [(Key, &str); ROOMS.len()] = [
+            (Key::F1, "F1  Boiler"),
+            (Key::F2, "F2  Gallery"),
+            (Key::F3, "F3  Platform"),
+            (Key::F4, "F4  Siding"),
+            (Key::F8, "F8  Freight Yard"),
+            (Key::F9, "F9  Spillway"),
+            (Key::F10, "F10  Viaduct"),
+        ];
+        for row in [0..HIGH_LINE_START, HIGH_LINE_START..ROOMS.len()] {
+            ui.horizontal_wrapped(|ui| {
+                ui.spacing_mut().item_spacing.x = 5.;
+                for i in row {
+                    let (key, label) = SHORTCUTS[i];
+                    let active = self.custom && self.inks == PRESETS[i];
+                    if ui.selectable_label(active, label).clicked()
+                        || ui.input_mut(|input| input.consume_key(Modifiers::NONE, key))
+                    {
+                        self.preset(i, true);
+                    }
                 }
-            }
-        });
+            });
+        }
         self.swatches(ui);
         ui.add_space(4.);
         self.channels(ui);

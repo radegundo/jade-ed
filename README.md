@@ -8,9 +8,9 @@ Jade-ed is the Rust and Bevy map editor for [Jade](https://github.com/radegundo/
 
 [First edit](#first-edit) · [Controls](#controls) · [Open in Jade](#open-in-jade) · [Architecture](GUIDE.md)
 
-Use the [encounter workshop](docs/Encounters.md) to place enemies, patrol triggers, vents and exits for Nightfall. Press **F6** to [change the station colours](docs/Encounters.md#change-the-station-colours), then choose **Playtest** to see them in Jade.
+Open the [encounter workshop](docs/Encounters.md) with `cargo run --locked -- --encounters`. **Open station** offers seven templates, including [Freight Yard, Spillway and Viaduct](docs/Encounters.md#edit-a-high-line-station). Press **F6** to [change the station colours](docs/Encounters.md#change-the-station-colours). Use **Playtest** to try your own placements in Jade.
 
-With Jade Preview, [choose from 16 machines](docs/Encounters.md#choose-a-machine-lineup) for the three guard slots. Turn off **Preview machines** to restore their regular patrols.
+With Jade Preview, [choose from 16 machines](docs/Encounters.md#choose-a-machine-lineup) for the three guard slots. Turn off **Preview machines** to restore their regular patrols. Workshop copies play as standalone encounters. The additional High Line crews run only on the original stations in Jade Preview.
 
 ## Run locally
 

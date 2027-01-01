@@ -13,7 +13,17 @@ export JADE_NIGHTFALL_GAME="$JADE_NIGHTFALL_ASSET_ROOT/target/release/jade"
 cargo run --release --locked -- --encounters nf_gallery
 ```
 
-The asset root is the directory **containing** `assets/`. The game variable points to the executable. Use only a build you trust. To start from another station, replace `nf_gallery` with `nightfall`, `nf_platform` or `nf_siding`. Omit the arguments to start in the sector editor.
+The asset root is the directory **containing** `assets/`. The game variable points to the executable. Use only a build you trust. Omit the arguments to start in the sector editor. To open another template, use **Open station** or replace `nf_gallery` in the command above.
+
+| Open station | Command name | Colour preset |
+| --- | --- | --- |
+| Boiler Floor | `nightfall` | F1 |
+| Gallery | `nf_gallery` | F2 |
+| Platform | `nf_platform` | F3 |
+| Steam Siding | `nf_siding` | F4 |
+| Freight Yard | `nf_freight` | F8 |
+| Spillway | `nf_spillway` | F9 |
+| Viaduct | `nf_viaduct` | F10 |
 
 ## Make your first pair
 
@@ -22,6 +32,14 @@ The asset root is the directory **containing** `assets/`. The game variable poin
 3. Choose **Check** to run the game's validator. Give **Pair name** a new value such as `my_yard`. Choose **Save pair**. A revision stores the geometry and the encounter together.
 4. Choose **Playtest**. The editor validates a temporary copy and opens the game. If the game opens paused, press **Esc** to resume. Use **V** for low motion and **M** for mute. Close the game window to return to the desk.
 5. Reopen the saved pair through **Open station** or run `cargo run --release --locked -- --encounters my_yard`.
+
+## Edit a High Line station
+
+Choose **Open station** and look under **High Line** for Freight Yard, Spillway or Viaduct. The plan fits the whole station. Select a guard under **Markers** to adjust its coordinates precisely. Keep the exit in reach, then choose **Check** and save under a fresh name.
+
+**Playtest** runs one standalone encounter with the three actors on the sheet, even when you start from an untouched template. You can move them into later yards or [assign machines](#choose-a-machine-lineup). In Jade Preview, the original High Line stations also have two fixed follow-up crews. Those crews require the original station name, layout and encounter sheet. Play the High Line in the game to test the full sequence.
+
+If an older saved pair shares the name `nf_siding`, `nf_freight`, `nf_spillway` or `nf_viaduct`, the command line opens your saved revision first. **Open station** lists templates and **Saved pairs** separately. Scroll to reach older entries. Playtest still works with a shared name. Save edits under a fresh name to keep both versions.
 
 ## Choose a machine lineup
 
@@ -39,11 +57,11 @@ The regular game reads versions 1–3. To test that build separately, run `(cd .
 
 Press **F6** or click **Colours** beside **Station**. The preview shows the masonry (1–5) and reflected light (6–8). Enemies and the HUD keep their own colours.
 
-1. Start with the current colours or copy a preset with **F1** Boiler, **F2** Gallery, **F3** Platform or **F4** Siding.
+1. Start with the current colours or copy a preset. The top row uses **F1–F4**. Press **F8** for Freight Yard, **F9** for Spillway or **F10** for Viaduct.
 2. Click a swatch or press **1–8** outside a text field. Drag the RGB values or press **F7** to focus **Hex**. Try Gallery, select **8**, then press **F7**, **Ctrl+A** and type `92ECFF` for pale blue light.
 3. Keep all eight colours distinct. Each group must run from dark to light. Choose **Apply** or press **Ctrl+Enter**. **Undo** and **Redo** cover the whole change in one step. **Esc** discards the draft.
 
-To remove custom colours, press **F5** for **Reset to stock**, then **Apply**. The editor recognises a renamed station by its layout. Unrecognised layouts use Boiler Floor. Picking a preset still counts as a custom palette, even if it matches the station.
+To remove custom colours, press **F5** for **Reset to stock**, then **Apply**. The editor and Jade Preview recognise a renamed station by its layout. Unrecognised layouts use Boiler Floor. Picking a preset still counts as a custom palette, even if it matches the station.
 
 Choose **Playtest** to see the result and **Save pair** to keep it.
 
@@ -52,8 +70,6 @@ Choose **Playtest** to see the result and **Save pair** to keep it.
 Choose **Open station → Steam Siding** to edit the existing grate. To create one on another plan, choose **+ Vent** and click a clear patch of floor. Drag the centre or use the coordinate fields. **Rotate 90°** turns both the six-by-three footprint and the warning arrow. Undo and redo also restore timing changes.
 
 Adjust **Idle**, **Warning**, **Blast** and **Cooldown** in ticks at 120 ticks per second. Choose **First shot** to preview a cycle, then pause or scrub the tick slider. The stock warning begins at tick 180 and release at 288. The cycle repeats at 462. Leave space for a route around the plate. Check the pair and use a new name before playtesting.
-
-If a prior project already uses the name `nf_siding`, open it from the saved list and save under a fresh name.
 
 ## Keep the drafts
 

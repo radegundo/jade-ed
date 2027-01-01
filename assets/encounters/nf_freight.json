@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "map": "nf_freight",
+  "title": "FREIGHT",
+  "spawn": [
+    50,
+    50
+  ],
+  "actors": [
+    {
+      "id": "point",
+      "at": [
+        84,
+        50
+      ],
+      "health": 3,
+      "kind": "sentry",
+      "lane": 0,
+      "wake": null,
+      "first": 2.15
+    },
+    {
+      "id": "port",
+      "at": [
+        68,
+        72
+      ],
+      "health": 3,
+      "kind": "sentry",
+      "lane": 0,
+      "wake": null,
+      "first": 3.0
+    },
+    {
+      "id": "rear",
+      "at": [
+        94,
+        33
+      ],
+      "health": 3,
+      "kind": "sentry",
+      "lane": 0,
+      "wake": null,
+      "first": 3.85
+    }
+  ],
+  "gates": [],
+  "exit": [
+    309,
+    64
+  ],
+  "deadline": 0
+}
