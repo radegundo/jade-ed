@@ -376,25 +376,24 @@ mod tests {
     }
 
     #[test]
-    fn jpg_decode_panics_or_works() {
+    fn decodes_a_jpeg_tile_without_a_local_texture_library() {
         use bevy::asset::RenderAssetUsages;
         use bevy::image::{CompressedImageFormats, ImageType};
-        let bytes = std::fs::read("assets/TEXTURES/BAMBOO/BAM70001.jpg").unwrap();
         let img = Image::from_buffer(
-            &bytes,
+            include_bytes!("fixtures/red-tile.jpg"),
             ImageType::Extension("jpg"),
             CompressedImageFormats::NONE,
             true,
             ImageSampler::default(),
             RenderAssetUsages::default(),
         )
-        .expect("Image::from_buffer decode");
-        eprintln!(
-            "decoded: {}x{} fmt={:?} len={:?}",
-            img.width(),
-            img.height(),
-            img.texture_descriptor.format,
-            img.data.as_ref().map(|d| d.len())
-        );
+        .expect("decode JPEG through the editor image loader");
+        assert_eq!((img.width(), img.height()), (16, 8));
+        let rgba = img.data.as_deref().unwrap();
+        assert_eq!(rgba.len(), 16 * 8 * 4);
+        for px in rgba.as_chunks::<4>().0 {
+            assert!(px[0] > px[1] && px[1] > px[2]);
+            assert_eq!(px[3], 255);
+        }
     }
 }
