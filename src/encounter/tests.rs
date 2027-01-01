@@ -19,9 +19,9 @@ impl Fixture {
             ID.fetch_add(1, Ordering::Relaxed)
         ));
         fs::create_dir(&dir).unwrap();
-        let executable = dir.join("validate");
-        fs::write(&executable,b"#!/bin/sh\ntest \"$1\" = --check-encounter && test -s \"assets/maps/$2.json\" && test -s \"assets/encounters/$2.json\"\n").unwrap();
-        fs::set_permissions(&executable, fs::Permissions::from_mode(0o700)).unwrap();
+        // A concurrent validator launch could inherit a newly written
+        // script's writer and make the next exec fail with ETXTBSY.
+        let executable = PathBuf::from("src/fixtures/check-encounter.sh");
         let p = Project {
             assets: std::env::current_dir().unwrap().join("assets"),
             library: dir.join("workshop"),
@@ -129,11 +129,7 @@ fn failed_validations_leave_no_new_pair_and_keep_current_revision() {
     let mut f = Fixture::new();
     let (p, _) = f.p.load("nf_platform", false).unwrap();
     let first = f.p.save(&p, "reserve", None).unwrap();
-    fs::write(
-        f.p.game.as_ref().unwrap(),
-        b"#!/bin/sh\necho 'Blocked player spawn' >&2\nexit 1\n",
-    )
-    .unwrap();
+    f.p.game = Some(PathBuf::from("src/fixtures/reject-spawn.sh"));
     assert!(matches!(
         f.p.save(&p, "reserve", Some(&first)),
         Err(SaveFailure::Validation(e)) if e.contains("Blocked player spawn")
@@ -315,7 +311,7 @@ fn busy_lock_is_retryable_and_stale_retry_cannot_overwrite_another_save() {
         f.p.save(&pair, "tower", Some(&first)),
         Err(SaveFailure::Busy)
     ));
-    drop(guard);
+    guard.unlock().unwrap();
     let second = f.p.save(&pair, "tower", Some(&first)).unwrap();
     assert!(matches!(
         f.p.save(&pair, "tower", Some(&first)),

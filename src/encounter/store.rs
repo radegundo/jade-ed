@@ -57,6 +57,30 @@ fn unique(parent: &Path, kind: &str) -> PathBuf {
         SEQUENCE.fetch_add(1, Ordering::Relaxed)
     ))
 }
+// A child starting on another thread can briefly inherit an open file
+// description. Release the advisory lock when this transaction ends, even
+// if another handle to that description is still open.
+struct SaveLock(fs::File);
+impl Drop for SaveLock {
+    fn drop(&mut self) {
+        let _ = self.0.unlock();
+    }
+}
+
+#[test]
+fn a_duplicate_handle_cannot_extend_the_save_transaction() {
+    let dir = Scratch::make(&std::env::temp_dir()).unwrap();
+    let path = dir.0.join(".lock");
+    let file = fs::File::create(&path).unwrap();
+    file.try_lock().unwrap();
+    let inherited = file.try_clone().unwrap();
+    let guard = SaveLock(file);
+    let next = fs::File::open(&path).unwrap();
+    assert!(matches!(next.try_lock(), Err(fs::TryLockError::WouldBlock)));
+    drop(guard);
+    next.try_lock().unwrap();
+    drop(inherited);
+}
 struct Scratch(PathBuf);
 impl Scratch {
     fn make(parent: &Path) -> Result<Self, String> {
@@ -304,6 +328,7 @@ impl Project {
             std::fs::TryLockError::WouldBlock => SaveFailure::Busy,
             std::fs::TryLockError::Error(_) => SaveFailure::Lock,
         })?;
+        let _guard = SaveLock(lock);
         let dst = self.library.join(name);
         let exists = dst.try_exists().map_err(err)?;
         let current = if exists {
