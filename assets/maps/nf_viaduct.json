@@ -1072,6 +1072,1702 @@
     [
       706,
       230
+    ],
+    [
+      74.0,
+      123.0
+    ],
+    [
+      74.0,
+      135.0
+    ],
+    [
+      76.0,
+      137.0
+    ],
+    [
+      102.0,
+      137.0
+    ],
+    [
+      104.0,
+      135.0
+    ],
+    [
+      104.0,
+      123.0
+    ],
+    [
+      102.0,
+      121.0
+    ],
+    [
+      76.0,
+      121.0
+    ],
+    [
+      94.0,
+      47.0
+    ],
+    [
+      94.0,
+      88.0
+    ],
+    [
+      96.0,
+      90.0
+    ],
+    [
+      116.0,
+      90.0
+    ],
+    [
+      118.0,
+      88.0
+    ],
+    [
+      118.0,
+      47.0
+    ],
+    [
+      116.0,
+      45.0
+    ],
+    [
+      96.0,
+      45.0
+    ],
+    [
+      74.0,
+      151.0
+    ],
+    [
+      74.0,
+      176.0
+    ],
+    [
+      76.0,
+      178.0
+    ],
+    [
+      102.0,
+      178.0
+    ],
+    [
+      104.0,
+      176.0
+    ],
+    [
+      104.0,
+      151.0
+    ],
+    [
+      102.0,
+      149.0
+    ],
+    [
+      76.0,
+      149.0
+    ],
+    [
+      110.0,
+      173.0
+    ],
+    [
+      110.0,
+      188.0
+    ],
+    [
+      112.0,
+      190.0
+    ],
+    [
+      150.0,
+      190.0
+    ],
+    [
+      152.0,
+      188.0
+    ],
+    [
+      152.0,
+      173.0
+    ],
+    [
+      150.0,
+      171.0
+    ],
+    [
+      112.0,
+      171.0
+    ],
+    [
+      108.0,
+      198.0
+    ],
+    [
+      108.0,
+      234.0
+    ],
+    [
+      110.0,
+      236.0
+    ],
+    [
+      116.0,
+      236.0
+    ],
+    [
+      118.0,
+      234.0
+    ],
+    [
+      118.0,
+      198.0
+    ],
+    [
+      116.0,
+      196.0
+    ],
+    [
+      110.0,
+      196.0
+    ],
+    [
+      59.0,
+      244.0
+    ],
+    [
+      59.0,
+      252.0
+    ],
+    [
+      61.0,
+      254.0
+    ],
+    [
+      153.0,
+      254.0
+    ],
+    [
+      155.0,
+      252.0
+    ],
+    [
+      155.0,
+      244.0
+    ],
+    [
+      153.0,
+      242.0
+    ],
+    [
+      61.0,
+      242.0
+    ],
+    [
+      33.0,
+      112.0
+    ],
+    [
+      33.0,
+      173.0
+    ],
+    [
+      35.0,
+      175.0
+    ],
+    [
+      46.0,
+      175.0
+    ],
+    [
+      48.0,
+      173.0
+    ],
+    [
+      48.0,
+      112.0
+    ],
+    [
+      46.0,
+      110.0
+    ],
+    [
+      35.0,
+      110.0
+    ],
+    [
+      33.0,
+      65.0
+    ],
+    [
+      33.0,
+      102.0
+    ],
+    [
+      35.0,
+      104.0
+    ],
+    [
+      46.0,
+      104.0
+    ],
+    [
+      48.0,
+      102.0
+    ],
+    [
+      48.0,
+      65.0
+    ],
+    [
+      46.0,
+      63.0
+    ],
+    [
+      35.0,
+      63.0
+    ],
+    [
+      54.0,
+      42.0
+    ],
+    [
+      54.0,
+      56.0
+    ],
+    [
+      56.0,
+      58.0
+    ],
+    [
+      88.0,
+      58.0
+    ],
+    [
+      90.0,
+      56.0
+    ],
+    [
+      90.0,
+      42.0
+    ],
+    [
+      88.0,
+      40.0
+    ],
+    [
+      56.0,
+      40.0
+    ],
+    [
+      180.0,
+      127.0
+    ],
+    [
+      180.0,
+      173.0
+    ],
+    [
+      182.0,
+      175.0
+    ],
+    [
+      188.0,
+      175.0
+    ],
+    [
+      190.0,
+      173.0
+    ],
+    [
+      190.0,
+      127.0
+    ],
+    [
+      188.0,
+      125.0
+    ],
+    [
+      182.0,
+      125.0
+    ],
+    [
+      169.0,
+      70.0
+    ],
+    [
+      169.0,
+      79.0
+    ],
+    [
+      171.0,
+      81.0
+    ],
+    [
+      187.0,
+      81.0
+    ],
+    [
+      189.0,
+      79.0
+    ],
+    [
+      189.0,
+      70.0
+    ],
+    [
+      187.0,
+      68.0
+    ],
+    [
+      171.0,
+      68.0
+    ],
+    [
+      208.0,
+      87.0
+    ],
+    [
+      208.0,
+      105.0
+    ],
+    [
+      210.0,
+      107.0
+    ],
+    [
+      216.0,
+      107.0
+    ],
+    [
+      218.0,
+      105.0
+    ],
+    [
+      218.0,
+      87.0
+    ],
+    [
+      216.0,
+      85.0
+    ],
+    [
+      210.0,
+      85.0
+    ],
+    [
+      256.0,
+      89.0
+    ],
+    [
+      256.0,
+      96.0
+    ],
+    [
+      258.0,
+      98.0
+    ],
+    [
+      272.0,
+      98.0
+    ],
+    [
+      274.0,
+      96.0
+    ],
+    [
+      274.0,
+      89.0
+    ],
+    [
+      272.0,
+      87.0
+    ],
+    [
+      258.0,
+      87.0
+    ],
+    [
+      222.0,
+      196.0
+    ],
+    [
+      222.0,
+      204.0
+    ],
+    [
+      224.0,
+      206.0
+    ],
+    [
+      265.0,
+      206.0
+    ],
+    [
+      267.0,
+      204.0
+    ],
+    [
+      267.0,
+      196.0
+    ],
+    [
+      265.0,
+      194.0
+    ],
+    [
+      224.0,
+      194.0
+    ],
+    [
+      200.0,
+      203.0
+    ],
+    [
+      200.0,
+      233.0
+    ],
+    [
+      202.0,
+      235.0
+    ],
+    [
+      214.0,
+      235.0
+    ],
+    [
+      216.0,
+      233.0
+    ],
+    [
+      216.0,
+      203.0
+    ],
+    [
+      214.0,
+      201.0
+    ],
+    [
+      202.0,
+      201.0
+    ],
+    [
+      314.0,
+      118.0
+    ],
+    [
+      314.0,
+      130.0
+    ],
+    [
+      316.0,
+      132.0
+    ],
+    [
+      353.0,
+      132.0
+    ],
+    [
+      355.0,
+      130.0
+    ],
+    [
+      355.0,
+      118.0
+    ],
+    [
+      353.0,
+      116.0
+    ],
+    [
+      316.0,
+      116.0
+    ],
+    [
+      294.0,
+      120.0
+    ],
+    [
+      294.0,
+      172.0
+    ],
+    [
+      296.0,
+      174.0
+    ],
+    [
+      303.0,
+      174.0
+    ],
+    [
+      305.0,
+      172.0
+    ],
+    [
+      305.0,
+      120.0
+    ],
+    [
+      303.0,
+      118.0
+    ],
+    [
+      296.0,
+      118.0
+    ],
+    [
+      305.0,
+      62.0
+    ],
+    [
+      305.0,
+      111.0
+    ],
+    [
+      307.0,
+      113.0
+    ],
+    [
+      316.0,
+      113.0
+    ],
+    [
+      318.0,
+      111.0
+    ],
+    [
+      318.0,
+      62.0
+    ],
+    [
+      316.0,
+      60.0
+    ],
+    [
+      307.0,
+      60.0
+    ],
+    [
+      324.0,
+      58.0
+    ],
+    [
+      324.0,
+      70.0
+    ],
+    [
+      326.0,
+      72.0
+    ],
+    [
+      362.0,
+      72.0
+    ],
+    [
+      364.0,
+      70.0
+    ],
+    [
+      364.0,
+      58.0
+    ],
+    [
+      362.0,
+      56.0
+    ],
+    [
+      326.0,
+      56.0
+    ],
+    [
+      389.0,
+      80.0
+    ],
+    [
+      389.0,
+      104.0
+    ],
+    [
+      391.0,
+      106.0
+    ],
+    [
+      408.0,
+      106.0
+    ],
+    [
+      410.0,
+      104.0
+    ],
+    [
+      410.0,
+      80.0
+    ],
+    [
+      408.0,
+      78.0
+    ],
+    [
+      391.0,
+      78.0
+    ],
+    [
+      370.0,
+      60.0
+    ],
+    [
+      370.0,
+      120.0
+    ],
+    [
+      372.0,
+      122.0
+    ],
+    [
+      381.0,
+      122.0
+    ],
+    [
+      383.0,
+      120.0
+    ],
+    [
+      383.0,
+      60.0
+    ],
+    [
+      381.0,
+      58.0
+    ],
+    [
+      372.0,
+      58.0
+    ],
+    [
+      420.0,
+      103.0
+    ],
+    [
+      420.0,
+      127.0
+    ],
+    [
+      422.0,
+      129.0
+    ],
+    [
+      440.0,
+      129.0
+    ],
+    [
+      442.0,
+      127.0
+    ],
+    [
+      442.0,
+      103.0
+    ],
+    [
+      440.0,
+      101.0
+    ],
+    [
+      422.0,
+      101.0
+    ],
+    [
+      400.0,
+      147.0
+    ],
+    [
+      400.0,
+      172.0
+    ],
+    [
+      402.0,
+      174.0
+    ],
+    [
+      416.0,
+      174.0
+    ],
+    [
+      418.0,
+      172.0
+    ],
+    [
+      418.0,
+      147.0
+    ],
+    [
+      416.0,
+      145.0
+    ],
+    [
+      402.0,
+      145.0
+    ],
+    [
+      425.0,
+      141.0
+    ],
+    [
+      425.0,
+      169.0
+    ],
+    [
+      427.0,
+      171.0
+    ],
+    [
+      440.0,
+      171.0
+    ],
+    [
+      442.0,
+      169.0
+    ],
+    [
+      442.0,
+      141.0
+    ],
+    [
+      440.0,
+      139.0
+    ],
+    [
+      427.0,
+      139.0
+    ],
+    [
+      306.0,
+      199.0
+    ],
+    [
+      306.0,
+      206.0
+    ],
+    [
+      308.0,
+      208.0
+    ],
+    [
+      332.0,
+      208.0
+    ],
+    [
+      334.0,
+      206.0
+    ],
+    [
+      334.0,
+      199.0
+    ],
+    [
+      332.0,
+      197.0
+    ],
+    [
+      308.0,
+      197.0
+    ],
+    [
+      317.0,
+      216.0
+    ],
+    [
+      317.0,
+      222.0
+    ],
+    [
+      319.0,
+      224.0
+    ],
+    [
+      348.0,
+      224.0
+    ],
+    [
+      350.0,
+      222.0
+    ],
+    [
+      350.0,
+      216.0
+    ],
+    [
+      348.0,
+      214.0
+    ],
+    [
+      319.0,
+      214.0
+    ],
+    [
+      296.0,
+      221.0
+    ],
+    [
+      296.0,
+      268.0
+    ],
+    [
+      298.0,
+      270.0
+    ],
+    [
+      306.0,
+      270.0
+    ],
+    [
+      308.0,
+      268.0
+    ],
+    [
+      308.0,
+      221.0
+    ],
+    [
+      306.0,
+      219.0
+    ],
+    [
+      298.0,
+      219.0
+    ],
+    [
+      318.0,
+      274.0
+    ],
+    [
+      318.0,
+      292.0
+    ],
+    [
+      320.0,
+      294.0
+    ],
+    [
+      377.0,
+      294.0
+    ],
+    [
+      379.0,
+      292.0
+    ],
+    [
+      379.0,
+      274.0
+    ],
+    [
+      377.0,
+      272.0
+    ],
+    [
+      320.0,
+      272.0
+    ],
+    [
+      383.0,
+      218.0
+    ],
+    [
+      383.0,
+      270.0
+    ],
+    [
+      385.0,
+      272.0
+    ],
+    [
+      401.0,
+      272.0
+    ],
+    [
+      403.0,
+      270.0
+    ],
+    [
+      403.0,
+      218.0
+    ],
+    [
+      401.0,
+      216.0
+    ],
+    [
+      385.0,
+      216.0
+    ],
+    [
+      484.0,
+      103.0
+    ],
+    [
+      484.0,
+      110.0
+    ],
+    [
+      486.0,
+      112.0
+    ],
+    [
+      508.0,
+      112.0
+    ],
+    [
+      510.0,
+      110.0
+    ],
+    [
+      510.0,
+      103.0
+    ],
+    [
+      508.0,
+      101.0
+    ],
+    [
+      486.0,
+      101.0
+    ],
+    [
+      516.0,
+      116.0
+    ],
+    [
+      516.0,
+      127.0
+    ],
+    [
+      518.0,
+      129.0
+    ],
+    [
+      532.0,
+      129.0
+    ],
+    [
+      534.0,
+      127.0
+    ],
+    [
+      534.0,
+      116.0
+    ],
+    [
+      532.0,
+      114.0
+    ],
+    [
+      518.0,
+      114.0
+    ],
+    [
+      478.0,
+      238.0
+    ],
+    [
+      478.0,
+      247.0
+    ],
+    [
+      480.0,
+      249.0
+    ],
+    [
+      532.0,
+      249.0
+    ],
+    [
+      534.0,
+      247.0
+    ],
+    [
+      534.0,
+      238.0
+    ],
+    [
+      532.0,
+      236.0
+    ],
+    [
+      480.0,
+      236.0
+    ],
+    [
+      508.0,
+      221.0
+    ],
+    [
+      508.0,
+      228.0
+    ],
+    [
+      510.0,
+      230.0
+    ],
+    [
+      546.0,
+      230.0
+    ],
+    [
+      548.0,
+      228.0
+    ],
+    [
+      548.0,
+      221.0
+    ],
+    [
+      546.0,
+      219.0
+    ],
+    [
+      510.0,
+      219.0
+    ],
+    [
+      579.0,
+      124.0
+    ],
+    [
+      579.0,
+      138.0
+    ],
+    [
+      581.0,
+      140.0
+    ],
+    [
+      621.0,
+      140.0
+    ],
+    [
+      623.0,
+      138.0
+    ],
+    [
+      623.0,
+      124.0
+    ],
+    [
+      621.0,
+      122.0
+    ],
+    [
+      581.0,
+      122.0
+    ],
+    [
+      579.0,
+      93.0
+    ],
+    [
+      579.0,
+      114.0
+    ],
+    [
+      581.0,
+      116.0
+    ],
+    [
+      595.0,
+      116.0
+    ],
+    [
+      597.0,
+      114.0
+    ],
+    [
+      597.0,
+      93.0
+    ],
+    [
+      595.0,
+      91.0
+    ],
+    [
+      581.0,
+      91.0
+    ],
+    [
+      579.0,
+      67.0
+    ],
+    [
+      579.0,
+      78.0
+    ],
+    [
+      581.0,
+      80.0
+    ],
+    [
+      644.0,
+      80.0
+    ],
+    [
+      646.0,
+      78.0
+    ],
+    [
+      646.0,
+      67.0
+    ],
+    [
+      644.0,
+      65.0
+    ],
+    [
+      581.0,
+      65.0
+    ],
+    [
+      574.0,
+      188.0
+    ],
+    [
+      574.0,
+      209.0
+    ],
+    [
+      576.0,
+      211.0
+    ],
+    [
+      614.0,
+      211.0
+    ],
+    [
+      616.0,
+      209.0
+    ],
+    [
+      616.0,
+      188.0
+    ],
+    [
+      614.0,
+      186.0
+    ],
+    [
+      576.0,
+      186.0
+    ],
+    [
+      574.0,
+      219.0
+    ],
+    [
+      574.0,
+      246.0
+    ],
+    [
+      576.0,
+      248.0
+    ],
+    [
+      592.0,
+      248.0
+    ],
+    [
+      594.0,
+      246.0
+    ],
+    [
+      594.0,
+      219.0
+    ],
+    [
+      592.0,
+      217.0
+    ],
+    [
+      576.0,
+      217.0
+    ],
+    [
+      650.0,
+      145.5
+    ],
+    [
+      650.0,
+      183.5
+    ],
+    [
+      651.5,
+      185.0
+    ],
+    [
+      654.5,
+      185.0
+    ],
+    [
+      656.0,
+      183.5
+    ],
+    [
+      656.0,
+      145.5
+    ],
+    [
+      654.5,
+      144.0
+    ],
+    [
+      651.5,
+      144.0
+    ],
+    [
+      676.0,
+      138.0
+    ],
+    [
+      676.0,
+      150.0
+    ],
+    [
+      678.0,
+      152.0
+    ],
+    [
+      715.0,
+      152.0
+    ],
+    [
+      717.0,
+      150.0
+    ],
+    [
+      717.0,
+      138.0
+    ],
+    [
+      715.0,
+      136.0
+    ],
+    [
+      678.0,
+      136.0
+    ],
+    [
+      676.0,
+      84.0
+    ],
+    [
+      676.0,
+      128.0
+    ],
+    [
+      678.0,
+      130.0
+    ],
+    [
+      684.0,
+      130.0
+    ],
+    [
+      686.0,
+      128.0
+    ],
+    [
+      686.0,
+      84.0
+    ],
+    [
+      684.0,
+      82.0
+    ],
+    [
+      678.0,
+      82.0
+    ],
+    [
+      681.0,
+      66.0
+    ],
+    [
+      681.0,
+      74.0
+    ],
+    [
+      683.0,
+      76.0
+    ],
+    [
+      698.0,
+      76.0
+    ],
+    [
+      700.0,
+      74.0
+    ],
+    [
+      700.0,
+      66.0
+    ],
+    [
+      698.0,
+      64.0
+    ],
+    [
+      683.0,
+      64.0
+    ],
+    [
+      717.0,
+      101.0
+    ],
+    [
+      717.0,
+      128.0
+    ],
+    [
+      719.0,
+      130.0
+    ],
+    [
+      731.0,
+      130.0
+    ],
+    [
+      733.0,
+      128.0
+    ],
+    [
+      733.0,
+      101.0
+    ],
+    [
+      731.0,
+      99.0
+    ],
+    [
+      719.0,
+      99.0
+    ],
+    [
+      706.0,
+      160.0
+    ],
+    [
+      706.0,
+      182.0
+    ],
+    [
+      708.0,
+      184.0
+    ],
+    [
+      721.0,
+      184.0
+    ],
+    [
+      723.0,
+      182.0
+    ],
+    [
+      723.0,
+      160.0
+    ],
+    [
+      721.0,
+      158.0
+    ],
+    [
+      708.0,
+      158.0
+    ],
+    [
+      693.0,
+      192.0
+    ],
+    [
+      693.0,
+      208.0
+    ],
+    [
+      695.0,
+      210.0
+    ],
+    [
+      716.0,
+      210.0
+    ],
+    [
+      718.0,
+      208.0
+    ],
+    [
+      718.0,
+      192.0
+    ],
+    [
+      716.0,
+      190.0
+    ],
+    [
+      695.0,
+      190.0
+    ],
+    [
+      689.0,
+      218.0
+    ],
+    [
+      689.0,
+      248.0
+    ],
+    [
+      691.0,
+      250.0
+    ],
+    [
+      699.0,
+      250.0
+    ],
+    [
+      701.0,
+      248.0
+    ],
+    [
+      701.0,
+      218.0
+    ],
+    [
+      699.0,
+      216.0
+    ],
+    [
+      691.0,
+      216.0
+    ],
+    [
+      62.0,
+      93.0
+    ],
+    [
+      62.0,
+      100.0
+    ],
+    [
+      64.0,
+      102.0
+    ],
+    [
+      79.0,
+      102.0
+    ],
+    [
+      81.0,
+      100.0
+    ],
+    [
+      81.0,
+      93.0
+    ],
+    [
+      79.0,
+      91.0
+    ],
+    [
+      64.0,
+      91.0
+    ],
+    [
+      162.0,
+      51.0
+    ],
+    [
+      162.0,
+      60.0
+    ],
+    [
+      164.0,
+      62.0
+    ],
+    [
+      175.0,
+      62.0
+    ],
+    [
+      177.0,
+      60.0
+    ],
+    [
+      177.0,
+      51.0
+    ],
+    [
+      175.0,
+      49.0
+    ],
+    [
+      164.0,
+      49.0
+    ],
+    [
+      223.0,
+      232.0
+    ],
+    [
+      223.0,
+      240.0
+    ],
+    [
+      225.0,
+      242.0
+    ],
+    [
+      240.0,
+      242.0
+    ],
+    [
+      242.0,
+      240.0
+    ],
+    [
+      242.0,
+      232.0
+    ],
+    [
+      240.0,
+      230.0
+    ],
+    [
+      225.0,
+      230.0
+    ],
+    [
+      294.0,
+      196.75
+    ],
+    [
+      294.0,
+      208.25
+    ],
+    [
+      295.75,
+      210.0
+    ],
+    [
+      299.25,
+      210.0
+    ],
+    [
+      301.0,
+      208.25
+    ],
+    [
+      301.0,
+      196.75
+    ],
+    [
+      299.25,
+      195.0
+    ],
+    [
+      295.75,
+      195.0
+    ],
+    [
+      347.0,
+      234.25
+    ],
+    [
+      347.0,
+      253.75
+    ],
+    [
+      348.25,
+      255.0
+    ],
+    [
+      350.75,
+      255.0
+    ],
+    [
+      352.0,
+      253.75
+    ],
+    [
+      352.0,
+      234.25
+    ],
+    [
+      350.75,
+      233.0
+    ],
+    [
+      348.25,
+      233.0
+    ],
+    [
+      460.0,
+      236.0
+    ],
+    [
+      460.0,
+      247.0
+    ],
+    [
+      462.0,
+      249.0
+    ],
+    [
+      470.0,
+      249.0
+    ],
+    [
+      472.0,
+      247.0
+    ],
+    [
+      472.0,
+      236.0
+    ],
+    [
+      470.0,
+      234.0
+    ],
+    [
+      462.0,
+      234.0
+    ],
+    [
+      247.0,
+      104.0
+    ],
+    [
+      247.0,
+      108.0
+    ],
+    [
+      249.0,
+      110.0
+    ],
+    [
+      257.0,
+      110.0
+    ],
+    [
+      259.0,
+      108.0
+    ],
+    [
+      259.0,
+      104.0
+    ],
+    [
+      257.0,
+      102.0
+    ],
+    [
+      249.0,
+      102.0
     ]
   ],
   "sectors": [
@@ -2004,6 +3700,1280 @@
           "side_texture": "jade/rail_luggage.png",
           "top_texture": "jade/forge_plate.png",
           "bottom_texture": "jade/rail_ribs.png"
+        },
+        {
+          "id": 32,
+          "edges": [
+            {
+              "start_idx": 268,
+              "end_idx": 269,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 269,
+              "end_idx": 270,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 270,
+              "end_idx": 271,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 271,
+              "end_idx": 272,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 272,
+              "end_idx": 273,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 273,
+              "end_idx": 274,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 274,
+              "end_idx": 275,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 275,
+              "end_idx": 268,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            }
+          ],
+          "bottom": 4.75,
+          "top": 5.5,
+          "side_texture": "jade/forge_grate.png",
+          "top_texture": "jade/forge_plate.png",
+          "bottom_texture": "jade/rail_ribs.png"
+        },
+        {
+          "id": 33,
+          "edges": [
+            {
+              "start_idx": 276,
+              "end_idx": 277,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 277,
+              "end_idx": 278,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 278,
+              "end_idx": 279,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 279,
+              "end_idx": 280,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 280,
+              "end_idx": 281,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 281,
+              "end_idx": 282,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 282,
+              "end_idx": 283,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 283,
+              "end_idx": 276,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            }
+          ],
+          "bottom": 6.75,
+          "top": 7.5,
+          "side_texture": "jade/forge_grate.png",
+          "top_texture": "jade/forge_plate.png",
+          "bottom_texture": "jade/rail_ribs.png"
+        },
+        {
+          "id": 34,
+          "edges": [
+            {
+              "start_idx": 284,
+              "end_idx": 285,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 285,
+              "end_idx": 286,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 286,
+              "end_idx": 287,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 287,
+              "end_idx": 288,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 288,
+              "end_idx": 289,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 289,
+              "end_idx": 290,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 290,
+              "end_idx": 291,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 291,
+              "end_idx": 284,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            }
+          ],
+          "bottom": 4.75,
+          "top": 5.5,
+          "side_texture": "jade/forge_grate.png",
+          "top_texture": "jade/forge_plate.png",
+          "bottom_texture": "jade/rail_ribs.png"
+        },
+        {
+          "id": 35,
+          "edges": [
+            {
+              "start_idx": 292,
+              "end_idx": 293,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 293,
+              "end_idx": 294,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 294,
+              "end_idx": 295,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 295,
+              "end_idx": 296,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 296,
+              "end_idx": 297,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 297,
+              "end_idx": 298,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 298,
+              "end_idx": 299,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 299,
+              "end_idx": 292,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            }
+          ],
+          "bottom": 6.75,
+          "top": 7.5,
+          "side_texture": "jade/forge_grate.png",
+          "top_texture": "jade/forge_plate.png",
+          "bottom_texture": "jade/rail_ribs.png"
+        },
+        {
+          "id": 36,
+          "edges": [
+            {
+              "start_idx": 300,
+              "end_idx": 301,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 301,
+              "end_idx": 302,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 302,
+              "end_idx": 303,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 303,
+              "end_idx": 304,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 304,
+              "end_idx": 305,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 305,
+              "end_idx": 306,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 306,
+              "end_idx": 307,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 307,
+              "end_idx": 300,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            }
+          ],
+          "bottom": 8.75,
+          "top": 9.5,
+          "side_texture": "jade/forge_grate.png",
+          "top_texture": "jade/forge_plate.png",
+          "bottom_texture": "jade/rail_ribs.png"
+        },
+        {
+          "id": 37,
+          "edges": [
+            {
+              "start_idx": 308,
+              "end_idx": 309,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 309,
+              "end_idx": 310,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 310,
+              "end_idx": 311,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 311,
+              "end_idx": 312,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 312,
+              "end_idx": 313,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 313,
+              "end_idx": 314,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 314,
+              "end_idx": 315,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 315,
+              "end_idx": 308,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            }
+          ],
+          "bottom": 10.75,
+          "top": 11.5,
+          "side_texture": "jade/forge_grate.png",
+          "top_texture": "jade/forge_plate.png",
+          "bottom_texture": "jade/rail_ribs.png"
+        },
+        {
+          "id": 38,
+          "edges": [
+            {
+              "start_idx": 316,
+              "end_idx": 317,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 317,
+              "end_idx": 318,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 318,
+              "end_idx": 319,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 319,
+              "end_idx": 320,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 320,
+              "end_idx": 321,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 321,
+              "end_idx": 322,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 322,
+              "end_idx": 323,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 323,
+              "end_idx": 316,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            }
+          ],
+          "bottom": 4.75,
+          "top": 5.5,
+          "side_texture": "jade/forge_grate.png",
+          "top_texture": "jade/forge_plate.png",
+          "bottom_texture": "jade/rail_ribs.png"
+        },
+        {
+          "id": 39,
+          "edges": [
+            {
+              "start_idx": 324,
+              "end_idx": 325,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 325,
+              "end_idx": 326,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 326,
+              "end_idx": 327,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 327,
+              "end_idx": 328,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 328,
+              "end_idx": 329,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 329,
+              "end_idx": 330,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 330,
+              "end_idx": 331,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 331,
+              "end_idx": 324,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            }
+          ],
+          "bottom": 6.75,
+          "top": 7.5,
+          "side_texture": "jade/forge_grate.png",
+          "top_texture": "jade/forge_plate.png",
+          "bottom_texture": "jade/rail_ribs.png"
+        },
+        {
+          "id": 40,
+          "edges": [
+            {
+              "start_idx": 332,
+              "end_idx": 333,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 333,
+              "end_idx": 334,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 334,
+              "end_idx": 335,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 335,
+              "end_idx": 336,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 336,
+              "end_idx": 337,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 337,
+              "end_idx": 338,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 338,
+              "end_idx": 339,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 339,
+              "end_idx": 332,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            }
+          ],
+          "bottom": 8.75,
+          "top": 9.5,
+          "side_texture": "jade/forge_grate.png",
+          "top_texture": "jade/forge_plate.png",
+          "bottom_texture": "jade/rail_ribs.png"
+        },
+        {
+          "id": 41,
+          "edges": [
+            {
+              "start_idx": 340,
+              "end_idx": 341,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 341,
+              "end_idx": 342,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 342,
+              "end_idx": 343,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 343,
+              "end_idx": 344,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 344,
+              "end_idx": 345,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 345,
+              "end_idx": 346,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 346,
+              "end_idx": 347,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 347,
+              "end_idx": 340,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            }
+          ],
+          "bottom": 4.75,
+          "top": 5.5,
+          "side_texture": "jade/forge_grate.png",
+          "top_texture": "jade/forge_plate.png",
+          "bottom_texture": "jade/rail_ribs.png"
+        },
+        {
+          "id": 42,
+          "edges": [
+            {
+              "start_idx": 348,
+              "end_idx": 349,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 349,
+              "end_idx": 350,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 350,
+              "end_idx": 351,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 351,
+              "end_idx": 352,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 352,
+              "end_idx": 353,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 353,
+              "end_idx": 354,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 354,
+              "end_idx": 355,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 355,
+              "end_idx": 348,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            }
+          ],
+          "bottom": 4.75,
+          "top": 5.5,
+          "side_texture": "jade/forge_grate.png",
+          "top_texture": "jade/forge_plate.png",
+          "bottom_texture": "jade/rail_ribs.png"
+        },
+        {
+          "id": 78,
+          "edges": [
+            {
+              "start_idx": 636,
+              "end_idx": 637,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 637,
+              "end_idx": 638,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 638,
+              "end_idx": 639,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 639,
+              "end_idx": 640,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 640,
+              "end_idx": 641,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 641,
+              "end_idx": 642,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 642,
+              "end_idx": 643,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 643,
+              "end_idx": 636,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            }
+          ],
+          "bottom": 1,
+          "top": 3,
+          "side_texture": "jade/rail_luggage.png",
+          "top_texture": "jade/forge_plate.png",
+          "bottom_texture": "jade/rail_ribs.png"
+        },
+        {
+          "id": 79,
+          "edges": [
+            {
+              "start_idx": 644,
+              "end_idx": 645,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 645,
+              "end_idx": 646,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 646,
+              "end_idx": 647,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 647,
+              "end_idx": 648,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 648,
+              "end_idx": 649,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 649,
+              "end_idx": 650,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 650,
+              "end_idx": 651,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 651,
+              "end_idx": 644,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            }
+          ],
+          "bottom": 1,
+          "top": 3,
+          "side_texture": "jade/rail_luggage.png",
+          "top_texture": "jade/forge_plate.png",
+          "bottom_texture": "jade/rail_ribs.png"
         }
       ],
       "floor_height": 1,
@@ -2167,6 +5137,300 @@
           "side_texture": "jade/rail_luggage.png",
           "top_texture": "jade/forge_plate.png",
           "bottom_texture": "jade/rail_ribs.png"
+        },
+        {
+          "id": 43,
+          "edges": [
+            {
+              "start_idx": 356,
+              "end_idx": 357,
+              "front": {
+                "facing": 1,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 357,
+              "end_idx": 358,
+              "front": {
+                "facing": 1,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 358,
+              "end_idx": 359,
+              "front": {
+                "facing": 1,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 359,
+              "end_idx": 360,
+              "front": {
+                "facing": 1,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 360,
+              "end_idx": 361,
+              "front": {
+                "facing": 1,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 361,
+              "end_idx": 362,
+              "front": {
+                "facing": 1,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 362,
+              "end_idx": 363,
+              "front": {
+                "facing": 1,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 363,
+              "end_idx": 356,
+              "front": {
+                "facing": 1,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            }
+          ],
+          "bottom": 4.75,
+          "top": 5.5,
+          "side_texture": "jade/forge_grate.png",
+          "top_texture": "jade/forge_plate.png",
+          "bottom_texture": "jade/rail_ribs.png"
+        },
+        {
+          "id": 44,
+          "edges": [
+            {
+              "start_idx": 364,
+              "end_idx": 365,
+              "front": {
+                "facing": 1,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 365,
+              "end_idx": 366,
+              "front": {
+                "facing": 1,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 366,
+              "end_idx": 367,
+              "front": {
+                "facing": 1,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 367,
+              "end_idx": 368,
+              "front": {
+                "facing": 1,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 368,
+              "end_idx": 369,
+              "front": {
+                "facing": 1,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 369,
+              "end_idx": 370,
+              "front": {
+                "facing": 1,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 370,
+              "end_idx": 371,
+              "front": {
+                "facing": 1,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 371,
+              "end_idx": 364,
+              "front": {
+                "facing": 1,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            }
+          ],
+          "bottom": 6.75,
+          "top": 7.5,
+          "side_texture": "jade/forge_grate.png",
+          "top_texture": "jade/forge_plate.png",
+          "bottom_texture": "jade/rail_ribs.png"
+        },
+        {
+          "id": 84,
+          "edges": [
+            {
+              "start_idx": 684,
+              "end_idx": 685,
+              "front": {
+                "facing": 1,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 685,
+              "end_idx": 686,
+              "front": {
+                "facing": 1,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 686,
+              "end_idx": 687,
+              "front": {
+                "facing": 1,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 687,
+              "end_idx": 688,
+              "front": {
+                "facing": 1,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 688,
+              "end_idx": 689,
+              "front": {
+                "facing": 1,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 689,
+              "end_idx": 690,
+              "front": {
+                "facing": 1,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 690,
+              "end_idx": 691,
+              "front": {
+                "facing": 1,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 691,
+              "end_idx": 684,
+              "front": {
+                "facing": 1,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            }
+          ],
+          "bottom": 4.75,
+          "top": 5.5,
+          "side_texture": "jade/forge_grate.png",
+          "top_texture": "jade/forge_plate.png",
+          "bottom_texture": "jade/rail_ribs.png"
         }
       ],
       "floor_height": 1,
@@ -2327,6 +5591,300 @@
           ],
           "bottom": 5,
           "top": 9,
+          "side_texture": "jade/rail_luggage.png",
+          "top_texture": "jade/forge_plate.png",
+          "bottom_texture": "jade/rail_ribs.png"
+        },
+        {
+          "id": 45,
+          "edges": [
+            {
+              "start_idx": 372,
+              "end_idx": 373,
+              "front": {
+                "facing": 2,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 373,
+              "end_idx": 374,
+              "front": {
+                "facing": 2,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 374,
+              "end_idx": 375,
+              "front": {
+                "facing": 2,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 375,
+              "end_idx": 376,
+              "front": {
+                "facing": 2,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 376,
+              "end_idx": 377,
+              "front": {
+                "facing": 2,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 377,
+              "end_idx": 378,
+              "front": {
+                "facing": 2,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 378,
+              "end_idx": 379,
+              "front": {
+                "facing": 2,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 379,
+              "end_idx": 372,
+              "front": {
+                "facing": 2,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            }
+          ],
+          "bottom": 8.75,
+          "top": 9.5,
+          "side_texture": "jade/forge_grate.png",
+          "top_texture": "jade/forge_plate.png",
+          "bottom_texture": "jade/rail_ribs.png"
+        },
+        {
+          "id": 46,
+          "edges": [
+            {
+              "start_idx": 380,
+              "end_idx": 381,
+              "front": {
+                "facing": 2,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 381,
+              "end_idx": 382,
+              "front": {
+                "facing": 2,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 382,
+              "end_idx": 383,
+              "front": {
+                "facing": 2,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 383,
+              "end_idx": 384,
+              "front": {
+                "facing": 2,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 384,
+              "end_idx": 385,
+              "front": {
+                "facing": 2,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 385,
+              "end_idx": 386,
+              "front": {
+                "facing": 2,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 386,
+              "end_idx": 387,
+              "front": {
+                "facing": 2,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 387,
+              "end_idx": 380,
+              "front": {
+                "facing": 2,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            }
+          ],
+          "bottom": 10.75,
+          "top": 11.5,
+          "side_texture": "jade/forge_grate.png",
+          "top_texture": "jade/forge_plate.png",
+          "bottom_texture": "jade/rail_ribs.png"
+        },
+        {
+          "id": 80,
+          "edges": [
+            {
+              "start_idx": 652,
+              "end_idx": 653,
+              "front": {
+                "facing": 2,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 653,
+              "end_idx": 654,
+              "front": {
+                "facing": 2,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 654,
+              "end_idx": 655,
+              "front": {
+                "facing": 2,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 655,
+              "end_idx": 656,
+              "front": {
+                "facing": 2,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 656,
+              "end_idx": 657,
+              "front": {
+                "facing": 2,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 657,
+              "end_idx": 658,
+              "front": {
+                "facing": 2,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 658,
+              "end_idx": 659,
+              "front": {
+                "facing": 2,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 659,
+              "end_idx": 652,
+              "front": {
+                "facing": 2,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            }
+          ],
+          "bottom": 5,
+          "top": 7,
           "side_texture": "jade/rail_luggage.png",
           "top_texture": "jade/forge_plate.png",
           "bottom_texture": "jade/rail_ribs.png"
@@ -3418,6 +6976,1574 @@
           "side_texture": "jade/rail_luggage.png",
           "top_texture": "jade/forge_plate.png",
           "bottom_texture": "jade/rail_ribs.png"
+        },
+        {
+          "id": 47,
+          "edges": [
+            {
+              "start_idx": 388,
+              "end_idx": 389,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 389,
+              "end_idx": 390,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 390,
+              "end_idx": 391,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 391,
+              "end_idx": 392,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 392,
+              "end_idx": 393,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 393,
+              "end_idx": 394,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 394,
+              "end_idx": 395,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 395,
+              "end_idx": 388,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            }
+          ],
+          "bottom": 8.75,
+          "top": 9.5,
+          "side_texture": "jade/forge_grate.png",
+          "top_texture": "jade/forge_plate.png",
+          "bottom_texture": "jade/rail_ribs.png"
+        },
+        {
+          "id": 48,
+          "edges": [
+            {
+              "start_idx": 396,
+              "end_idx": 397,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 397,
+              "end_idx": 398,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 398,
+              "end_idx": 399,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 399,
+              "end_idx": 400,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 400,
+              "end_idx": 401,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 401,
+              "end_idx": 402,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 402,
+              "end_idx": 403,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 403,
+              "end_idx": 396,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            }
+          ],
+          "bottom": 10.75,
+          "top": 11.5,
+          "side_texture": "jade/forge_grate.png",
+          "top_texture": "jade/forge_plate.png",
+          "bottom_texture": "jade/rail_ribs.png"
+        },
+        {
+          "id": 49,
+          "edges": [
+            {
+              "start_idx": 404,
+              "end_idx": 405,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 405,
+              "end_idx": 406,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 406,
+              "end_idx": 407,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 407,
+              "end_idx": 408,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 408,
+              "end_idx": 409,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 409,
+              "end_idx": 410,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 410,
+              "end_idx": 411,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 411,
+              "end_idx": 404,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            }
+          ],
+          "bottom": 12.75,
+          "top": 13.5,
+          "side_texture": "jade/forge_grate.png",
+          "top_texture": "jade/forge_plate.png",
+          "bottom_texture": "jade/rail_ribs.png"
+        },
+        {
+          "id": 50,
+          "edges": [
+            {
+              "start_idx": 412,
+              "end_idx": 413,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 413,
+              "end_idx": 414,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 414,
+              "end_idx": 415,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 415,
+              "end_idx": 416,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 416,
+              "end_idx": 417,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 417,
+              "end_idx": 418,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 418,
+              "end_idx": 419,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 419,
+              "end_idx": 412,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            }
+          ],
+          "bottom": 14.75,
+          "top": 15.5,
+          "side_texture": "jade/forge_grate.png",
+          "top_texture": "jade/forge_plate.png",
+          "bottom_texture": "jade/rail_ribs.png"
+        },
+        {
+          "id": 51,
+          "edges": [
+            {
+              "start_idx": 420,
+              "end_idx": 421,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 421,
+              "end_idx": 422,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 422,
+              "end_idx": 423,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 423,
+              "end_idx": 424,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 424,
+              "end_idx": 425,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 425,
+              "end_idx": 426,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 426,
+              "end_idx": 427,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 427,
+              "end_idx": 420,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            }
+          ],
+          "bottom": 8.75,
+          "top": 9.5,
+          "side_texture": "jade/forge_grate.png",
+          "top_texture": "jade/forge_plate.png",
+          "bottom_texture": "jade/rail_ribs.png"
+        },
+        {
+          "id": 52,
+          "edges": [
+            {
+              "start_idx": 428,
+              "end_idx": 429,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 429,
+              "end_idx": 430,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 430,
+              "end_idx": 431,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 431,
+              "end_idx": 432,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 432,
+              "end_idx": 433,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 433,
+              "end_idx": 434,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 434,
+              "end_idx": 435,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 435,
+              "end_idx": 428,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            }
+          ],
+          "bottom": 10.75,
+          "top": 11.5,
+          "side_texture": "jade/forge_grate.png",
+          "top_texture": "jade/forge_plate.png",
+          "bottom_texture": "jade/rail_ribs.png"
+        },
+        {
+          "id": 53,
+          "edges": [
+            {
+              "start_idx": 436,
+              "end_idx": 437,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 437,
+              "end_idx": 438,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 438,
+              "end_idx": 439,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 439,
+              "end_idx": 440,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 440,
+              "end_idx": 441,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 441,
+              "end_idx": 442,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 442,
+              "end_idx": 443,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 443,
+              "end_idx": 436,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            }
+          ],
+          "bottom": 10.75,
+          "top": 11.5,
+          "side_texture": "jade/forge_grate.png",
+          "top_texture": "jade/forge_plate.png",
+          "bottom_texture": "jade/rail_ribs.png"
+        },
+        {
+          "id": 54,
+          "edges": [
+            {
+              "start_idx": 444,
+              "end_idx": 445,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 445,
+              "end_idx": 446,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 446,
+              "end_idx": 447,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 447,
+              "end_idx": 448,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 448,
+              "end_idx": 449,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 449,
+              "end_idx": 450,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 450,
+              "end_idx": 451,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 451,
+              "end_idx": 444,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            }
+          ],
+          "bottom": 8.75,
+          "top": 9.5,
+          "side_texture": "jade/forge_grate.png",
+          "top_texture": "jade/forge_plate.png",
+          "bottom_texture": "jade/rail_ribs.png"
+        },
+        {
+          "id": 55,
+          "edges": [
+            {
+              "start_idx": 452,
+              "end_idx": 453,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 453,
+              "end_idx": 454,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 454,
+              "end_idx": 455,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 455,
+              "end_idx": 456,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 456,
+              "end_idx": 457,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 457,
+              "end_idx": 458,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 458,
+              "end_idx": 459,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 459,
+              "end_idx": 452,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            }
+          ],
+          "bottom": 10.75,
+          "top": 11.5,
+          "side_texture": "jade/forge_grate.png",
+          "top_texture": "jade/forge_plate.png",
+          "bottom_texture": "jade/rail_ribs.png"
+        },
+        {
+          "id": 56,
+          "edges": [
+            {
+              "start_idx": 460,
+              "end_idx": 461,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 461,
+              "end_idx": 462,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 462,
+              "end_idx": 463,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 463,
+              "end_idx": 464,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 464,
+              "end_idx": 465,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 465,
+              "end_idx": 466,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 466,
+              "end_idx": 467,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 467,
+              "end_idx": 460,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            }
+          ],
+          "bottom": 8.75,
+          "top": 9.5,
+          "side_texture": "jade/forge_grate.png",
+          "top_texture": "jade/forge_plate.png",
+          "bottom_texture": "jade/rail_ribs.png"
+        },
+        {
+          "id": 57,
+          "edges": [
+            {
+              "start_idx": 468,
+              "end_idx": 469,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 469,
+              "end_idx": 470,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 470,
+              "end_idx": 471,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 471,
+              "end_idx": 472,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 472,
+              "end_idx": 473,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 473,
+              "end_idx": 474,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 474,
+              "end_idx": 475,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 475,
+              "end_idx": 468,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            }
+          ],
+          "bottom": 10.75,
+          "top": 11.5,
+          "side_texture": "jade/forge_grate.png",
+          "top_texture": "jade/forge_plate.png",
+          "bottom_texture": "jade/rail_ribs.png"
+        },
+        {
+          "id": 58,
+          "edges": [
+            {
+              "start_idx": 476,
+              "end_idx": 477,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 477,
+              "end_idx": 478,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 478,
+              "end_idx": 479,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 479,
+              "end_idx": 480,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 480,
+              "end_idx": 481,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 481,
+              "end_idx": 482,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 482,
+              "end_idx": 483,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 483,
+              "end_idx": 476,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            }
+          ],
+          "bottom": 12.75,
+          "top": 13.5,
+          "side_texture": "jade/forge_grate.png",
+          "top_texture": "jade/forge_plate.png",
+          "bottom_texture": "jade/rail_ribs.png"
+        },
+        {
+          "id": 59,
+          "edges": [
+            {
+              "start_idx": 484,
+              "end_idx": 485,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 485,
+              "end_idx": 486,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 486,
+              "end_idx": 487,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 487,
+              "end_idx": 488,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 488,
+              "end_idx": 489,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 489,
+              "end_idx": 490,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 490,
+              "end_idx": 491,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 491,
+              "end_idx": 484,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            }
+          ],
+          "bottom": 10.75,
+          "top": 11.5,
+          "side_texture": "jade/forge_grate.png",
+          "top_texture": "jade/forge_plate.png",
+          "bottom_texture": "jade/rail_ribs.png"
+        },
+        {
+          "id": 60,
+          "edges": [
+            {
+              "start_idx": 492,
+              "end_idx": 493,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 493,
+              "end_idx": 494,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 494,
+              "end_idx": 495,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 495,
+              "end_idx": 496,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 496,
+              "end_idx": 497,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 497,
+              "end_idx": 498,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 498,
+              "end_idx": 499,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 499,
+              "end_idx": 492,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            }
+          ],
+          "bottom": 12.75,
+          "top": 13.5,
+          "side_texture": "jade/forge_grate.png",
+          "top_texture": "jade/forge_plate.png",
+          "bottom_texture": "jade/rail_ribs.png"
+        },
+        {
+          "id": 81,
+          "edges": [
+            {
+              "start_idx": 660,
+              "end_idx": 661,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 661,
+              "end_idx": 662,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 662,
+              "end_idx": 663,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 663,
+              "end_idx": 664,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 664,
+              "end_idx": 665,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 665,
+              "end_idx": 666,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 666,
+              "end_idx": 667,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 667,
+              "end_idx": 660,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            }
+          ],
+          "bottom": 5,
+          "top": 7,
+          "side_texture": "jade/rail_luggage.png",
+          "top_texture": "jade/forge_plate.png",
+          "bottom_texture": "jade/rail_ribs.png"
+        },
+        {
+          "id": 82,
+          "edges": [
+            {
+              "start_idx": 668,
+              "end_idx": 669,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 669,
+              "end_idx": 670,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 670,
+              "end_idx": 671,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 671,
+              "end_idx": 672,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 672,
+              "end_idx": 673,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 673,
+              "end_idx": 674,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 674,
+              "end_idx": 675,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 675,
+              "end_idx": 668,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            }
+          ],
+          "bottom": 5,
+          "top": 7,
+          "side_texture": "jade/rail_luggage.png",
+          "top_texture": "jade/forge_plate.png",
+          "bottom_texture": "jade/rail_ribs.png"
         }
       ],
       "floor_height": 5,
@@ -3581,6 +8707,202 @@
           "side_texture": "jade/rail_luggage.png",
           "top_texture": "jade/forge_plate.png",
           "bottom_texture": "jade/rail_ribs.png"
+        },
+        {
+          "id": 61,
+          "edges": [
+            {
+              "start_idx": 500,
+              "end_idx": 501,
+              "front": {
+                "facing": 4,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 501,
+              "end_idx": 502,
+              "front": {
+                "facing": 4,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 502,
+              "end_idx": 503,
+              "front": {
+                "facing": 4,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 503,
+              "end_idx": 504,
+              "front": {
+                "facing": 4,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 504,
+              "end_idx": 505,
+              "front": {
+                "facing": 4,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 505,
+              "end_idx": 506,
+              "front": {
+                "facing": 4,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 506,
+              "end_idx": 507,
+              "front": {
+                "facing": 4,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 507,
+              "end_idx": 500,
+              "front": {
+                "facing": 4,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            }
+          ],
+          "bottom": 12.75,
+          "top": 13.5,
+          "side_texture": "jade/forge_grate.png",
+          "top_texture": "jade/forge_plate.png",
+          "bottom_texture": "jade/rail_ribs.png"
+        },
+        {
+          "id": 62,
+          "edges": [
+            {
+              "start_idx": 508,
+              "end_idx": 509,
+              "front": {
+                "facing": 4,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 509,
+              "end_idx": 510,
+              "front": {
+                "facing": 4,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 510,
+              "end_idx": 511,
+              "front": {
+                "facing": 4,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 511,
+              "end_idx": 512,
+              "front": {
+                "facing": 4,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 512,
+              "end_idx": 513,
+              "front": {
+                "facing": 4,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 513,
+              "end_idx": 514,
+              "front": {
+                "facing": 4,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 514,
+              "end_idx": 515,
+              "front": {
+                "facing": 4,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 515,
+              "end_idx": 508,
+              "front": {
+                "facing": 4,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            }
+          ],
+          "bottom": 14.75,
+          "top": 15.5,
+          "side_texture": "jade/forge_grate.png",
+          "top_texture": "jade/forge_plate.png",
+          "bottom_texture": "jade/rail_ribs.png"
         }
       ],
       "floor_height": 9,
@@ -3741,6 +9063,300 @@
           ],
           "bottom": 5,
           "top": 9,
+          "side_texture": "jade/rail_luggage.png",
+          "top_texture": "jade/forge_plate.png",
+          "bottom_texture": "jade/rail_ribs.png"
+        },
+        {
+          "id": 63,
+          "edges": [
+            {
+              "start_idx": 516,
+              "end_idx": 517,
+              "front": {
+                "facing": 5,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 517,
+              "end_idx": 518,
+              "front": {
+                "facing": 5,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 518,
+              "end_idx": 519,
+              "front": {
+                "facing": 5,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 519,
+              "end_idx": 520,
+              "front": {
+                "facing": 5,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 520,
+              "end_idx": 521,
+              "front": {
+                "facing": 5,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 521,
+              "end_idx": 522,
+              "front": {
+                "facing": 5,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 522,
+              "end_idx": 523,
+              "front": {
+                "facing": 5,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 523,
+              "end_idx": 516,
+              "front": {
+                "facing": 5,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            }
+          ],
+          "bottom": 8.75,
+          "top": 9.5,
+          "side_texture": "jade/forge_grate.png",
+          "top_texture": "jade/forge_plate.png",
+          "bottom_texture": "jade/rail_ribs.png"
+        },
+        {
+          "id": 64,
+          "edges": [
+            {
+              "start_idx": 524,
+              "end_idx": 525,
+              "front": {
+                "facing": 5,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 525,
+              "end_idx": 526,
+              "front": {
+                "facing": 5,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 526,
+              "end_idx": 527,
+              "front": {
+                "facing": 5,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 527,
+              "end_idx": 528,
+              "front": {
+                "facing": 5,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 528,
+              "end_idx": 529,
+              "front": {
+                "facing": 5,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 529,
+              "end_idx": 530,
+              "front": {
+                "facing": 5,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 530,
+              "end_idx": 531,
+              "front": {
+                "facing": 5,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 531,
+              "end_idx": 524,
+              "front": {
+                "facing": 5,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            }
+          ],
+          "bottom": 10.75,
+          "top": 11.5,
+          "side_texture": "jade/forge_grate.png",
+          "top_texture": "jade/forge_plate.png",
+          "bottom_texture": "jade/rail_ribs.png"
+        },
+        {
+          "id": 83,
+          "edges": [
+            {
+              "start_idx": 676,
+              "end_idx": 677,
+              "front": {
+                "facing": 5,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 677,
+              "end_idx": 678,
+              "front": {
+                "facing": 5,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 678,
+              "end_idx": 679,
+              "front": {
+                "facing": 5,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 679,
+              "end_idx": 680,
+              "front": {
+                "facing": 5,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 680,
+              "end_idx": 681,
+              "front": {
+                "facing": 5,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 681,
+              "end_idx": 682,
+              "front": {
+                "facing": 5,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 682,
+              "end_idx": 683,
+              "front": {
+                "facing": 5,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 683,
+              "end_idx": 676,
+              "front": {
+                "facing": 5,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            }
+          ],
+          "bottom": 5,
+          "top": 7,
           "side_texture": "jade/rail_luggage.png",
           "top_texture": "jade/forge_plate.png",
           "bottom_texture": "jade/rail_ribs.png"
@@ -4667,6 +10283,1280 @@
           "bottom": 9,
           "top": 12,
           "side_texture": "jade/rail_luggage.png",
+          "top_texture": "jade/forge_plate.png",
+          "bottom_texture": "jade/rail_ribs.png"
+        },
+        {
+          "id": 65,
+          "edges": [
+            {
+              "start_idx": 532,
+              "end_idx": 533,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 533,
+              "end_idx": 534,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 534,
+              "end_idx": 535,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 535,
+              "end_idx": 536,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 536,
+              "end_idx": 537,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 537,
+              "end_idx": 538,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 538,
+              "end_idx": 539,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 539,
+              "end_idx": 532,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            }
+          ],
+          "bottom": 12.75,
+          "top": 13.5,
+          "side_texture": "jade/forge_grate.png",
+          "top_texture": "jade/forge_plate.png",
+          "bottom_texture": "jade/rail_ribs.png"
+        },
+        {
+          "id": 66,
+          "edges": [
+            {
+              "start_idx": 540,
+              "end_idx": 541,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 541,
+              "end_idx": 542,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 542,
+              "end_idx": 543,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 543,
+              "end_idx": 544,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 544,
+              "end_idx": 545,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 545,
+              "end_idx": 546,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 546,
+              "end_idx": 547,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 547,
+              "end_idx": 540,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            }
+          ],
+          "bottom": 14.75,
+          "top": 15.5,
+          "side_texture": "jade/forge_grate.png",
+          "top_texture": "jade/forge_plate.png",
+          "bottom_texture": "jade/rail_ribs.png"
+        },
+        {
+          "id": 67,
+          "edges": [
+            {
+              "start_idx": 548,
+              "end_idx": 549,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 549,
+              "end_idx": 550,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 550,
+              "end_idx": 551,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 551,
+              "end_idx": 552,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 552,
+              "end_idx": 553,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 553,
+              "end_idx": 554,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 554,
+              "end_idx": 555,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 555,
+              "end_idx": 548,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            }
+          ],
+          "bottom": 16.75,
+          "top": 17.5,
+          "side_texture": "jade/forge_grate.png",
+          "top_texture": "jade/forge_plate.png",
+          "bottom_texture": "jade/rail_ribs.png"
+        },
+        {
+          "id": 68,
+          "edges": [
+            {
+              "start_idx": 556,
+              "end_idx": 557,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 557,
+              "end_idx": 558,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 558,
+              "end_idx": 559,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 559,
+              "end_idx": 560,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 560,
+              "end_idx": 561,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 561,
+              "end_idx": 562,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 562,
+              "end_idx": 563,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 563,
+              "end_idx": 556,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            }
+          ],
+          "bottom": 12.75,
+          "top": 13.5,
+          "side_texture": "jade/forge_grate.png",
+          "top_texture": "jade/forge_plate.png",
+          "bottom_texture": "jade/rail_ribs.png"
+        },
+        {
+          "id": 69,
+          "edges": [
+            {
+              "start_idx": 564,
+              "end_idx": 565,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 565,
+              "end_idx": 566,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 566,
+              "end_idx": 567,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 567,
+              "end_idx": 568,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 568,
+              "end_idx": 569,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 569,
+              "end_idx": 570,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 570,
+              "end_idx": 571,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 571,
+              "end_idx": 564,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            }
+          ],
+          "bottom": 14.75,
+          "top": 15.5,
+          "side_texture": "jade/forge_grate.png",
+          "top_texture": "jade/forge_plate.png",
+          "bottom_texture": "jade/rail_ribs.png"
+        },
+        {
+          "id": 70,
+          "edges": [
+            {
+              "start_idx": 572,
+              "end_idx": 573,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 573,
+              "end_idx": 574,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 574,
+              "end_idx": 575,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 575,
+              "end_idx": 576,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 576,
+              "end_idx": 577,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 577,
+              "end_idx": 578,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 578,
+              "end_idx": 579,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 579,
+              "end_idx": 572,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            }
+          ],
+          "bottom": 12.75,
+          "top": 13.5,
+          "side_texture": "jade/forge_grate.png",
+          "top_texture": "jade/forge_plate.png",
+          "bottom_texture": "jade/rail_ribs.png"
+        },
+        {
+          "id": 71,
+          "edges": [
+            {
+              "start_idx": 580,
+              "end_idx": 581,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 581,
+              "end_idx": 582,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 582,
+              "end_idx": 583,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 583,
+              "end_idx": 584,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 584,
+              "end_idx": 585,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 585,
+              "end_idx": 586,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 586,
+              "end_idx": 587,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 587,
+              "end_idx": 580,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            }
+          ],
+          "bottom": 12.75,
+          "top": 13.5,
+          "side_texture": "jade/forge_grate.png",
+          "top_texture": "jade/forge_plate.png",
+          "bottom_texture": "jade/rail_ribs.png"
+        },
+        {
+          "id": 72,
+          "edges": [
+            {
+              "start_idx": 588,
+              "end_idx": 589,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 589,
+              "end_idx": 590,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 590,
+              "end_idx": 591,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 591,
+              "end_idx": 592,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 592,
+              "end_idx": 593,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 593,
+              "end_idx": 594,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 594,
+              "end_idx": 595,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 595,
+              "end_idx": 588,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            }
+          ],
+          "bottom": 14.75,
+          "top": 15.5,
+          "side_texture": "jade/forge_grate.png",
+          "top_texture": "jade/forge_plate.png",
+          "bottom_texture": "jade/rail_ribs.png"
+        },
+        {
+          "id": 73,
+          "edges": [
+            {
+              "start_idx": 596,
+              "end_idx": 597,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 597,
+              "end_idx": 598,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 598,
+              "end_idx": 599,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 599,
+              "end_idx": 600,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 600,
+              "end_idx": 601,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 601,
+              "end_idx": 602,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 602,
+              "end_idx": 603,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 603,
+              "end_idx": 596,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            }
+          ],
+          "bottom": 16.75,
+          "top": 17.5,
+          "side_texture": "jade/forge_grate.png",
+          "top_texture": "jade/forge_plate.png",
+          "bottom_texture": "jade/rail_ribs.png"
+        },
+        {
+          "id": 74,
+          "edges": [
+            {
+              "start_idx": 604,
+              "end_idx": 605,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 605,
+              "end_idx": 606,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 606,
+              "end_idx": 607,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 607,
+              "end_idx": 608,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 608,
+              "end_idx": 609,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 609,
+              "end_idx": 610,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 610,
+              "end_idx": 611,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 611,
+              "end_idx": 604,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            }
+          ],
+          "bottom": 14.75,
+          "top": 15.5,
+          "side_texture": "jade/forge_grate.png",
+          "top_texture": "jade/forge_plate.png",
+          "bottom_texture": "jade/rail_ribs.png"
+        },
+        {
+          "id": 75,
+          "edges": [
+            {
+              "start_idx": 612,
+              "end_idx": 613,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 613,
+              "end_idx": 614,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 614,
+              "end_idx": 615,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 615,
+              "end_idx": 616,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 616,
+              "end_idx": 617,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 617,
+              "end_idx": 618,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 618,
+              "end_idx": 619,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 619,
+              "end_idx": 612,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            }
+          ],
+          "bottom": 14.75,
+          "top": 15.5,
+          "side_texture": "jade/forge_grate.png",
+          "top_texture": "jade/forge_plate.png",
+          "bottom_texture": "jade/rail_ribs.png"
+        },
+        {
+          "id": 76,
+          "edges": [
+            {
+              "start_idx": 620,
+              "end_idx": 621,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 621,
+              "end_idx": 622,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 622,
+              "end_idx": 623,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 623,
+              "end_idx": 624,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 624,
+              "end_idx": 625,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 625,
+              "end_idx": 626,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 626,
+              "end_idx": 627,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 627,
+              "end_idx": 620,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            }
+          ],
+          "bottom": 16.75,
+          "top": 17.5,
+          "side_texture": "jade/forge_grate.png",
+          "top_texture": "jade/forge_plate.png",
+          "bottom_texture": "jade/rail_ribs.png"
+        },
+        {
+          "id": 77,
+          "edges": [
+            {
+              "start_idx": 628,
+              "end_idx": 629,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 629,
+              "end_idx": 630,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 630,
+              "end_idx": 631,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 631,
+              "end_idx": 632,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 632,
+              "end_idx": 633,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 633,
+              "end_idx": 634,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 634,
+              "end_idx": 635,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 635,
+              "end_idx": 628,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            }
+          ],
+          "bottom": 18.75,
+          "top": 19.5,
+          "side_texture": "jade/forge_grate.png",
           "top_texture": "jade/forge_plate.png",
           "bottom_texture": "jade/rail_ribs.png"
         }
