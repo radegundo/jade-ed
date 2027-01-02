@@ -43,12 +43,14 @@ Choose **Open station** and look under **High Line**. Each plan opens at **Fit**
 | Spillway | 100, 100 | 390, 550 |
 | Viaduct | 100, 100 | 730, 190 |
 
+Solid blocks have a grey fill. Blue dashed edges show overhead steel. Hover over a span to read the clearance below and its top height, both measured from the local floor. In Preview, jump from the low freight onto the split bars along a gallery lip. Run underneath to break a sightline. Guard markers still place actors on the floor.
+
 1. Select **Player spawn**, a guard or **Exit** under **Markers** and click **Focus**. Where labels would overlap, the numbers on the plan match the guard slots.
 2. Roll the wheel over the plan to zoom around the pointer. The **−** and **+** buttons zoom around the centre. Right-drag while zoomed in to pan. Click **Fit** to reset the view. Navigation leaves the sheet and its undo history alone.
 3. Drag a marker with the left button or type its **X** and **Y**. Try moving a guard to a later yard or [assigning machines](#choose-a-machine-lineup). Select **Exit** and click **Focus** to inspect the boarding ring. Keep its centre more than one unit clear of solids, at least six units from spawn and at least three units beyond the last gate on X.
 4. Choose **Check** for the game's validation, then **Save pair** under a fresh name. Use **Playtest** to walk the route and check that you can enter the exit ring after clearing the guards.
 
-**Playtest** runs one standalone encounter with the three actors on the sheet, even for an untouched template. The game controls the relay positions and follow-up crews. To run the original High Line, press **F7** at the Jade Preview title screen. Each station has eight crews of three and seven relays. In the editor's **Colours** window, **F7** focuses the hex field.
+**Playtest** runs one standalone encounter with the three actors on the sheet, even for an untouched template. The game controls the relay positions and follow-up crews. To run the original High Line, press **F7** at the Jade Preview title screen. Each station has seven relays and eight crews of seven to nine machines. Only F7 dispatches the extra machines. In the editor's **Colours** window, **F7** focuses the hex field.
 
 If an older saved pair shares the name `nf_siding`, `nf_freight`, `nf_spillway` or `nf_viaduct`, the command line opens your saved revision first. **Open station** lists templates and **Saved pairs** separately. Scroll to reach older entries. Playtest still works with a shared name. Old pairs keep their saved geometry and coordinates. If an earlier layout has lost its stock colours, choose the corresponding preset and **Apply**. Save edits under a fresh name to keep both versions.
 

@@ -12,7 +12,7 @@ Open the [encounter workshop](docs/Encounters.md) with `cargo run --locked -- --
 
 On the larger High Line plans, choose a marker and click **Focus**. Zoom with the wheel, right-drag to pan and click **Fit** to see the whole station. With Jade Preview, [choose from 16 machines](docs/Encounters.md#choose-a-machine-lineup) for the three guard slots. Turn off **Preview machines** to restore their regular patrols.
 
-**Playtest** runs your three actors as one encounter. To play all eight crews per station on the original High Line, press **F7** at the Jade Preview title screen.
+**Playtest** runs your three actors as one encounter. Blue outlines mark overhead steel. Hover to check the clearance underneath and the height of the landing. For the full High Line, press **F7** at the Jade Preview title screen. Each station has eight fights with seven to nine machines in each.
 
 ## Run locally
 
