@@ -63,10 +63,25 @@ fn station_templates_load_with_the_distinct_course_and_test_maps_present() {
 #[test]
 fn high_line_round_trips_three_actor_copies_and_preserves_originals() {
     let f = Fixture::new();
-    for (i, (name, title, exit)) in [
-        ("nf_freight", "FREIGHT", Vec2::new(309., 64.)),
-        ("nf_spillway", "SPILLWAY", Vec2::new(216., 254.)),
-        ("nf_viaduct", "VIADUCT", Vec2::new(362., 79.)),
+    for (i, (name, title, spawn, exit)) in [
+        (
+            "nf_freight",
+            "FREIGHT",
+            Vec2::new(100., 80.),
+            Vec2::new(630., 128.),
+        ),
+        (
+            "nf_spillway",
+            "SPILLWAY",
+            Vec2::new(100., 100.),
+            Vec2::new(390., 550.),
+        ),
+        (
+            "nf_viaduct",
+            "VIADUCT",
+            Vec2::new(100., 100.),
+            Vec2::new(730., 190.),
+        ),
     ]
     .into_iter()
     .enumerate()
@@ -77,9 +92,22 @@ fn high_line_round_trips_three_actor_copies_and_preserves_originals() {
         let original = pair.sheet.clone();
         assert_eq!(original.version, 1);
         assert_eq!(original.title, title);
+        assert_eq!(original.spawn, spawn);
         assert_eq!(original.exit, Some(exit));
+        assert_eq!(model::exit_warning(&pair.geometry, &original), None);
         assert_eq!(original.actors.len(), 3);
         assert_eq!(pair.geometry.sectors.len(), 7);
+        // A bad obstacle facing can be silently corrected by compact_ids,
+        // losing the matching architecture and colours in a renamed copy.
+        let raw: crate::save::SaveMap = serde_json::from_slice(
+            &fs::read(f.p.assets.join(format!("maps/{name}.json"))).unwrap(),
+        )
+        .unwrap();
+        let expected = serde_json::to_vec(&raw).unwrap();
+        assert!(
+            serde_json::to_vec(&pair.geometry).unwrap() == expected,
+            "{name} changed on load"
+        );
         for mark in original.marks() {
             assert!(
                 model::clear_point(&pair.geometry, original.position(mark).unwrap()),
@@ -102,9 +130,48 @@ fn high_line_round_trips_three_actor_copies_and_preserves_originals() {
         assert_eq!(copy.sheet.version, 4);
         pair.sheet.map = target;
         assert!(copy.sheet == pair.sheet);
+        assert!(
+            serde_json::to_vec(&copy.geometry).unwrap() == expected,
+            "{name} changed on save"
+        );
         assert_eq!(pigments::stock(&copy.geometry), stock);
         assert!(f.p.load(name, false).unwrap().0.sheet == original);
     }
+}
+
+#[test]
+fn exit_hints_distinguish_blocked_floor_spawn_and_gate_spacing() {
+    let f = Fixture::new();
+    let (mut pair, _) = f.p.load("nf_freight", false).unwrap();
+    let s = &mut pair.sheet;
+    let exit = s.exit.unwrap();
+    s.exit = Some(Vec2::ZERO);
+    assert!(
+        model::exit_warning(&pair.geometry, s)
+            .unwrap()
+            .contains("clear")
+    );
+    s.exit = Some(s.spawn);
+    assert!(
+        model::exit_warning(&pair.geometry, s)
+            .unwrap()
+            .contains("spawn")
+    );
+    s.exit = Some(exit);
+    s.gates.push(Gate {
+        x: exit.x - 2.5,
+        from_y: exit.y - 3.,
+        to_y: exit.y + 3.,
+    });
+    assert!(
+        model::exit_warning(&pair.geometry, s)
+            .unwrap()
+            .contains("gate")
+    );
+    s.gates[0].x = exit.x - 3.;
+    assert_eq!(model::exit_warning(&pair.geometry, s), None);
+    s.exit = None;
+    assert_eq!(model::exit_warning(&pair.geometry, s), None);
 }
 
 #[test]

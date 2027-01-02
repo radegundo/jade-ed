@@ -3,15 +3,15 @@
   "map": "nf_spillway",
   "title": "SPILLWAY",
   "spawn": [
-    50,
-    50
+    100,
+    100
   ],
   "actors": [
     {
       "id": "point",
       "at": [
-        97,
-        49
+        158,
+        97
       ],
       "health": 3,
       "kind": "sentry",
@@ -22,8 +22,8 @@
     {
       "id": "port",
       "at": [
-        67,
-        65
+        140,
+        117
       ],
       "health": 3,
       "kind": "sentry",
@@ -34,8 +34,8 @@
     {
       "id": "rear",
       "at": [
-        120,
-        60
+        125,
+        69
       ],
       "health": 3,
       "kind": "sentry",
@@ -46,8 +46,8 @@
   ],
   "gates": [],
   "exit": [
-    216,
-    254
+    390,
+    550
   ],
   "deadline": 0
 }

@@ -3,15 +3,15 @@
   "map": "nf_freight",
   "title": "FREIGHT",
   "spawn": [
-    50,
-    50
+    100,
+    80
   ],
   "actors": [
     {
       "id": "point",
       "at": [
-        84,
-        50
+        145,
+        94
       ],
       "health": 3,
       "kind": "sentry",
@@ -22,8 +22,8 @@
     {
       "id": "port",
       "at": [
-        68,
-        72
+        117,
+        145
       ],
       "health": 3,
       "kind": "sentry",
@@ -34,8 +34,8 @@
     {
       "id": "rear",
       "at": [
-        94,
-        33
+        73,
+        107
       ],
       "health": 3,
       "kind": "sentry",
@@ -46,8 +46,8 @@
   ],
   "gates": [],
   "exit": [
-    309,
-    64
+    630,
+    128
   ],
   "deadline": 0
 }

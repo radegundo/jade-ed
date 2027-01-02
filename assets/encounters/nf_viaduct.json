@@ -3,15 +3,15 @@
   "map": "nf_viaduct",
   "title": "VIADUCT",
   "spawn": [
-    50,
-    50
+    100,
+    100
   ],
   "actors": [
     {
       "id": "point",
       "at": [
-        89,
-        51
+        158,
+        112
       ],
       "health": 3,
       "kind": "sentry",
@@ -22,8 +22,8 @@
     {
       "id": "port",
       "at": [
-        75,
-        88
+        78,
+        143
       ],
       "health": 3,
       "kind": "sentry",
@@ -34,8 +34,8 @@
     {
       "id": "rear",
       "at": [
-        52,
-        116
+        121,
+        165
       ],
       "health": 3,
       "kind": "sentry",
@@ -46,8 +46,8 @@
   ],
   "gates": [],
   "exit": [
-    362,
-    79
+    730,
+    190
   ],
   "deadline": 0
 }

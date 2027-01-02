@@ -1,304 +1,1359 @@
 {
   "version": 1,
   "vertices": [
-    [20, 12],
-    [32, 0],
-    [94, 0],
-    [108, 14],
-    [108, 32],
-    [108, 50],
-    [108, 82],
-    [108, 100],
-    [108, 102],
-    [90, 120],
-    [20, 120],
-    [28, 30],
-    [28, 36],
-    [29, 37],
-    [43, 37],
-    [44, 36],
-    [44, 30],
-    [43, 29],
-    [29, 29],
-    [32, 65],
-    [32, 69],
-    [33, 70],
-    [46, 70],
-    [47, 69],
-    [47, 65],
-    [46, 64],
-    [33, 64],
-    [52, 23],
-    [52, 29],
-    [53, 30],
-    [81, 30],
-    [82, 29],
-    [82, 23],
-    [81, 22],
-    [53, 22],
-    [58, 57],
-    [58, 62],
-    [59, 63],
-    [68, 63],
-    [69, 62],
-    [69, 57],
-    [68, 56],
-    [59, 56],
-    [71, 57],
-    [71, 62],
-    [72, 63],
-    [86, 63],
-    [87, 62],
-    [87, 57],
-    [86, 56],
-    [72, 56],
-    [89, 57],
-    [89, 62],
-    [90, 63],
-    [100, 63],
-    [101, 62],
-    [101, 57],
-    [100, 56],
-    [90, 56],
-    [66, 38],
-    [66, 42],
-    [67, 43],
-    [77, 43],
-    [78, 42],
-    [78, 38],
-    [77, 37],
-    [67, 37],
-    [51, 83],
-    [51, 100],
-    [52, 101],
-    [62, 101],
-    [63, 100],
-    [63, 83],
-    [62, 82],
-    [52, 82],
-    [76, 80],
-    [76, 96],
-    [78, 98],
-    [84, 98],
-    [86, 96],
-    [86, 80],
-    [84, 78],
-    [78, 78],
-    [29, 94],
-    [29, 104],
-    [30, 105],
-    [41, 105],
-    [42, 104],
-    [42, 94],
-    [41, 93],
-    [30, 93],
-    [42, 41],
-    [47, 41],
-    [47, 8],
-    [42, 8],
-    [42, 89],
-    [47, 89],
-    [47, 43],
-    [42, 43],
-    [124, 32],
-    [124, 50],
-    [124, 82],
-    [124, 100],
-    [124, 18],
-    [195, 18],
-    [212, 35],
-    [212, 42],
-    [212, 62],
-    [212, 98],
-    [212, 112],
-    [212, 128],
-    [192, 148],
-    [138, 148],
-    [124, 134],
-    [135, 56],
-    [135, 71],
-    [136, 72],
-    [146, 72],
-    [147, 71],
-    [147, 56],
-    [146, 55],
-    [136, 55],
-    [149, 33],
-    [149, 52],
-    [150, 53],
-    [157, 53],
-    [158, 52],
-    [158, 33],
-    [157, 32],
-    [150, 32],
-    [160, 33],
-    [160, 52],
-    [161, 53],
-    [168, 53],
-    [169, 52],
-    [169, 33],
-    [168, 32],
-    [161, 32],
-    [177, 49],
-    [177, 55],
-    [179, 57],
-    [188, 57],
-    [190, 55],
-    [190, 49],
-    [188, 47],
-    [179, 47],
-    [179, 60],
-    [179, 69],
-    [180, 70],
-    [189, 70],
-    [190, 69],
-    [190, 60],
-    [189, 59],
-    [180, 59],
-    [158, 81],
-    [158, 88],
-    [159, 89],
-    [184, 89],
-    [185, 88],
-    [185, 81],
-    [184, 80],
-    [159, 80],
-    [147, 103],
-    [147, 131],
-    [148, 132],
-    [155, 132],
-    [156, 131],
-    [156, 103],
-    [155, 102],
-    [148, 102],
-    [175, 105],
-    [175, 129],
-    [176, 130],
-    [182, 130],
-    [183, 129],
-    [183, 105],
-    [182, 104],
-    [176, 104],
-    [192, 93],
-    [192, 113],
-    [193, 114],
-    [200, 114],
-    [201, 113],
-    [201, 93],
-    [200, 92],
-    [193, 92],
-    [145, 98],
-    [201, 98],
-    [201, 92],
-    [145, 92],
-    [228, 42],
-    [228, 62],
-    [228, 98],
-    [228, 112],
-    [228, 24],
-    [242, 10],
-    [302, 10],
-    [320, 28],
-    [320, 112],
-    [310, 122],
-    [228, 122],
-    [240, 66],
-    [240, 78],
-    [241, 79],
-    [250, 79],
-    [251, 78],
-    [251, 66],
-    [250, 65],
-    [241, 65],
-    [253, 66],
-    [253, 78],
-    [254, 79],
-    [263, 79],
-    [264, 78],
-    [264, 66],
-    [263, 65],
-    [254, 65],
-    [245, 34],
-    [245, 40],
-    [246, 41],
-    [257, 41],
-    [258, 40],
-    [258, 34],
-    [257, 33],
-    [246, 33],
-    [264, 24],
-    [264, 30],
-    [265, 31],
-    [281, 31],
-    [282, 30],
-    [282, 24],
-    [281, 23],
-    [265, 23],
-    [274, 46],
-    [274, 71],
-    [275, 72],
-    [281, 72],
-    [282, 71],
-    [282, 46],
-    [281, 45],
-    [275, 45],
-    [266, 88],
-    [266, 93],
-    [267, 94],
-    [287, 94],
-    [288, 93],
-    [288, 88],
-    [287, 87],
-    [267, 87],
-    [290, 79],
-    [290, 84],
-    [291, 85],
-    [300, 85],
-    [301, 84],
-    [301, 79],
-    [300, 78],
-    [291, 78],
-    [297, 34],
-    [297, 51],
-    [298, 52],
-    [305, 52],
-    [306, 51],
-    [306, 34],
-    [305, 33],
-    [298, 33],
-    [290, 105],
-    [296, 105],
-    [296, 18],
-    [290, 18]
+    [
+      40.0,
+      24.0
+    ],
+    [
+      64.0,
+      0.0
+    ],
+    [
+      188.0,
+      0.0
+    ],
+    [
+      216.0,
+      28.0
+    ],
+    [
+      216.0,
+      64.0
+    ],
+    [
+      216.0,
+      100.0
+    ],
+    [
+      216.0,
+      164.0
+    ],
+    [
+      216.0,
+      200.0
+    ],
+    [
+      216.0,
+      204.0
+    ],
+    [
+      180.0,
+      240.0
+    ],
+    [
+      40.0,
+      240.0
+    ],
+    [
+      56.0,
+      60.0
+    ],
+    [
+      56.0,
+      72.0
+    ],
+    [
+      58.0,
+      74.0
+    ],
+    [
+      86.0,
+      74.0
+    ],
+    [
+      88.0,
+      72.0
+    ],
+    [
+      88.0,
+      60.0
+    ],
+    [
+      86.0,
+      58.0
+    ],
+    [
+      58.0,
+      58.0
+    ],
+    [
+      64.0,
+      130.0
+    ],
+    [
+      64.0,
+      138.0
+    ],
+    [
+      66.0,
+      140.0
+    ],
+    [
+      92.0,
+      140.0
+    ],
+    [
+      94.0,
+      138.0
+    ],
+    [
+      94.0,
+      130.0
+    ],
+    [
+      92.0,
+      128.0
+    ],
+    [
+      66.0,
+      128.0
+    ],
+    [
+      104.0,
+      46.0
+    ],
+    [
+      104.0,
+      58.0
+    ],
+    [
+      106.0,
+      60.0
+    ],
+    [
+      162.0,
+      60.0
+    ],
+    [
+      164.0,
+      58.0
+    ],
+    [
+      164.0,
+      46.0
+    ],
+    [
+      162.0,
+      44.0
+    ],
+    [
+      106.0,
+      44.0
+    ],
+    [
+      116.0,
+      114.0
+    ],
+    [
+      116.0,
+      124.0
+    ],
+    [
+      118.0,
+      126.0
+    ],
+    [
+      136.0,
+      126.0
+    ],
+    [
+      138.0,
+      124.0
+    ],
+    [
+      138.0,
+      114.0
+    ],
+    [
+      136.0,
+      112.0
+    ],
+    [
+      118.0,
+      112.0
+    ],
+    [
+      142.0,
+      114.0
+    ],
+    [
+      142.0,
+      124.0
+    ],
+    [
+      144.0,
+      126.0
+    ],
+    [
+      172.0,
+      126.0
+    ],
+    [
+      174.0,
+      124.0
+    ],
+    [
+      174.0,
+      114.0
+    ],
+    [
+      172.0,
+      112.0
+    ],
+    [
+      144.0,
+      112.0
+    ],
+    [
+      178.0,
+      114.0
+    ],
+    [
+      178.0,
+      124.0
+    ],
+    [
+      180.0,
+      126.0
+    ],
+    [
+      200.0,
+      126.0
+    ],
+    [
+      202.0,
+      124.0
+    ],
+    [
+      202.0,
+      114.0
+    ],
+    [
+      200.0,
+      112.0
+    ],
+    [
+      180.0,
+      112.0
+    ],
+    [
+      132.0,
+      76.0
+    ],
+    [
+      132.0,
+      84.0
+    ],
+    [
+      134.0,
+      86.0
+    ],
+    [
+      154.0,
+      86.0
+    ],
+    [
+      156.0,
+      84.0
+    ],
+    [
+      156.0,
+      76.0
+    ],
+    [
+      154.0,
+      74.0
+    ],
+    [
+      134.0,
+      74.0
+    ],
+    [
+      102.0,
+      166.0
+    ],
+    [
+      102.0,
+      200.0
+    ],
+    [
+      104.0,
+      202.0
+    ],
+    [
+      124.0,
+      202.0
+    ],
+    [
+      126.0,
+      200.0
+    ],
+    [
+      126.0,
+      166.0
+    ],
+    [
+      124.0,
+      164.0
+    ],
+    [
+      104.0,
+      164.0
+    ],
+    [
+      152.0,
+      160.0
+    ],
+    [
+      152.0,
+      192.0
+    ],
+    [
+      156.0,
+      196.0
+    ],
+    [
+      168.0,
+      196.0
+    ],
+    [
+      172.0,
+      192.0
+    ],
+    [
+      172.0,
+      160.0
+    ],
+    [
+      168.0,
+      156.0
+    ],
+    [
+      156.0,
+      156.0
+    ],
+    [
+      58.0,
+      188.0
+    ],
+    [
+      58.0,
+      208.0
+    ],
+    [
+      60.0,
+      210.0
+    ],
+    [
+      82.0,
+      210.0
+    ],
+    [
+      84.0,
+      208.0
+    ],
+    [
+      84.0,
+      188.0
+    ],
+    [
+      82.0,
+      186.0
+    ],
+    [
+      60.0,
+      186.0
+    ],
+    [
+      84.0,
+      82.0
+    ],
+    [
+      94.0,
+      82.0
+    ],
+    [
+      94.0,
+      16.0
+    ],
+    [
+      84.0,
+      16.0
+    ],
+    [
+      84.0,
+      178.0
+    ],
+    [
+      94.0,
+      178.0
+    ],
+    [
+      94.0,
+      86.0
+    ],
+    [
+      84.0,
+      86.0
+    ],
+    [
+      248.0,
+      64.0
+    ],
+    [
+      248.0,
+      100.0
+    ],
+    [
+      248.0,
+      164.0
+    ],
+    [
+      248.0,
+      200.0
+    ],
+    [
+      248.0,
+      36.0
+    ],
+    [
+      390.0,
+      36.0
+    ],
+    [
+      424.0,
+      70.0
+    ],
+    [
+      424.0,
+      84.0
+    ],
+    [
+      424.0,
+      124.0
+    ],
+    [
+      424.0,
+      196.0
+    ],
+    [
+      424.0,
+      224.0
+    ],
+    [
+      424.0,
+      256.0
+    ],
+    [
+      384.0,
+      296.0
+    ],
+    [
+      276.0,
+      296.0
+    ],
+    [
+      248.0,
+      268.0
+    ],
+    [
+      270.0,
+      112.0
+    ],
+    [
+      270.0,
+      142.0
+    ],
+    [
+      272.0,
+      144.0
+    ],
+    [
+      292.0,
+      144.0
+    ],
+    [
+      294.0,
+      142.0
+    ],
+    [
+      294.0,
+      112.0
+    ],
+    [
+      292.0,
+      110.0
+    ],
+    [
+      272.0,
+      110.0
+    ],
+    [
+      298.0,
+      66.0
+    ],
+    [
+      298.0,
+      104.0
+    ],
+    [
+      300.0,
+      106.0
+    ],
+    [
+      314.0,
+      106.0
+    ],
+    [
+      316.0,
+      104.0
+    ],
+    [
+      316.0,
+      66.0
+    ],
+    [
+      314.0,
+      64.0
+    ],
+    [
+      300.0,
+      64.0
+    ],
+    [
+      320.0,
+      66.0
+    ],
+    [
+      320.0,
+      104.0
+    ],
+    [
+      322.0,
+      106.0
+    ],
+    [
+      336.0,
+      106.0
+    ],
+    [
+      338.0,
+      104.0
+    ],
+    [
+      338.0,
+      66.0
+    ],
+    [
+      336.0,
+      64.0
+    ],
+    [
+      322.0,
+      64.0
+    ],
+    [
+      354.0,
+      98.0
+    ],
+    [
+      354.0,
+      110.0
+    ],
+    [
+      358.0,
+      114.0
+    ],
+    [
+      376.0,
+      114.0
+    ],
+    [
+      380.0,
+      110.0
+    ],
+    [
+      380.0,
+      98.0
+    ],
+    [
+      376.0,
+      94.0
+    ],
+    [
+      358.0,
+      94.0
+    ],
+    [
+      358.0,
+      120.0
+    ],
+    [
+      358.0,
+      138.0
+    ],
+    [
+      360.0,
+      140.0
+    ],
+    [
+      378.0,
+      140.0
+    ],
+    [
+      380.0,
+      138.0
+    ],
+    [
+      380.0,
+      120.0
+    ],
+    [
+      378.0,
+      118.0
+    ],
+    [
+      360.0,
+      118.0
+    ],
+    [
+      316.0,
+      162.0
+    ],
+    [
+      316.0,
+      176.0
+    ],
+    [
+      318.0,
+      178.0
+    ],
+    [
+      368.0,
+      178.0
+    ],
+    [
+      370.0,
+      176.0
+    ],
+    [
+      370.0,
+      162.0
+    ],
+    [
+      368.0,
+      160.0
+    ],
+    [
+      318.0,
+      160.0
+    ],
+    [
+      294.0,
+      206.0
+    ],
+    [
+      294.0,
+      262.0
+    ],
+    [
+      296.0,
+      264.0
+    ],
+    [
+      310.0,
+      264.0
+    ],
+    [
+      312.0,
+      262.0
+    ],
+    [
+      312.0,
+      206.0
+    ],
+    [
+      310.0,
+      204.0
+    ],
+    [
+      296.0,
+      204.0
+    ],
+    [
+      350.0,
+      210.0
+    ],
+    [
+      350.0,
+      258.0
+    ],
+    [
+      352.0,
+      260.0
+    ],
+    [
+      364.0,
+      260.0
+    ],
+    [
+      366.0,
+      258.0
+    ],
+    [
+      366.0,
+      210.0
+    ],
+    [
+      364.0,
+      208.0
+    ],
+    [
+      352.0,
+      208.0
+    ],
+    [
+      384.0,
+      186.0
+    ],
+    [
+      384.0,
+      226.0
+    ],
+    [
+      386.0,
+      228.0
+    ],
+    [
+      400.0,
+      228.0
+    ],
+    [
+      402.0,
+      226.0
+    ],
+    [
+      402.0,
+      186.0
+    ],
+    [
+      400.0,
+      184.0
+    ],
+    [
+      386.0,
+      184.0
+    ],
+    [
+      290.0,
+      196.0
+    ],
+    [
+      402.0,
+      196.0
+    ],
+    [
+      402.0,
+      184.0
+    ],
+    [
+      290.0,
+      184.0
+    ],
+    [
+      456.0,
+      84.0
+    ],
+    [
+      456.0,
+      124.0
+    ],
+    [
+      456.0,
+      196.0
+    ],
+    [
+      456.0,
+      224.0
+    ],
+    [
+      456.0,
+      48.0
+    ],
+    [
+      484.0,
+      20.0
+    ],
+    [
+      604.0,
+      20.0
+    ],
+    [
+      640.0,
+      56.0
+    ],
+    [
+      640.0,
+      224.0
+    ],
+    [
+      620.0,
+      244.0
+    ],
+    [
+      456.0,
+      244.0
+    ],
+    [
+      480.0,
+      132.0
+    ],
+    [
+      480.0,
+      156.0
+    ],
+    [
+      482.0,
+      158.0
+    ],
+    [
+      500.0,
+      158.0
+    ],
+    [
+      502.0,
+      156.0
+    ],
+    [
+      502.0,
+      132.0
+    ],
+    [
+      500.0,
+      130.0
+    ],
+    [
+      482.0,
+      130.0
+    ],
+    [
+      506.0,
+      132.0
+    ],
+    [
+      506.0,
+      156.0
+    ],
+    [
+      508.0,
+      158.0
+    ],
+    [
+      526.0,
+      158.0
+    ],
+    [
+      528.0,
+      156.0
+    ],
+    [
+      528.0,
+      132.0
+    ],
+    [
+      526.0,
+      130.0
+    ],
+    [
+      508.0,
+      130.0
+    ],
+    [
+      490.0,
+      68.0
+    ],
+    [
+      490.0,
+      80.0
+    ],
+    [
+      492.0,
+      82.0
+    ],
+    [
+      514.0,
+      82.0
+    ],
+    [
+      516.0,
+      80.0
+    ],
+    [
+      516.0,
+      68.0
+    ],
+    [
+      514.0,
+      66.0
+    ],
+    [
+      492.0,
+      66.0
+    ],
+    [
+      528.0,
+      48.0
+    ],
+    [
+      528.0,
+      60.0
+    ],
+    [
+      530.0,
+      62.0
+    ],
+    [
+      562.0,
+      62.0
+    ],
+    [
+      564.0,
+      60.0
+    ],
+    [
+      564.0,
+      48.0
+    ],
+    [
+      562.0,
+      46.0
+    ],
+    [
+      530.0,
+      46.0
+    ],
+    [
+      548.0,
+      92.0
+    ],
+    [
+      548.0,
+      142.0
+    ],
+    [
+      550.0,
+      144.0
+    ],
+    [
+      562.0,
+      144.0
+    ],
+    [
+      564.0,
+      142.0
+    ],
+    [
+      564.0,
+      92.0
+    ],
+    [
+      562.0,
+      90.0
+    ],
+    [
+      550.0,
+      90.0
+    ],
+    [
+      532.0,
+      176.0
+    ],
+    [
+      532.0,
+      186.0
+    ],
+    [
+      534.0,
+      188.0
+    ],
+    [
+      574.0,
+      188.0
+    ],
+    [
+      576.0,
+      186.0
+    ],
+    [
+      576.0,
+      176.0
+    ],
+    [
+      574.0,
+      174.0
+    ],
+    [
+      534.0,
+      174.0
+    ],
+    [
+      580.0,
+      158.0
+    ],
+    [
+      580.0,
+      168.0
+    ],
+    [
+      582.0,
+      170.0
+    ],
+    [
+      600.0,
+      170.0
+    ],
+    [
+      602.0,
+      168.0
+    ],
+    [
+      602.0,
+      158.0
+    ],
+    [
+      600.0,
+      156.0
+    ],
+    [
+      582.0,
+      156.0
+    ],
+    [
+      594.0,
+      68.0
+    ],
+    [
+      594.0,
+      102.0
+    ],
+    [
+      596.0,
+      104.0
+    ],
+    [
+      610.0,
+      104.0
+    ],
+    [
+      612.0,
+      102.0
+    ],
+    [
+      612.0,
+      68.0
+    ],
+    [
+      610.0,
+      66.0
+    ],
+    [
+      596.0,
+      66.0
+    ],
+    [
+      580.0,
+      210.0
+    ],
+    [
+      592.0,
+      210.0
+    ],
+    [
+      592.0,
+      36.0
+    ],
+    [
+      580.0,
+      36.0
+    ],
+    [
+      46,
+      154
+    ],
+    [
+      60,
+      154
+    ],
+    [
+      60,
+      168
+    ],
+    [
+      46,
+      168
+    ],
+    [
+      382,
+      50
+    ],
+    [
+      398,
+      50
+    ],
+    [
+      398,
+      62
+    ],
+    [
+      382,
+      62
+    ],
+    [
+      462,
+      210
+    ],
+    [
+      476,
+      210
+    ],
+    [
+      476,
+      224
+    ],
+    [
+      462,
+      224
+    ]
   ],
   "sectors": [
     {
       "id": 0,
       "walls": [
-        { "start_idx": 0, "end_idx": 1, "front": { "facing": 0, "upper": null, "lower": null, "middle": "jade/rail_port.png" }, "back": null },
-        { "start_idx": 1, "end_idx": 2, "front": { "facing": 0, "upper": null, "lower": null, "middle": "jade/rail_port.png" }, "back": null },
-        { "start_idx": 2, "end_idx": 3, "front": { "facing": 0, "upper": null, "lower": null, "middle": "jade/rail_port.png" }, "back": null },
-        { "start_idx": 3, "end_idx": 4, "front": { "facing": 0, "upper": null, "lower": null, "middle": "jade/rail_port.png" }, "back": null },
-        { "start_idx": 4, "end_idx": 5, "front": { "facing": 0, "upper": "jade/rail_beam.png", "lower": "jade/rail_step.png", "middle": null }, "back": { "facing": 1, "upper": "jade/rail_beam.png", "lower": "jade/rail_step.png", "middle": null } },
-        { "start_idx": 5, "end_idx": 6, "front": { "facing": 0, "upper": null, "lower": null, "middle": "jade/rail_port.png" }, "back": null },
-        { "start_idx": 6, "end_idx": 7, "front": { "facing": 0, "upper": "jade/rail_beam.png", "lower": "jade/rail_step.png", "middle": null }, "back": { "facing": 2, "upper": "jade/rail_beam.png", "lower": "jade/rail_step.png", "middle": null } },
-        { "start_idx": 7, "end_idx": 8, "front": { "facing": 0, "upper": null, "lower": null, "middle": "jade/rail_port.png" }, "back": null },
-        { "start_idx": 8, "end_idx": 9, "front": { "facing": 0, "upper": null, "lower": null, "middle": "jade/rail_port.png" }, "back": null },
-        { "start_idx": 9, "end_idx": 10, "front": { "facing": 0, "upper": null, "lower": null, "middle": "jade/rail_port.png" }, "back": null },
-        { "start_idx": 10, "end_idx": 0, "front": { "facing": 0, "upper": null, "lower": null, "middle": "jade/rail_port.png" }, "back": null }
+        {
+          "start_idx": 0,
+          "end_idx": 1,
+          "front": {
+            "facing": 0,
+            "upper": null,
+            "lower": null,
+            "middle": "jade/rail_port.png"
+          },
+          "back": null
+        },
+        {
+          "start_idx": 1,
+          "end_idx": 2,
+          "front": {
+            "facing": 0,
+            "upper": null,
+            "lower": null,
+            "middle": "jade/rail_port.png"
+          },
+          "back": null
+        },
+        {
+          "start_idx": 2,
+          "end_idx": 3,
+          "front": {
+            "facing": 0,
+            "upper": null,
+            "lower": null,
+            "middle": "jade/rail_port.png"
+          },
+          "back": null
+        },
+        {
+          "start_idx": 3,
+          "end_idx": 4,
+          "front": {
+            "facing": 0,
+            "upper": null,
+            "lower": null,
+            "middle": "jade/rail_port.png"
+          },
+          "back": null
+        },
+        {
+          "start_idx": 4,
+          "end_idx": 5,
+          "front": {
+            "facing": 0,
+            "upper": "jade/rail_beam.png",
+            "lower": "jade/rail_step.png",
+            "middle": null
+          },
+          "back": {
+            "facing": 1,
+            "upper": "jade/rail_beam.png",
+            "lower": "jade/rail_step.png",
+            "middle": null
+          }
+        },
+        {
+          "start_idx": 5,
+          "end_idx": 6,
+          "front": {
+            "facing": 0,
+            "upper": null,
+            "lower": null,
+            "middle": "jade/rail_port.png"
+          },
+          "back": null
+        },
+        {
+          "start_idx": 6,
+          "end_idx": 7,
+          "front": {
+            "facing": 0,
+            "upper": "jade/rail_beam.png",
+            "lower": "jade/rail_step.png",
+            "middle": null
+          },
+          "back": {
+            "facing": 2,
+            "upper": "jade/rail_beam.png",
+            "lower": "jade/rail_step.png",
+            "middle": null
+          }
+        },
+        {
+          "start_idx": 7,
+          "end_idx": 8,
+          "front": {
+            "facing": 0,
+            "upper": null,
+            "lower": null,
+            "middle": "jade/rail_port.png"
+          },
+          "back": null
+        },
+        {
+          "start_idx": 8,
+          "end_idx": 9,
+          "front": {
+            "facing": 0,
+            "upper": null,
+            "lower": null,
+            "middle": "jade/rail_port.png"
+          },
+          "back": null
+        },
+        {
+          "start_idx": 9,
+          "end_idx": 10,
+          "front": {
+            "facing": 0,
+            "upper": null,
+            "lower": null,
+            "middle": "jade/rail_port.png"
+          },
+          "back": null
+        },
+        {
+          "start_idx": 10,
+          "end_idx": 0,
+          "front": {
+            "facing": 0,
+            "upper": null,
+            "lower": null,
+            "middle": "jade/rail_port.png"
+          },
+          "back": null
+        }
       ],
       "obstacles": [
         {
           "id": 0,
           "edges": [
-            { "start_idx": 11, "end_idx": 12, "front": { "facing": 0, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 12, "end_idx": 13, "front": { "facing": 0, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 13, "end_idx": 14, "front": { "facing": 0, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 14, "end_idx": 15, "front": { "facing": 0, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 15, "end_idx": 16, "front": { "facing": 0, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 16, "end_idx": 17, "front": { "facing": 0, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 17, "end_idx": 18, "front": { "facing": 0, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 18, "end_idx": 11, "front": { "facing": 0, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null }
+            {
+              "start_idx": 11,
+              "end_idx": 12,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 12,
+              "end_idx": 13,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 13,
+              "end_idx": 14,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 14,
+              "end_idx": 15,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 15,
+              "end_idx": 16,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 16,
+              "end_idx": 17,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 17,
+              "end_idx": 18,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 18,
+              "end_idx": 11,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            }
           ],
           "bottom": 0,
           "top": 2,
@@ -309,14 +1364,94 @@
         {
           "id": 1,
           "edges": [
-            { "start_idx": 19, "end_idx": 20, "front": { "facing": 0, "upper": null, "lower": null, "middle": "jade/forge_iron.png" }, "back": null },
-            { "start_idx": 20, "end_idx": 21, "front": { "facing": 0, "upper": null, "lower": null, "middle": "jade/forge_iron.png" }, "back": null },
-            { "start_idx": 21, "end_idx": 22, "front": { "facing": 0, "upper": null, "lower": null, "middle": "jade/forge_iron.png" }, "back": null },
-            { "start_idx": 22, "end_idx": 23, "front": { "facing": 0, "upper": null, "lower": null, "middle": "jade/forge_iron.png" }, "back": null },
-            { "start_idx": 23, "end_idx": 24, "front": { "facing": 0, "upper": null, "lower": null, "middle": "jade/forge_iron.png" }, "back": null },
-            { "start_idx": 24, "end_idx": 25, "front": { "facing": 0, "upper": null, "lower": null, "middle": "jade/forge_iron.png" }, "back": null },
-            { "start_idx": 25, "end_idx": 26, "front": { "facing": 0, "upper": null, "lower": null, "middle": "jade/forge_iron.png" }, "back": null },
-            { "start_idx": 26, "end_idx": 19, "front": { "facing": 0, "upper": null, "lower": null, "middle": "jade/forge_iron.png" }, "back": null }
+            {
+              "start_idx": 19,
+              "end_idx": 20,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_iron.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 20,
+              "end_idx": 21,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_iron.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 21,
+              "end_idx": 22,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_iron.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 22,
+              "end_idx": 23,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_iron.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 23,
+              "end_idx": 24,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_iron.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 24,
+              "end_idx": 25,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_iron.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 25,
+              "end_idx": 26,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_iron.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 26,
+              "end_idx": 19,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_iron.png"
+              },
+              "back": null
+            }
           ],
           "bottom": 0,
           "top": 7,
@@ -327,14 +1462,94 @@
         {
           "id": 2,
           "edges": [
-            { "start_idx": 27, "end_idx": 28, "front": { "facing": 0, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 28, "end_idx": 29, "front": { "facing": 0, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 29, "end_idx": 30, "front": { "facing": 0, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 30, "end_idx": 31, "front": { "facing": 0, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 31, "end_idx": 32, "front": { "facing": 0, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 32, "end_idx": 33, "front": { "facing": 0, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 33, "end_idx": 34, "front": { "facing": 0, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 34, "end_idx": 27, "front": { "facing": 0, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null }
+            {
+              "start_idx": 27,
+              "end_idx": 28,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 28,
+              "end_idx": 29,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 29,
+              "end_idx": 30,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 30,
+              "end_idx": 31,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 31,
+              "end_idx": 32,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 32,
+              "end_idx": 33,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 33,
+              "end_idx": 34,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 34,
+              "end_idx": 27,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            }
           ],
           "bottom": 0,
           "top": 4,
@@ -345,14 +1560,94 @@
         {
           "id": 3,
           "edges": [
-            { "start_idx": 35, "end_idx": 36, "front": { "facing": 0, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 36, "end_idx": 37, "front": { "facing": 0, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 37, "end_idx": 38, "front": { "facing": 0, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 38, "end_idx": 39, "front": { "facing": 0, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 39, "end_idx": 40, "front": { "facing": 0, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 40, "end_idx": 41, "front": { "facing": 0, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 41, "end_idx": 42, "front": { "facing": 0, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 42, "end_idx": 35, "front": { "facing": 0, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null }
+            {
+              "start_idx": 35,
+              "end_idx": 36,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 36,
+              "end_idx": 37,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 37,
+              "end_idx": 38,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 38,
+              "end_idx": 39,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 39,
+              "end_idx": 40,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 40,
+              "end_idx": 41,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 41,
+              "end_idx": 42,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 42,
+              "end_idx": 35,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            }
           ],
           "bottom": 0,
           "top": 2,
@@ -363,14 +1658,94 @@
         {
           "id": 4,
           "edges": [
-            { "start_idx": 43, "end_idx": 44, "front": { "facing": 0, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 44, "end_idx": 45, "front": { "facing": 0, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 45, "end_idx": 46, "front": { "facing": 0, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 46, "end_idx": 47, "front": { "facing": 0, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 47, "end_idx": 48, "front": { "facing": 0, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 48, "end_idx": 49, "front": { "facing": 0, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 49, "end_idx": 50, "front": { "facing": 0, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 50, "end_idx": 43, "front": { "facing": 0, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null }
+            {
+              "start_idx": 43,
+              "end_idx": 44,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 44,
+              "end_idx": 45,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 45,
+              "end_idx": 46,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 46,
+              "end_idx": 47,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 47,
+              "end_idx": 48,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 48,
+              "end_idx": 49,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 49,
+              "end_idx": 50,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 50,
+              "end_idx": 43,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            }
           ],
           "bottom": 0,
           "top": 4,
@@ -381,14 +1756,94 @@
         {
           "id": 5,
           "edges": [
-            { "start_idx": 51, "end_idx": 52, "front": { "facing": 0, "upper": null, "lower": null, "middle": "jade/forge_iron.png" }, "back": null },
-            { "start_idx": 52, "end_idx": 53, "front": { "facing": 0, "upper": null, "lower": null, "middle": "jade/forge_iron.png" }, "back": null },
-            { "start_idx": 53, "end_idx": 54, "front": { "facing": 0, "upper": null, "lower": null, "middle": "jade/forge_iron.png" }, "back": null },
-            { "start_idx": 54, "end_idx": 55, "front": { "facing": 0, "upper": null, "lower": null, "middle": "jade/forge_iron.png" }, "back": null },
-            { "start_idx": 55, "end_idx": 56, "front": { "facing": 0, "upper": null, "lower": null, "middle": "jade/forge_iron.png" }, "back": null },
-            { "start_idx": 56, "end_idx": 57, "front": { "facing": 0, "upper": null, "lower": null, "middle": "jade/forge_iron.png" }, "back": null },
-            { "start_idx": 57, "end_idx": 58, "front": { "facing": 0, "upper": null, "lower": null, "middle": "jade/forge_iron.png" }, "back": null },
-            { "start_idx": 58, "end_idx": 51, "front": { "facing": 0, "upper": null, "lower": null, "middle": "jade/forge_iron.png" }, "back": null }
+            {
+              "start_idx": 51,
+              "end_idx": 52,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_iron.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 52,
+              "end_idx": 53,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_iron.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 53,
+              "end_idx": 54,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_iron.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 54,
+              "end_idx": 55,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_iron.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 55,
+              "end_idx": 56,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_iron.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 56,
+              "end_idx": 57,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_iron.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 57,
+              "end_idx": 58,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_iron.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 58,
+              "end_idx": 51,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_iron.png"
+              },
+              "back": null
+            }
           ],
           "bottom": 0,
           "top": 6,
@@ -399,14 +1854,94 @@
         {
           "id": 6,
           "edges": [
-            { "start_idx": 59, "end_idx": 60, "front": { "facing": 0, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 60, "end_idx": 61, "front": { "facing": 0, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 61, "end_idx": 62, "front": { "facing": 0, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 62, "end_idx": 63, "front": { "facing": 0, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 63, "end_idx": 64, "front": { "facing": 0, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 64, "end_idx": 65, "front": { "facing": 0, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 65, "end_idx": 66, "front": { "facing": 0, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 66, "end_idx": 59, "front": { "facing": 0, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null }
+            {
+              "start_idx": 59,
+              "end_idx": 60,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 60,
+              "end_idx": 61,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 61,
+              "end_idx": 62,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 62,
+              "end_idx": 63,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 63,
+              "end_idx": 64,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 64,
+              "end_idx": 65,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 65,
+              "end_idx": 66,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 66,
+              "end_idx": 59,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            }
           ],
           "bottom": 0,
           "top": 2,
@@ -417,14 +1952,94 @@
         {
           "id": 7,
           "edges": [
-            { "start_idx": 67, "end_idx": 68, "front": { "facing": 0, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 68, "end_idx": 69, "front": { "facing": 0, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 69, "end_idx": 70, "front": { "facing": 0, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 70, "end_idx": 71, "front": { "facing": 0, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 71, "end_idx": 72, "front": { "facing": 0, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 72, "end_idx": 73, "front": { "facing": 0, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 73, "end_idx": 74, "front": { "facing": 0, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 74, "end_idx": 67, "front": { "facing": 0, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null }
+            {
+              "start_idx": 67,
+              "end_idx": 68,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 68,
+              "end_idx": 69,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 69,
+              "end_idx": 70,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 70,
+              "end_idx": 71,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 71,
+              "end_idx": 72,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 72,
+              "end_idx": 73,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 73,
+              "end_idx": 74,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 74,
+              "end_idx": 67,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            }
           ],
           "bottom": 0,
           "top": 4,
@@ -435,14 +2050,94 @@
         {
           "id": 8,
           "edges": [
-            { "start_idx": 75, "end_idx": 76, "front": { "facing": 0, "upper": null, "lower": null, "middle": "jade/forge_iron.png" }, "back": null },
-            { "start_idx": 76, "end_idx": 77, "front": { "facing": 0, "upper": null, "lower": null, "middle": "jade/forge_iron.png" }, "back": null },
-            { "start_idx": 77, "end_idx": 78, "front": { "facing": 0, "upper": null, "lower": null, "middle": "jade/forge_iron.png" }, "back": null },
-            { "start_idx": 78, "end_idx": 79, "front": { "facing": 0, "upper": null, "lower": null, "middle": "jade/forge_iron.png" }, "back": null },
-            { "start_idx": 79, "end_idx": 80, "front": { "facing": 0, "upper": null, "lower": null, "middle": "jade/forge_iron.png" }, "back": null },
-            { "start_idx": 80, "end_idx": 81, "front": { "facing": 0, "upper": null, "lower": null, "middle": "jade/forge_iron.png" }, "back": null },
-            { "start_idx": 81, "end_idx": 82, "front": { "facing": 0, "upper": null, "lower": null, "middle": "jade/forge_iron.png" }, "back": null },
-            { "start_idx": 82, "end_idx": 75, "front": { "facing": 0, "upper": null, "lower": null, "middle": "jade/forge_iron.png" }, "back": null }
+            {
+              "start_idx": 75,
+              "end_idx": 76,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_iron.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 76,
+              "end_idx": 77,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_iron.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 77,
+              "end_idx": 78,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_iron.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 78,
+              "end_idx": 79,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_iron.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 79,
+              "end_idx": 80,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_iron.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 80,
+              "end_idx": 81,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_iron.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 81,
+              "end_idx": 82,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_iron.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 82,
+              "end_idx": 75,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_iron.png"
+              },
+              "back": null
+            }
           ],
           "bottom": 0,
           "top": 8,
@@ -453,14 +2148,94 @@
         {
           "id": 9,
           "edges": [
-            { "start_idx": 83, "end_idx": 84, "front": { "facing": 0, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 84, "end_idx": 85, "front": { "facing": 0, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 85, "end_idx": 86, "front": { "facing": 0, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 86, "end_idx": 87, "front": { "facing": 0, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 87, "end_idx": 88, "front": { "facing": 0, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 88, "end_idx": 89, "front": { "facing": 0, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 89, "end_idx": 90, "front": { "facing": 0, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 90, "end_idx": 83, "front": { "facing": 0, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null }
+            {
+              "start_idx": 83,
+              "end_idx": 84,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 84,
+              "end_idx": 85,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 85,
+              "end_idx": 86,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 86,
+              "end_idx": 87,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 87,
+              "end_idx": 88,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 88,
+              "end_idx": 89,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 89,
+              "end_idx": 90,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 90,
+              "end_idx": 83,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            }
           ],
           "bottom": 0,
           "top": 2,
@@ -471,10 +2246,50 @@
         {
           "id": 10,
           "edges": [
-            { "start_idx": 91, "end_idx": 92, "front": { "facing": 0, "upper": null, "lower": null, "middle": "jade/forge_grate.png" }, "back": null },
-            { "start_idx": 92, "end_idx": 93, "front": { "facing": 0, "upper": null, "lower": null, "middle": "jade/forge_grate.png" }, "back": null },
-            { "start_idx": 93, "end_idx": 94, "front": { "facing": 0, "upper": null, "lower": null, "middle": "jade/forge_grate.png" }, "back": null },
-            { "start_idx": 94, "end_idx": 91, "front": { "facing": 0, "upper": null, "lower": null, "middle": "jade/forge_grate.png" }, "back": null }
+            {
+              "start_idx": 91,
+              "end_idx": 92,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 92,
+              "end_idx": 93,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 93,
+              "end_idx": 94,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 94,
+              "end_idx": 91,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            }
           ],
           "bottom": 10,
           "top": 12,
@@ -485,14 +2300,108 @@
         {
           "id": 11,
           "edges": [
-            { "start_idx": 95, "end_idx": 96, "front": { "facing": 0, "upper": null, "lower": null, "middle": "jade/forge_grate.png" }, "back": null },
-            { "start_idx": 96, "end_idx": 97, "front": { "facing": 0, "upper": null, "lower": null, "middle": "jade/forge_grate.png" }, "back": null },
-            { "start_idx": 97, "end_idx": 98, "front": { "facing": 0, "upper": null, "lower": null, "middle": "jade/forge_grate.png" }, "back": null },
-            { "start_idx": 98, "end_idx": 95, "front": { "facing": 0, "upper": null, "lower": null, "middle": "jade/forge_grate.png" }, "back": null }
+            {
+              "start_idx": 95,
+              "end_idx": 96,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 96,
+              "end_idx": 97,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 97,
+              "end_idx": 98,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 98,
+              "end_idx": 95,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            }
           ],
           "bottom": 10,
           "top": 12,
           "side_texture": "jade/forge_grate.png",
+          "top_texture": "jade/forge_plate.png",
+          "bottom_texture": "jade/rail_ribs.png"
+        },
+        {
+          "id": 12,
+          "edges": [
+            {
+              "start_idx": 269,
+              "end_idx": 270,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 270,
+              "end_idx": 271,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 271,
+              "end_idx": 272,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 272,
+              "end_idx": 269,
+              "front": {
+                "facing": 0,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            }
+          ],
+          "bottom": 0,
+          "top": 3,
+          "side_texture": "jade/rail_luggage.png",
           "top_texture": "jade/forge_plate.png",
           "bottom_texture": "jade/rail_ribs.png"
         }
@@ -505,10 +2414,60 @@
     {
       "id": 1,
       "walls": [
-        { "start_idx": 4, "end_idx": 99, "front": { "facing": 1, "upper": null, "lower": null, "middle": "jade/rail_port.png" }, "back": null },
-        { "start_idx": 99, "end_idx": 100, "front": { "facing": 1, "upper": "jade/rail_beam.png", "lower": "jade/rail_step.png", "middle": null }, "back": { "facing": 3, "upper": "jade/rail_beam.png", "lower": "jade/rail_step.png", "middle": null } },
-        { "start_idx": 100, "end_idx": 5, "front": { "facing": 1, "upper": null, "lower": null, "middle": "jade/rail_port.png" }, "back": null },
-        { "start_idx": 5, "end_idx": 4, "front": { "facing": 1, "upper": "jade/rail_beam.png", "lower": "jade/rail_step.png", "middle": null }, "back": { "facing": 0, "upper": "jade/rail_beam.png", "lower": "jade/rail_step.png", "middle": null } }
+        {
+          "start_idx": 4,
+          "end_idx": 99,
+          "front": {
+            "facing": 1,
+            "upper": null,
+            "lower": null,
+            "middle": "jade/rail_port.png"
+          },
+          "back": null
+        },
+        {
+          "start_idx": 99,
+          "end_idx": 100,
+          "front": {
+            "facing": 1,
+            "upper": "jade/rail_beam.png",
+            "lower": "jade/rail_step.png",
+            "middle": null
+          },
+          "back": {
+            "facing": 3,
+            "upper": "jade/rail_beam.png",
+            "lower": "jade/rail_step.png",
+            "middle": null
+          }
+        },
+        {
+          "start_idx": 100,
+          "end_idx": 5,
+          "front": {
+            "facing": 1,
+            "upper": null,
+            "lower": null,
+            "middle": "jade/rail_port.png"
+          },
+          "back": null
+        },
+        {
+          "start_idx": 5,
+          "end_idx": 4,
+          "front": {
+            "facing": 1,
+            "upper": "jade/rail_beam.png",
+            "lower": "jade/rail_step.png",
+            "middle": null
+          },
+          "back": {
+            "facing": 0,
+            "upper": "jade/rail_beam.png",
+            "lower": "jade/rail_step.png",
+            "middle": null
+          }
+        }
       ],
       "obstacles": [],
       "floor_height": 3,
@@ -519,10 +2478,60 @@
     {
       "id": 2,
       "walls": [
-        { "start_idx": 6, "end_idx": 101, "front": { "facing": 2, "upper": null, "lower": null, "middle": "jade/rail_port.png" }, "back": null },
-        { "start_idx": 101, "end_idx": 102, "front": { "facing": 2, "upper": "jade/rail_beam.png", "lower": "jade/rail_step.png", "middle": null }, "back": { "facing": 3, "upper": "jade/rail_beam.png", "lower": "jade/rail_step.png", "middle": null } },
-        { "start_idx": 102, "end_idx": 7, "front": { "facing": 2, "upper": null, "lower": null, "middle": "jade/rail_port.png" }, "back": null },
-        { "start_idx": 7, "end_idx": 6, "front": { "facing": 2, "upper": "jade/rail_beam.png", "lower": "jade/rail_step.png", "middle": null }, "back": { "facing": 0, "upper": "jade/rail_beam.png", "lower": "jade/rail_step.png", "middle": null } }
+        {
+          "start_idx": 6,
+          "end_idx": 101,
+          "front": {
+            "facing": 2,
+            "upper": null,
+            "lower": null,
+            "middle": "jade/rail_port.png"
+          },
+          "back": null
+        },
+        {
+          "start_idx": 101,
+          "end_idx": 102,
+          "front": {
+            "facing": 2,
+            "upper": "jade/rail_beam.png",
+            "lower": "jade/rail_step.png",
+            "middle": null
+          },
+          "back": {
+            "facing": 3,
+            "upper": "jade/rail_beam.png",
+            "lower": "jade/rail_step.png",
+            "middle": null
+          }
+        },
+        {
+          "start_idx": 102,
+          "end_idx": 7,
+          "front": {
+            "facing": 2,
+            "upper": null,
+            "lower": null,
+            "middle": "jade/rail_port.png"
+          },
+          "back": null
+        },
+        {
+          "start_idx": 7,
+          "end_idx": 6,
+          "front": {
+            "facing": 2,
+            "upper": "jade/rail_beam.png",
+            "lower": "jade/rail_step.png",
+            "middle": null
+          },
+          "back": {
+            "facing": 0,
+            "upper": "jade/rail_beam.png",
+            "lower": "jade/rail_step.png",
+            "middle": null
+          }
+        }
       ],
       "obstacles": [],
       "floor_height": 0,
@@ -533,34 +2542,284 @@
     {
       "id": 3,
       "walls": [
-        { "start_idx": 103, "end_idx": 104, "front": { "facing": 3, "upper": null, "lower": null, "middle": "jade/rail_port.png" }, "back": null },
-        { "start_idx": 104, "end_idx": 105, "front": { "facing": 3, "upper": null, "lower": null, "middle": "jade/rail_port.png" }, "back": null },
-        { "start_idx": 105, "end_idx": 106, "front": { "facing": 3, "upper": null, "lower": null, "middle": "jade/rail_port.png" }, "back": null },
-        { "start_idx": 106, "end_idx": 107, "front": { "facing": 3, "upper": "jade/rail_beam.png", "lower": "jade/rail_step.png", "middle": null }, "back": { "facing": 4, "upper": "jade/rail_beam.png", "lower": "jade/rail_step.png", "middle": null } },
-        { "start_idx": 107, "end_idx": 108, "front": { "facing": 3, "upper": null, "lower": null, "middle": "jade/rail_port.png" }, "back": null },
-        { "start_idx": 108, "end_idx": 109, "front": { "facing": 3, "upper": "jade/rail_beam.png", "lower": "jade/rail_step.png", "middle": null }, "back": { "facing": 5, "upper": "jade/rail_beam.png", "lower": "jade/rail_step.png", "middle": null } },
-        { "start_idx": 109, "end_idx": 110, "front": { "facing": 3, "upper": null, "lower": null, "middle": "jade/rail_port.png" }, "back": null },
-        { "start_idx": 110, "end_idx": 111, "front": { "facing": 3, "upper": null, "lower": null, "middle": "jade/rail_port.png" }, "back": null },
-        { "start_idx": 111, "end_idx": 112, "front": { "facing": 3, "upper": null, "lower": null, "middle": "jade/rail_port.png" }, "back": null },
-        { "start_idx": 112, "end_idx": 113, "front": { "facing": 3, "upper": null, "lower": null, "middle": "jade/rail_port.png" }, "back": null },
-        { "start_idx": 113, "end_idx": 102, "front": { "facing": 3, "upper": null, "lower": null, "middle": "jade/rail_port.png" }, "back": null },
-        { "start_idx": 102, "end_idx": 101, "front": { "facing": 3, "upper": "jade/rail_beam.png", "lower": "jade/rail_step.png", "middle": null }, "back": { "facing": 2, "upper": "jade/rail_beam.png", "lower": "jade/rail_step.png", "middle": null } },
-        { "start_idx": 101, "end_idx": 100, "front": { "facing": 3, "upper": null, "lower": null, "middle": "jade/rail_port.png" }, "back": null },
-        { "start_idx": 100, "end_idx": 99, "front": { "facing": 3, "upper": "jade/rail_beam.png", "lower": "jade/rail_step.png", "middle": null }, "back": { "facing": 1, "upper": "jade/rail_beam.png", "lower": "jade/rail_step.png", "middle": null } },
-        { "start_idx": 99, "end_idx": 103, "front": { "facing": 3, "upper": null, "lower": null, "middle": "jade/rail_port.png" }, "back": null }
+        {
+          "start_idx": 103,
+          "end_idx": 104,
+          "front": {
+            "facing": 3,
+            "upper": null,
+            "lower": null,
+            "middle": "jade/rail_port.png"
+          },
+          "back": null
+        },
+        {
+          "start_idx": 104,
+          "end_idx": 105,
+          "front": {
+            "facing": 3,
+            "upper": null,
+            "lower": null,
+            "middle": "jade/rail_port.png"
+          },
+          "back": null
+        },
+        {
+          "start_idx": 105,
+          "end_idx": 106,
+          "front": {
+            "facing": 3,
+            "upper": null,
+            "lower": null,
+            "middle": "jade/rail_port.png"
+          },
+          "back": null
+        },
+        {
+          "start_idx": 106,
+          "end_idx": 107,
+          "front": {
+            "facing": 3,
+            "upper": "jade/rail_beam.png",
+            "lower": "jade/rail_step.png",
+            "middle": null
+          },
+          "back": {
+            "facing": 4,
+            "upper": "jade/rail_beam.png",
+            "lower": "jade/rail_step.png",
+            "middle": null
+          }
+        },
+        {
+          "start_idx": 107,
+          "end_idx": 108,
+          "front": {
+            "facing": 3,
+            "upper": null,
+            "lower": null,
+            "middle": "jade/rail_port.png"
+          },
+          "back": null
+        },
+        {
+          "start_idx": 108,
+          "end_idx": 109,
+          "front": {
+            "facing": 3,
+            "upper": "jade/rail_beam.png",
+            "lower": "jade/rail_step.png",
+            "middle": null
+          },
+          "back": {
+            "facing": 5,
+            "upper": "jade/rail_beam.png",
+            "lower": "jade/rail_step.png",
+            "middle": null
+          }
+        },
+        {
+          "start_idx": 109,
+          "end_idx": 110,
+          "front": {
+            "facing": 3,
+            "upper": null,
+            "lower": null,
+            "middle": "jade/rail_port.png"
+          },
+          "back": null
+        },
+        {
+          "start_idx": 110,
+          "end_idx": 111,
+          "front": {
+            "facing": 3,
+            "upper": null,
+            "lower": null,
+            "middle": "jade/rail_port.png"
+          },
+          "back": null
+        },
+        {
+          "start_idx": 111,
+          "end_idx": 112,
+          "front": {
+            "facing": 3,
+            "upper": null,
+            "lower": null,
+            "middle": "jade/rail_port.png"
+          },
+          "back": null
+        },
+        {
+          "start_idx": 112,
+          "end_idx": 113,
+          "front": {
+            "facing": 3,
+            "upper": null,
+            "lower": null,
+            "middle": "jade/rail_port.png"
+          },
+          "back": null
+        },
+        {
+          "start_idx": 113,
+          "end_idx": 102,
+          "front": {
+            "facing": 3,
+            "upper": null,
+            "lower": null,
+            "middle": "jade/rail_port.png"
+          },
+          "back": null
+        },
+        {
+          "start_idx": 102,
+          "end_idx": 101,
+          "front": {
+            "facing": 3,
+            "upper": "jade/rail_beam.png",
+            "lower": "jade/rail_step.png",
+            "middle": null
+          },
+          "back": {
+            "facing": 2,
+            "upper": "jade/rail_beam.png",
+            "lower": "jade/rail_step.png",
+            "middle": null
+          }
+        },
+        {
+          "start_idx": 101,
+          "end_idx": 100,
+          "front": {
+            "facing": 3,
+            "upper": null,
+            "lower": null,
+            "middle": "jade/rail_port.png"
+          },
+          "back": null
+        },
+        {
+          "start_idx": 100,
+          "end_idx": 99,
+          "front": {
+            "facing": 3,
+            "upper": "jade/rail_beam.png",
+            "lower": "jade/rail_step.png",
+            "middle": null
+          },
+          "back": {
+            "facing": 1,
+            "upper": "jade/rail_beam.png",
+            "lower": "jade/rail_step.png",
+            "middle": null
+          }
+        },
+        {
+          "start_idx": 99,
+          "end_idx": 103,
+          "front": {
+            "facing": 3,
+            "upper": null,
+            "lower": null,
+            "middle": "jade/rail_port.png"
+          },
+          "back": null
+        }
       ],
       "obstacles": [
         {
-          "id": 12,
+          "id": 13,
           "edges": [
-            { "start_idx": 114, "end_idx": 115, "front": { "facing": 3, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 115, "end_idx": 116, "front": { "facing": 3, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 116, "end_idx": 117, "front": { "facing": 3, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 117, "end_idx": 118, "front": { "facing": 3, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 118, "end_idx": 119, "front": { "facing": 3, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 119, "end_idx": 120, "front": { "facing": 3, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 120, "end_idx": 121, "front": { "facing": 3, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 121, "end_idx": 114, "front": { "facing": 3, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null }
+            {
+              "start_idx": 114,
+              "end_idx": 115,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 115,
+              "end_idx": 116,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 116,
+              "end_idx": 117,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 117,
+              "end_idx": 118,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 118,
+              "end_idx": 119,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 119,
+              "end_idx": 120,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 120,
+              "end_idx": 121,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 121,
+              "end_idx": 114,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            }
           ],
           "bottom": 3,
           "top": 8,
@@ -569,37 +2828,99 @@
           "bottom_texture": "jade/rail_ribs.png"
         },
         {
-          "id": 13,
+          "id": 14,
           "edges": [
-            { "start_idx": 122, "end_idx": 123, "front": { "facing": 3, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 123, "end_idx": 124, "front": { "facing": 3, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 124, "end_idx": 125, "front": { "facing": 3, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 125, "end_idx": 126, "front": { "facing": 3, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 126, "end_idx": 127, "front": { "facing": 3, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 127, "end_idx": 128, "front": { "facing": 3, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 128, "end_idx": 129, "front": { "facing": 3, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 129, "end_idx": 122, "front": { "facing": 3, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null }
+            {
+              "start_idx": 122,
+              "end_idx": 123,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 123,
+              "end_idx": 124,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 124,
+              "end_idx": 125,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 125,
+              "end_idx": 126,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 126,
+              "end_idx": 127,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 127,
+              "end_idx": 128,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 128,
+              "end_idx": 129,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 129,
+              "end_idx": 122,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            }
           ],
           "bottom": 3,
           "top": 5,
-          "side_texture": "jade/rail_luggage.png",
-          "top_texture": "jade/forge_plate.png",
-          "bottom_texture": "jade/rail_ribs.png"
-        },
-        {
-          "id": 14,
-          "edges": [
-            { "start_idx": 130, "end_idx": 131, "front": { "facing": 3, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 131, "end_idx": 132, "front": { "facing": 3, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 132, "end_idx": 133, "front": { "facing": 3, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 133, "end_idx": 134, "front": { "facing": 3, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 134, "end_idx": 135, "front": { "facing": 3, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 135, "end_idx": 136, "front": { "facing": 3, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 136, "end_idx": 137, "front": { "facing": 3, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 137, "end_idx": 130, "front": { "facing": 3, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null }
-          ],
-          "bottom": 3,
-          "top": 7,
           "side_texture": "jade/rail_luggage.png",
           "top_texture": "jade/forge_plate.png",
           "bottom_texture": "jade/rail_ribs.png"
@@ -607,14 +2928,192 @@
         {
           "id": 15,
           "edges": [
-            { "start_idx": 138, "end_idx": 139, "front": { "facing": 3, "upper": null, "lower": null, "middle": "jade/forge_iron.png" }, "back": null },
-            { "start_idx": 139, "end_idx": 140, "front": { "facing": 3, "upper": null, "lower": null, "middle": "jade/forge_iron.png" }, "back": null },
-            { "start_idx": 140, "end_idx": 141, "front": { "facing": 3, "upper": null, "lower": null, "middle": "jade/forge_iron.png" }, "back": null },
-            { "start_idx": 141, "end_idx": 142, "front": { "facing": 3, "upper": null, "lower": null, "middle": "jade/forge_iron.png" }, "back": null },
-            { "start_idx": 142, "end_idx": 143, "front": { "facing": 3, "upper": null, "lower": null, "middle": "jade/forge_iron.png" }, "back": null },
-            { "start_idx": 143, "end_idx": 144, "front": { "facing": 3, "upper": null, "lower": null, "middle": "jade/forge_iron.png" }, "back": null },
-            { "start_idx": 144, "end_idx": 145, "front": { "facing": 3, "upper": null, "lower": null, "middle": "jade/forge_iron.png" }, "back": null },
-            { "start_idx": 145, "end_idx": 138, "front": { "facing": 3, "upper": null, "lower": null, "middle": "jade/forge_iron.png" }, "back": null }
+            {
+              "start_idx": 130,
+              "end_idx": 131,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 131,
+              "end_idx": 132,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 132,
+              "end_idx": 133,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 133,
+              "end_idx": 134,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 134,
+              "end_idx": 135,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 135,
+              "end_idx": 136,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 136,
+              "end_idx": 137,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 137,
+              "end_idx": 130,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            }
+          ],
+          "bottom": 3,
+          "top": 7,
+          "side_texture": "jade/rail_luggage.png",
+          "top_texture": "jade/forge_plate.png",
+          "bottom_texture": "jade/rail_ribs.png"
+        },
+        {
+          "id": 16,
+          "edges": [
+            {
+              "start_idx": 138,
+              "end_idx": 139,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_iron.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 139,
+              "end_idx": 140,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_iron.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 140,
+              "end_idx": 141,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_iron.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 141,
+              "end_idx": 142,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_iron.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 142,
+              "end_idx": 143,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_iron.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 143,
+              "end_idx": 144,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_iron.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 144,
+              "end_idx": 145,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_iron.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 145,
+              "end_idx": 138,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_iron.png"
+              },
+              "back": null
+            }
           ],
           "bottom": 3,
           "top": 10,
@@ -623,37 +3122,99 @@
           "bottom_texture": "jade/rail_ribs.png"
         },
         {
-          "id": 16,
+          "id": 17,
           "edges": [
-            { "start_idx": 146, "end_idx": 147, "front": { "facing": 3, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 147, "end_idx": 148, "front": { "facing": 3, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 148, "end_idx": 149, "front": { "facing": 3, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 149, "end_idx": 150, "front": { "facing": 3, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 150, "end_idx": 151, "front": { "facing": 3, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 151, "end_idx": 152, "front": { "facing": 3, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 152, "end_idx": 153, "front": { "facing": 3, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 153, "end_idx": 146, "front": { "facing": 3, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null }
+            {
+              "start_idx": 146,
+              "end_idx": 147,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 147,
+              "end_idx": 148,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 148,
+              "end_idx": 149,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 149,
+              "end_idx": 150,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 150,
+              "end_idx": 151,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 151,
+              "end_idx": 152,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 152,
+              "end_idx": 153,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 153,
+              "end_idx": 146,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            }
           ],
           "bottom": 3,
           "top": 5,
-          "side_texture": "jade/rail_luggage.png",
-          "top_texture": "jade/forge_plate.png",
-          "bottom_texture": "jade/rail_ribs.png"
-        },
-        {
-          "id": 17,
-          "edges": [
-            { "start_idx": 154, "end_idx": 155, "front": { "facing": 3, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 155, "end_idx": 156, "front": { "facing": 3, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 156, "end_idx": 157, "front": { "facing": 3, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 157, "end_idx": 158, "front": { "facing": 3, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 158, "end_idx": 159, "front": { "facing": 3, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 159, "end_idx": 160, "front": { "facing": 3, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 160, "end_idx": 161, "front": { "facing": 3, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 161, "end_idx": 154, "front": { "facing": 3, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null }
-          ],
-          "bottom": 3,
-          "top": 7,
           "side_texture": "jade/rail_luggage.png",
           "top_texture": "jade/forge_plate.png",
           "bottom_texture": "jade/rail_ribs.png"
@@ -661,50 +3222,94 @@
         {
           "id": 18,
           "edges": [
-            { "start_idx": 162, "end_idx": 163, "front": { "facing": 3, "upper": null, "lower": null, "middle": "jade/forge_iron.png" }, "back": null },
-            { "start_idx": 163, "end_idx": 164, "front": { "facing": 3, "upper": null, "lower": null, "middle": "jade/forge_iron.png" }, "back": null },
-            { "start_idx": 164, "end_idx": 165, "front": { "facing": 3, "upper": null, "lower": null, "middle": "jade/forge_iron.png" }, "back": null },
-            { "start_idx": 165, "end_idx": 166, "front": { "facing": 3, "upper": null, "lower": null, "middle": "jade/forge_iron.png" }, "back": null },
-            { "start_idx": 166, "end_idx": 167, "front": { "facing": 3, "upper": null, "lower": null, "middle": "jade/forge_iron.png" }, "back": null },
-            { "start_idx": 167, "end_idx": 168, "front": { "facing": 3, "upper": null, "lower": null, "middle": "jade/forge_iron.png" }, "back": null },
-            { "start_idx": 168, "end_idx": 169, "front": { "facing": 3, "upper": null, "lower": null, "middle": "jade/forge_iron.png" }, "back": null },
-            { "start_idx": 169, "end_idx": 162, "front": { "facing": 3, "upper": null, "lower": null, "middle": "jade/forge_iron.png" }, "back": null }
-          ],
-          "bottom": 3,
-          "top": 10,
-          "side_texture": "jade/forge_iron.png",
-          "top_texture": "jade/forge_plate.png",
-          "bottom_texture": "jade/rail_ribs.png"
-        },
-        {
-          "id": 19,
-          "edges": [
-            { "start_idx": 170, "end_idx": 171, "front": { "facing": 3, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 171, "end_idx": 172, "front": { "facing": 3, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 172, "end_idx": 173, "front": { "facing": 3, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 173, "end_idx": 174, "front": { "facing": 3, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 174, "end_idx": 175, "front": { "facing": 3, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 175, "end_idx": 176, "front": { "facing": 3, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 176, "end_idx": 177, "front": { "facing": 3, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 177, "end_idx": 170, "front": { "facing": 3, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null }
-          ],
-          "bottom": 3,
-          "top": 5,
-          "side_texture": "jade/rail_luggage.png",
-          "top_texture": "jade/forge_plate.png",
-          "bottom_texture": "jade/rail_ribs.png"
-        },
-        {
-          "id": 20,
-          "edges": [
-            { "start_idx": 178, "end_idx": 179, "front": { "facing": 3, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 179, "end_idx": 180, "front": { "facing": 3, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 180, "end_idx": 181, "front": { "facing": 3, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 181, "end_idx": 182, "front": { "facing": 3, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 182, "end_idx": 183, "front": { "facing": 3, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 183, "end_idx": 184, "front": { "facing": 3, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 184, "end_idx": 185, "front": { "facing": 3, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 185, "end_idx": 178, "front": { "facing": 3, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null }
+            {
+              "start_idx": 154,
+              "end_idx": 155,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 155,
+              "end_idx": 156,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 156,
+              "end_idx": 157,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 157,
+              "end_idx": 158,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 158,
+              "end_idx": 159,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 159,
+              "end_idx": 160,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 160,
+              "end_idx": 161,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 161,
+              "end_idx": 154,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            }
           ],
           "bottom": 3,
           "top": 7,
@@ -713,16 +3318,404 @@
           "bottom_texture": "jade/rail_ribs.png"
         },
         {
+          "id": 19,
+          "edges": [
+            {
+              "start_idx": 162,
+              "end_idx": 163,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_iron.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 163,
+              "end_idx": 164,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_iron.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 164,
+              "end_idx": 165,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_iron.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 165,
+              "end_idx": 166,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_iron.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 166,
+              "end_idx": 167,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_iron.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 167,
+              "end_idx": 168,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_iron.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 168,
+              "end_idx": 169,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_iron.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 169,
+              "end_idx": 162,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_iron.png"
+              },
+              "back": null
+            }
+          ],
+          "bottom": 3,
+          "top": 10,
+          "side_texture": "jade/forge_iron.png",
+          "top_texture": "jade/forge_plate.png",
+          "bottom_texture": "jade/rail_ribs.png"
+        },
+        {
+          "id": 20,
+          "edges": [
+            {
+              "start_idx": 170,
+              "end_idx": 171,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 171,
+              "end_idx": 172,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 172,
+              "end_idx": 173,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 173,
+              "end_idx": 174,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 174,
+              "end_idx": 175,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 175,
+              "end_idx": 176,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 176,
+              "end_idx": 177,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 177,
+              "end_idx": 170,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            }
+          ],
+          "bottom": 3,
+          "top": 5,
+          "side_texture": "jade/rail_luggage.png",
+          "top_texture": "jade/forge_plate.png",
+          "bottom_texture": "jade/rail_ribs.png"
+        },
+        {
           "id": 21,
           "edges": [
-            { "start_idx": 186, "end_idx": 187, "front": { "facing": 3, "upper": null, "lower": null, "middle": "jade/forge_grate.png" }, "back": null },
-            { "start_idx": 187, "end_idx": 188, "front": { "facing": 3, "upper": null, "lower": null, "middle": "jade/forge_grate.png" }, "back": null },
-            { "start_idx": 188, "end_idx": 189, "front": { "facing": 3, "upper": null, "lower": null, "middle": "jade/forge_grate.png" }, "back": null },
-            { "start_idx": 189, "end_idx": 186, "front": { "facing": 3, "upper": null, "lower": null, "middle": "jade/forge_grate.png" }, "back": null }
+            {
+              "start_idx": 178,
+              "end_idx": 179,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 179,
+              "end_idx": 180,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 180,
+              "end_idx": 181,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 181,
+              "end_idx": 182,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 182,
+              "end_idx": 183,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 183,
+              "end_idx": 184,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 184,
+              "end_idx": 185,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 185,
+              "end_idx": 178,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            }
+          ],
+          "bottom": 3,
+          "top": 7,
+          "side_texture": "jade/rail_luggage.png",
+          "top_texture": "jade/forge_plate.png",
+          "bottom_texture": "jade/rail_ribs.png"
+        },
+        {
+          "id": 22,
+          "edges": [
+            {
+              "start_idx": 186,
+              "end_idx": 187,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 187,
+              "end_idx": 188,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 188,
+              "end_idx": 189,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 189,
+              "end_idx": 186,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            }
           ],
           "bottom": 14,
           "top": 16,
           "side_texture": "jade/forge_grate.png",
+          "top_texture": "jade/forge_plate.png",
+          "bottom_texture": "jade/rail_ribs.png"
+        },
+        {
+          "id": 23,
+          "edges": [
+            {
+              "start_idx": 273,
+              "end_idx": 274,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 274,
+              "end_idx": 275,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 275,
+              "end_idx": 276,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 276,
+              "end_idx": 273,
+              "front": {
+                "facing": 3,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            }
+          ],
+          "bottom": 3,
+          "top": 6,
+          "side_texture": "jade/rail_luggage.png",
           "top_texture": "jade/forge_plate.png",
           "bottom_texture": "jade/rail_ribs.png"
         }
@@ -735,10 +3728,60 @@
     {
       "id": 4,
       "walls": [
-        { "start_idx": 106, "end_idx": 190, "front": { "facing": 4, "upper": null, "lower": null, "middle": "jade/rail_port.png" }, "back": null },
-        { "start_idx": 190, "end_idx": 191, "front": { "facing": 4, "upper": "jade/rail_beam.png", "lower": "jade/rail_step.png", "middle": null }, "back": { "facing": 6, "upper": "jade/rail_beam.png", "lower": "jade/rail_step.png", "middle": null } },
-        { "start_idx": 191, "end_idx": 107, "front": { "facing": 4, "upper": null, "lower": null, "middle": "jade/rail_port.png" }, "back": null },
-        { "start_idx": 107, "end_idx": 106, "front": { "facing": 4, "upper": "jade/rail_beam.png", "lower": "jade/rail_step.png", "middle": null }, "back": { "facing": 3, "upper": "jade/rail_beam.png", "lower": "jade/rail_step.png", "middle": null } }
+        {
+          "start_idx": 106,
+          "end_idx": 190,
+          "front": {
+            "facing": 4,
+            "upper": null,
+            "lower": null,
+            "middle": "jade/rail_port.png"
+          },
+          "back": null
+        },
+        {
+          "start_idx": 190,
+          "end_idx": 191,
+          "front": {
+            "facing": 4,
+            "upper": "jade/rail_beam.png",
+            "lower": "jade/rail_step.png",
+            "middle": null
+          },
+          "back": {
+            "facing": 6,
+            "upper": "jade/rail_beam.png",
+            "lower": "jade/rail_step.png",
+            "middle": null
+          }
+        },
+        {
+          "start_idx": 191,
+          "end_idx": 107,
+          "front": {
+            "facing": 4,
+            "upper": null,
+            "lower": null,
+            "middle": "jade/rail_port.png"
+          },
+          "back": null
+        },
+        {
+          "start_idx": 107,
+          "end_idx": 106,
+          "front": {
+            "facing": 4,
+            "upper": "jade/rail_beam.png",
+            "lower": "jade/rail_step.png",
+            "middle": null
+          },
+          "back": {
+            "facing": 3,
+            "upper": "jade/rail_beam.png",
+            "lower": "jade/rail_step.png",
+            "middle": null
+          }
+        }
       ],
       "obstacles": [],
       "floor_height": 3,
@@ -749,10 +3792,60 @@
     {
       "id": 5,
       "walls": [
-        { "start_idx": 108, "end_idx": 192, "front": { "facing": 5, "upper": null, "lower": null, "middle": "jade/rail_port.png" }, "back": null },
-        { "start_idx": 192, "end_idx": 193, "front": { "facing": 5, "upper": "jade/rail_beam.png", "lower": "jade/rail_step.png", "middle": null }, "back": { "facing": 6, "upper": "jade/rail_beam.png", "lower": "jade/rail_step.png", "middle": null } },
-        { "start_idx": 193, "end_idx": 109, "front": { "facing": 5, "upper": null, "lower": null, "middle": "jade/rail_port.png" }, "back": null },
-        { "start_idx": 109, "end_idx": 108, "front": { "facing": 5, "upper": "jade/rail_beam.png", "lower": "jade/rail_step.png", "middle": null }, "back": { "facing": 3, "upper": "jade/rail_beam.png", "lower": "jade/rail_step.png", "middle": null } }
+        {
+          "start_idx": 108,
+          "end_idx": 192,
+          "front": {
+            "facing": 5,
+            "upper": null,
+            "lower": null,
+            "middle": "jade/rail_port.png"
+          },
+          "back": null
+        },
+        {
+          "start_idx": 192,
+          "end_idx": 193,
+          "front": {
+            "facing": 5,
+            "upper": "jade/rail_beam.png",
+            "lower": "jade/rail_step.png",
+            "middle": null
+          },
+          "back": {
+            "facing": 6,
+            "upper": "jade/rail_beam.png",
+            "lower": "jade/rail_step.png",
+            "middle": null
+          }
+        },
+        {
+          "start_idx": 193,
+          "end_idx": 109,
+          "front": {
+            "facing": 5,
+            "upper": null,
+            "lower": null,
+            "middle": "jade/rail_port.png"
+          },
+          "back": null
+        },
+        {
+          "start_idx": 109,
+          "end_idx": 108,
+          "front": {
+            "facing": 5,
+            "upper": "jade/rail_beam.png",
+            "lower": "jade/rail_step.png",
+            "middle": null
+          },
+          "back": {
+            "facing": 3,
+            "upper": "jade/rail_beam.png",
+            "lower": "jade/rail_step.png",
+            "middle": null
+          }
+        }
       ],
       "obstacles": [],
       "floor_height": 0,
@@ -763,30 +3856,230 @@
     {
       "id": 6,
       "walls": [
-        { "start_idx": 194, "end_idx": 195, "front": { "facing": 6, "upper": null, "lower": null, "middle": "jade/rail_port.png" }, "back": null },
-        { "start_idx": 195, "end_idx": 196, "front": { "facing": 6, "upper": null, "lower": null, "middle": "jade/rail_port.png" }, "back": null },
-        { "start_idx": 196, "end_idx": 197, "front": { "facing": 6, "upper": null, "lower": null, "middle": "jade/rail_port.png" }, "back": null },
-        { "start_idx": 197, "end_idx": 198, "front": { "facing": 6, "upper": null, "lower": null, "middle": "jade/rail_port.png" }, "back": null },
-        { "start_idx": 198, "end_idx": 199, "front": { "facing": 6, "upper": null, "lower": null, "middle": "jade/rail_port.png" }, "back": null },
-        { "start_idx": 199, "end_idx": 200, "front": { "facing": 6, "upper": null, "lower": null, "middle": "jade/rail_port.png" }, "back": null },
-        { "start_idx": 200, "end_idx": 193, "front": { "facing": 6, "upper": null, "lower": null, "middle": "jade/rail_port.png" }, "back": null },
-        { "start_idx": 193, "end_idx": 192, "front": { "facing": 6, "upper": "jade/rail_beam.png", "lower": "jade/rail_step.png", "middle": null }, "back": { "facing": 5, "upper": "jade/rail_beam.png", "lower": "jade/rail_step.png", "middle": null } },
-        { "start_idx": 192, "end_idx": 191, "front": { "facing": 6, "upper": null, "lower": null, "middle": "jade/rail_port.png" }, "back": null },
-        { "start_idx": 191, "end_idx": 190, "front": { "facing": 6, "upper": "jade/rail_beam.png", "lower": "jade/rail_step.png", "middle": null }, "back": { "facing": 4, "upper": "jade/rail_beam.png", "lower": "jade/rail_step.png", "middle": null } },
-        { "start_idx": 190, "end_idx": 194, "front": { "facing": 6, "upper": null, "lower": null, "middle": "jade/rail_port.png" }, "back": null }
+        {
+          "start_idx": 194,
+          "end_idx": 195,
+          "front": {
+            "facing": 6,
+            "upper": null,
+            "lower": null,
+            "middle": "jade/rail_port.png"
+          },
+          "back": null
+        },
+        {
+          "start_idx": 195,
+          "end_idx": 196,
+          "front": {
+            "facing": 6,
+            "upper": null,
+            "lower": null,
+            "middle": "jade/rail_port.png"
+          },
+          "back": null
+        },
+        {
+          "start_idx": 196,
+          "end_idx": 197,
+          "front": {
+            "facing": 6,
+            "upper": null,
+            "lower": null,
+            "middle": "jade/rail_port.png"
+          },
+          "back": null
+        },
+        {
+          "start_idx": 197,
+          "end_idx": 198,
+          "front": {
+            "facing": 6,
+            "upper": null,
+            "lower": null,
+            "middle": "jade/rail_port.png"
+          },
+          "back": null
+        },
+        {
+          "start_idx": 198,
+          "end_idx": 199,
+          "front": {
+            "facing": 6,
+            "upper": null,
+            "lower": null,
+            "middle": "jade/rail_port.png"
+          },
+          "back": null
+        },
+        {
+          "start_idx": 199,
+          "end_idx": 200,
+          "front": {
+            "facing": 6,
+            "upper": null,
+            "lower": null,
+            "middle": "jade/rail_port.png"
+          },
+          "back": null
+        },
+        {
+          "start_idx": 200,
+          "end_idx": 193,
+          "front": {
+            "facing": 6,
+            "upper": null,
+            "lower": null,
+            "middle": "jade/rail_port.png"
+          },
+          "back": null
+        },
+        {
+          "start_idx": 193,
+          "end_idx": 192,
+          "front": {
+            "facing": 6,
+            "upper": "jade/rail_beam.png",
+            "lower": "jade/rail_step.png",
+            "middle": null
+          },
+          "back": {
+            "facing": 5,
+            "upper": "jade/rail_beam.png",
+            "lower": "jade/rail_step.png",
+            "middle": null
+          }
+        },
+        {
+          "start_idx": 192,
+          "end_idx": 191,
+          "front": {
+            "facing": 6,
+            "upper": null,
+            "lower": null,
+            "middle": "jade/rail_port.png"
+          },
+          "back": null
+        },
+        {
+          "start_idx": 191,
+          "end_idx": 190,
+          "front": {
+            "facing": 6,
+            "upper": "jade/rail_beam.png",
+            "lower": "jade/rail_step.png",
+            "middle": null
+          },
+          "back": {
+            "facing": 4,
+            "upper": "jade/rail_beam.png",
+            "lower": "jade/rail_step.png",
+            "middle": null
+          }
+        },
+        {
+          "start_idx": 190,
+          "end_idx": 194,
+          "front": {
+            "facing": 6,
+            "upper": null,
+            "lower": null,
+            "middle": "jade/rail_port.png"
+          },
+          "back": null
+        }
       ],
       "obstacles": [
         {
-          "id": 22,
+          "id": 24,
           "edges": [
-            { "start_idx": 201, "end_idx": 202, "front": { "facing": 6, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 202, "end_idx": 203, "front": { "facing": 6, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 203, "end_idx": 204, "front": { "facing": 6, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 204, "end_idx": 205, "front": { "facing": 6, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 205, "end_idx": 206, "front": { "facing": 6, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 206, "end_idx": 207, "front": { "facing": 6, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 207, "end_idx": 208, "front": { "facing": 6, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 208, "end_idx": 201, "front": { "facing": 6, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null }
+            {
+              "start_idx": 201,
+              "end_idx": 202,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 202,
+              "end_idx": 203,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 203,
+              "end_idx": 204,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 204,
+              "end_idx": 205,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 205,
+              "end_idx": 206,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 206,
+              "end_idx": 207,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 207,
+              "end_idx": 208,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 208,
+              "end_idx": 201,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            }
           ],
           "bottom": 0,
           "top": 2,
@@ -795,16 +4088,96 @@
           "bottom_texture": "jade/rail_ribs.png"
         },
         {
-          "id": 23,
+          "id": 25,
           "edges": [
-            { "start_idx": 209, "end_idx": 210, "front": { "facing": 6, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 210, "end_idx": 211, "front": { "facing": 6, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 211, "end_idx": 212, "front": { "facing": 6, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 212, "end_idx": 213, "front": { "facing": 6, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 213, "end_idx": 214, "front": { "facing": 6, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 214, "end_idx": 215, "front": { "facing": 6, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 215, "end_idx": 216, "front": { "facing": 6, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 216, "end_idx": 209, "front": { "facing": 6, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null }
+            {
+              "start_idx": 209,
+              "end_idx": 210,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 210,
+              "end_idx": 211,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 211,
+              "end_idx": 212,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 212,
+              "end_idx": 213,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 213,
+              "end_idx": 214,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 214,
+              "end_idx": 215,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 215,
+              "end_idx": 216,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 216,
+              "end_idx": 209,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            }
           ],
           "bottom": 0,
           "top": 4,
@@ -813,16 +4186,96 @@
           "bottom_texture": "jade/rail_ribs.png"
         },
         {
-          "id": 24,
+          "id": 26,
           "edges": [
-            { "start_idx": 217, "end_idx": 218, "front": { "facing": 6, "upper": null, "lower": null, "middle": "jade/forge_iron.png" }, "back": null },
-            { "start_idx": 218, "end_idx": 219, "front": { "facing": 6, "upper": null, "lower": null, "middle": "jade/forge_iron.png" }, "back": null },
-            { "start_idx": 219, "end_idx": 220, "front": { "facing": 6, "upper": null, "lower": null, "middle": "jade/forge_iron.png" }, "back": null },
-            { "start_idx": 220, "end_idx": 221, "front": { "facing": 6, "upper": null, "lower": null, "middle": "jade/forge_iron.png" }, "back": null },
-            { "start_idx": 221, "end_idx": 222, "front": { "facing": 6, "upper": null, "lower": null, "middle": "jade/forge_iron.png" }, "back": null },
-            { "start_idx": 222, "end_idx": 223, "front": { "facing": 6, "upper": null, "lower": null, "middle": "jade/forge_iron.png" }, "back": null },
-            { "start_idx": 223, "end_idx": 224, "front": { "facing": 6, "upper": null, "lower": null, "middle": "jade/forge_iron.png" }, "back": null },
-            { "start_idx": 224, "end_idx": 217, "front": { "facing": 6, "upper": null, "lower": null, "middle": "jade/forge_iron.png" }, "back": null }
+            {
+              "start_idx": 217,
+              "end_idx": 218,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_iron.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 218,
+              "end_idx": 219,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_iron.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 219,
+              "end_idx": 220,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_iron.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 220,
+              "end_idx": 221,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_iron.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 221,
+              "end_idx": 222,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_iron.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 222,
+              "end_idx": 223,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_iron.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 223,
+              "end_idx": 224,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_iron.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 224,
+              "end_idx": 217,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_iron.png"
+              },
+              "back": null
+            }
           ],
           "bottom": 0,
           "top": 6,
@@ -831,16 +4284,96 @@
           "bottom_texture": "jade/rail_ribs.png"
         },
         {
-          "id": 25,
+          "id": 27,
           "edges": [
-            { "start_idx": 225, "end_idx": 226, "front": { "facing": 6, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 226, "end_idx": 227, "front": { "facing": 6, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 227, "end_idx": 228, "front": { "facing": 6, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 228, "end_idx": 229, "front": { "facing": 6, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 229, "end_idx": 230, "front": { "facing": 6, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 230, "end_idx": 231, "front": { "facing": 6, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 231, "end_idx": 232, "front": { "facing": 6, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 232, "end_idx": 225, "front": { "facing": 6, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null }
+            {
+              "start_idx": 225,
+              "end_idx": 226,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 226,
+              "end_idx": 227,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 227,
+              "end_idx": 228,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 228,
+              "end_idx": 229,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 229,
+              "end_idx": 230,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 230,
+              "end_idx": 231,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 231,
+              "end_idx": 232,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 232,
+              "end_idx": 225,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            }
           ],
           "bottom": 0,
           "top": 2,
@@ -849,16 +4382,96 @@
           "bottom_texture": "jade/rail_ribs.png"
         },
         {
-          "id": 26,
+          "id": 28,
           "edges": [
-            { "start_idx": 233, "end_idx": 234, "front": { "facing": 6, "upper": null, "lower": null, "middle": "jade/forge_iron.png" }, "back": null },
-            { "start_idx": 234, "end_idx": 235, "front": { "facing": 6, "upper": null, "lower": null, "middle": "jade/forge_iron.png" }, "back": null },
-            { "start_idx": 235, "end_idx": 236, "front": { "facing": 6, "upper": null, "lower": null, "middle": "jade/forge_iron.png" }, "back": null },
-            { "start_idx": 236, "end_idx": 237, "front": { "facing": 6, "upper": null, "lower": null, "middle": "jade/forge_iron.png" }, "back": null },
-            { "start_idx": 237, "end_idx": 238, "front": { "facing": 6, "upper": null, "lower": null, "middle": "jade/forge_iron.png" }, "back": null },
-            { "start_idx": 238, "end_idx": 239, "front": { "facing": 6, "upper": null, "lower": null, "middle": "jade/forge_iron.png" }, "back": null },
-            { "start_idx": 239, "end_idx": 240, "front": { "facing": 6, "upper": null, "lower": null, "middle": "jade/forge_iron.png" }, "back": null },
-            { "start_idx": 240, "end_idx": 233, "front": { "facing": 6, "upper": null, "lower": null, "middle": "jade/forge_iron.png" }, "back": null }
+            {
+              "start_idx": 233,
+              "end_idx": 234,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_iron.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 234,
+              "end_idx": 235,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_iron.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 235,
+              "end_idx": 236,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_iron.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 236,
+              "end_idx": 237,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_iron.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 237,
+              "end_idx": 238,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_iron.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 238,
+              "end_idx": 239,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_iron.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 239,
+              "end_idx": 240,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_iron.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 240,
+              "end_idx": 233,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_iron.png"
+              },
+              "back": null
+            }
           ],
           "bottom": 0,
           "top": 7,
@@ -867,16 +4480,96 @@
           "bottom_texture": "jade/rail_ribs.png"
         },
         {
-          "id": 27,
+          "id": 29,
           "edges": [
-            { "start_idx": 241, "end_idx": 242, "front": { "facing": 6, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 242, "end_idx": 243, "front": { "facing": 6, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 243, "end_idx": 244, "front": { "facing": 6, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 244, "end_idx": 245, "front": { "facing": 6, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 245, "end_idx": 246, "front": { "facing": 6, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 246, "end_idx": 247, "front": { "facing": 6, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 247, "end_idx": 248, "front": { "facing": 6, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 248, "end_idx": 241, "front": { "facing": 6, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null }
+            {
+              "start_idx": 241,
+              "end_idx": 242,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 242,
+              "end_idx": 243,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 243,
+              "end_idx": 244,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 244,
+              "end_idx": 245,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 245,
+              "end_idx": 246,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 246,
+              "end_idx": 247,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 247,
+              "end_idx": 248,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 248,
+              "end_idx": 241,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            }
           ],
           "bottom": 0,
           "top": 4,
@@ -885,16 +4578,96 @@
           "bottom_texture": "jade/rail_ribs.png"
         },
         {
-          "id": 28,
+          "id": 30,
           "edges": [
-            { "start_idx": 249, "end_idx": 250, "front": { "facing": 6, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 250, "end_idx": 251, "front": { "facing": 6, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 251, "end_idx": 252, "front": { "facing": 6, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 252, "end_idx": 253, "front": { "facing": 6, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 253, "end_idx": 254, "front": { "facing": 6, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 254, "end_idx": 255, "front": { "facing": 6, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 255, "end_idx": 256, "front": { "facing": 6, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 256, "end_idx": 249, "front": { "facing": 6, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null }
+            {
+              "start_idx": 249,
+              "end_idx": 250,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 250,
+              "end_idx": 251,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 251,
+              "end_idx": 252,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 252,
+              "end_idx": 253,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 253,
+              "end_idx": 254,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 254,
+              "end_idx": 255,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 255,
+              "end_idx": 256,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 256,
+              "end_idx": 249,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            }
           ],
           "bottom": 0,
           "top": 2,
@@ -903,16 +4676,96 @@
           "bottom_texture": "jade/rail_ribs.png"
         },
         {
-          "id": 29,
+          "id": 31,
           "edges": [
-            { "start_idx": 257, "end_idx": 258, "front": { "facing": 6, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 258, "end_idx": 259, "front": { "facing": 6, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 259, "end_idx": 260, "front": { "facing": 6, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 260, "end_idx": 261, "front": { "facing": 6, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 261, "end_idx": 262, "front": { "facing": 6, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 262, "end_idx": 263, "front": { "facing": 6, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 263, "end_idx": 264, "front": { "facing": 6, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null },
-            { "start_idx": 264, "end_idx": 257, "front": { "facing": 6, "upper": null, "lower": null, "middle": "jade/rail_luggage.png" }, "back": null }
+            {
+              "start_idx": 257,
+              "end_idx": 258,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 258,
+              "end_idx": 259,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 259,
+              "end_idx": 260,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 260,
+              "end_idx": 261,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 261,
+              "end_idx": 262,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 262,
+              "end_idx": 263,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 263,
+              "end_idx": 264,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 264,
+              "end_idx": 257,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            }
           ],
           "bottom": 0,
           "top": 5,
@@ -921,16 +4774,110 @@
           "bottom_texture": "jade/rail_ribs.png"
         },
         {
-          "id": 30,
+          "id": 32,
           "edges": [
-            { "start_idx": 265, "end_idx": 266, "front": { "facing": 6, "upper": null, "lower": null, "middle": "jade/forge_grate.png" }, "back": null },
-            { "start_idx": 266, "end_idx": 267, "front": { "facing": 6, "upper": null, "lower": null, "middle": "jade/forge_grate.png" }, "back": null },
-            { "start_idx": 267, "end_idx": 268, "front": { "facing": 6, "upper": null, "lower": null, "middle": "jade/forge_grate.png" }, "back": null },
-            { "start_idx": 268, "end_idx": 265, "front": { "facing": 6, "upper": null, "lower": null, "middle": "jade/forge_grate.png" }, "back": null }
+            {
+              "start_idx": 265,
+              "end_idx": 266,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 266,
+              "end_idx": 267,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 267,
+              "end_idx": 268,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 268,
+              "end_idx": 265,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/forge_grate.png"
+              },
+              "back": null
+            }
           ],
           "bottom": 9,
           "top": 11,
           "side_texture": "jade/forge_grate.png",
+          "top_texture": "jade/forge_plate.png",
+          "bottom_texture": "jade/rail_ribs.png"
+        },
+        {
+          "id": 33,
+          "edges": [
+            {
+              "start_idx": 277,
+              "end_idx": 278,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 278,
+              "end_idx": 279,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 279,
+              "end_idx": 280,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            },
+            {
+              "start_idx": 280,
+              "end_idx": 277,
+              "front": {
+                "facing": 6,
+                "upper": null,
+                "lower": null,
+                "middle": "jade/rail_luggage.png"
+              },
+              "back": null
+            }
+          ],
+          "bottom": 0,
+          "top": 3,
+          "side_texture": "jade/rail_luggage.png",
           "top_texture": "jade/forge_plate.png",
           "bottom_texture": "jade/rail_ribs.png"
         }

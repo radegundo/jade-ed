@@ -51,6 +51,7 @@ struct Document {
     origin: Option<Revision>,
     selected: Mark,
     drag: Option<(Mark, Vec2)>,
+    navigation: plan::Navigation,
     snap: bool,
     clock: f32,
     placing_vent: bool,
@@ -67,6 +68,7 @@ impl Document {
             origin,
             selected: Mark::Spawn,
             drag: None,
+            navigation: Default::default(),
             snap: true,
             clock: 0.,
             placing_vent: false,
@@ -378,6 +380,11 @@ impl Desk {
                     }
                     if ui
                         .add_enabled(self.preview.is_none(), egui::Button::new("Playtest"))
+                        .on_hover_text(if d.stock >= HIGH_LINE_START {
+                            "Play the three actors on this sheet. For eight crews per station, press F7 at the Jade Preview title."
+                        } else {
+                            "Check this draft and play it as a standalone encounter."
+                        })
                         .clicked()
                     {
                         let name = d
@@ -424,7 +431,7 @@ impl Desk {
                             });
                         });
                     ui.separator();
-                    plan::show(ui, d);
+                    ui.vertical(|ui| plan::show(ui, d));
                 });
                 d.history.observe(&d.pair.sheet, dragging);
             });
@@ -676,7 +683,11 @@ fn properties(ui: &mut egui::Ui, d: &mut Document) {
             });
         }
         Mark::Exit => {
-            ui.small("Reach this area after clearing the actors.");
+            if let Some(warning) = model::exit_warning(&d.pair.geometry, s) {
+                ui.colored_label(plan::ALERT, warning);
+            } else {
+                ui.small("Clear the actors, then enter the blue ring.");
+            }
         }
         Mark::Spawn => {
             if !model::clear_point(&d.pair.geometry, s.spawn) {

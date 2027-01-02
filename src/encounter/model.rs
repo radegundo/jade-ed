@@ -232,6 +232,25 @@ pub(super) fn ground(map: &SaveMap, p: Vec2) -> Option<f32> {
     sector(map, p).map(|r| r.floor_height)
 }
 pub(super) fn clear_point(map: &SaveMap, p: Vec2) -> bool {
+    clearance(map, p, 0.68)
+}
+
+// Keep the plan's local placement hints aligned with episode::Sheet::validate.
+// Check still asks the game to test portal connectivity and all other rules.
+pub(super) fn exit_warning(map: &SaveMap, sheet: &Sheet) -> Option<&'static str> {
+    let exit = sheet.exit?;
+    if !clearance(map, exit, 1.) {
+        Some("Leave more than one unit clear around the exit.")
+    } else if exit.distance(sheet.spawn) < 6. {
+        Some("Move the exit at least six units from spawn.")
+    } else if sheet.gates.last().is_some_and(|g| exit.x < g.x + 3.) {
+        Some("Move the exit at least three units beyond the last gate on X.")
+    } else {
+        None
+    }
+}
+
+fn clearance(map: &SaveMap, p: Vec2, radius: f32) -> bool {
     let Some(s) = sector(map, p) else {
         return false;
     };
@@ -240,7 +259,7 @@ pub(super) fn clear_point(map: &SaveMap, p: Vec2) -> bool {
         let a = map.vertices[w.start_idx];
         let edge = map.vertices[w.end_idx] - a;
         let t = (edge.dot(p - a) / edge.length_squared().max(1e-8)).clamp(0., 1.);
-        p.distance(a + t * edge) > 0.68
+        p.distance(a + t * edge) > radius
     };
     s.floor_height < eye
         && eye < s.ceiling_height

@@ -14,8 +14,13 @@ const FLOOR: C = C::from_rgb(52, 69, 69);
 const WALL: C = C::from_rgb(155, 164, 151);
 const DIM: C = C::from_rgb(137, 154, 149);
 const EXIT: C = C::from_rgb(159, 190, 244);
+// Matches episode::BOARD_RADIUS. The square marks the exact editable point.
+const EXIT_RADIUS: f32 = 3.8;
+
+#[derive(Clone, Copy)]
 struct View {
     center: Vec2,
+    half_size: Vec2,
     screen: Pos2,
     k: f32,
 }
@@ -36,6 +41,7 @@ impl View {
             ((rect.width() - 110.).max(40.) / size.x).min((rect.height() - 105.).max(40.) / size.y);
         Self {
             center: (min + max) * 0.5,
+            half_size: size * 0.5,
             screen: rect.center(),
             k,
         }
@@ -49,6 +55,98 @@ impl View {
         self.center + Vec2::new(d.x, -d.y)
     }
 }
+
+// Keep camera state out of the sheet and its undo history. World coordinates
+// survive a resize, and opening another document starts at a fresh fit.
+pub(super) struct Navigation {
+    center: Option<Vec2>,
+    zoom: f32,
+}
+
+impl Default for Navigation {
+    fn default() -> Self {
+        Self {
+            center: None,
+            zoom: 1.,
+        }
+    }
+}
+
+impl Navigation {
+    const LIMIT: f32 = 32.;
+
+    fn view(&self, fit: View) -> View {
+        let center = self.center.unwrap_or(fit.center);
+        View {
+            center: center.clamp(fit.center - fit.half_size, fit.center + fit.half_size),
+            k: fit.k * self.zoom,
+            ..fit
+        }
+    }
+
+    fn focus(&mut self, at: Vec2) {
+        self.center = Some(at);
+        self.zoom = self.zoom.max(8.);
+    }
+
+    fn scale(&mut self, factor: f32) {
+        self.zoom = (self.zoom * factor).clamp(1., Self::LIMIT);
+        if self.zoom == 1. {
+            self.center = None;
+        }
+    }
+
+    fn zoom_at(&mut self, fit: View, cursor: Pos2, factor: f32) {
+        let anchor = self.view(fit).world(cursor);
+        self.scale(factor);
+        if self.zoom > 1. {
+            let view = self.view(fit);
+            self.center = Some(view.center + (anchor - view.world(cursor)));
+        }
+    }
+
+    fn pan(&mut self, fit: View, delta: egui::Vec2) {
+        if self.zoom > 1. {
+            let view = self.view(fit);
+            self.center = Some(view.world(view.screen - delta));
+        }
+    }
+
+    fn controls(&mut self, ui: &mut egui::Ui, selected: Option<Vec2>) {
+        ui.horizontal_wrapped(|ui| {
+            if ui
+                .button("Fit")
+                .on_hover_text("Show the whole station")
+                .clicked()
+            {
+                *self = Self::default();
+            }
+            if ui
+                .button("Focus")
+                .on_hover_text("Zoom to the selected marker")
+                .clicked()
+                && let Some(at) = selected
+            {
+                self.focus(at);
+            }
+            if ui
+                .add_enabled(self.zoom > 1., egui::Button::new("−"))
+                .clicked()
+            {
+                self.scale(0.5);
+            }
+            if ui
+                .add_enabled(self.zoom < Self::LIMIT, egui::Button::new("+"))
+                .clicked()
+            {
+                self.scale(2.);
+            }
+            ui.monospace(format!("{:.1}×", self.zoom));
+            ui.small("Wheel to zoom  ·  Right-drag to pan");
+        });
+    }
+}
+
 fn line(p: &Painter, a: Pos2, b: Pos2, col: C, w: f32) {
     p.line_segment([a, b], Stroke::new(w, col));
 }
@@ -113,6 +211,18 @@ fn snapped(at: Vec2, snap: bool) -> Vec2 {
     if snap { (at * 2.).round() * 0.5 } else { at }
 }
 
+// Keep the plan legible where a full ID and the timing row would cover
+// another marker. The short numbers match the inspector's actor slots.
+fn crowded(sheet: &Sheet, view: &View, mark: Mark) -> bool {
+    let Some(at) = sheet.position(mark) else {
+        return false;
+    };
+    sheet.marks().filter(|&m| m != mark).any(|other| {
+        let delta = (sheet.position(other).unwrap() - at).abs() * view.k;
+        delta.x < 94. && delta.y < 34.
+    })
+}
+
 fn vent_rect(v: &View, vent: Vent) -> Rect {
     let half = vent.half_size();
     Rect::from_two_pos(v.plot(vent.at - half), v.plot(vent.at + half))
@@ -120,6 +230,9 @@ fn vent_rect(v: &View, vent: Vent) -> Rect {
 
 fn draw_vent(p: &Painter, v: &View, vent: Vent, phase: Phase, selected: bool, placing: bool) {
     let rect = vent_rect(v, vent);
+    if !p.clip_rect().intersects(rect.expand(3.)) {
+        return;
+    }
     let col = phase.color();
     let fill = if phase == Phase::Blast { 0.78 } else { 0.37 };
     p.rect_filled(rect, 0., col.gamma_multiply(fill));
@@ -171,6 +284,7 @@ fn draw_vent(p: &Painter, v: &View, vent: Vent, phase: Phase, selected: bool, pl
 }
 
 pub(super) fn show(ui: &mut egui::Ui, d: &mut Document) {
+    d.navigation.controls(ui, d.pair.sheet.position(d.selected));
     let (response, p) = ui.allocate_painter(
         ui.available_size().max(egui::vec2(150., 180.)),
         egui::Sense::click_and_drag(),
@@ -178,7 +292,21 @@ pub(super) fn show(ui: &mut egui::Ui, d: &mut Document) {
     let rect = response.rect;
     p.rect_filled(rect, 4., C::from_rgb(23, 32, 34));
     let map = &d.pair.geometry;
-    let v = View::fit(&map.vertices, rect);
+    let fit = View::fit(&map.vertices, rect);
+    if d.drag.is_none() {
+        if response.dragged_by(egui::PointerButton::Secondary) {
+            d.navigation.pan(fit, response.drag_delta());
+            response.clone().on_hover_cursor(egui::CursorIcon::Grabbing);
+        } else if let Some(cursor) = response.hover_pos()
+            && !ui.input(|i| i.pointer.any_down())
+        {
+            let wheel = ui.input(|i| i.smooth_scroll_delta().y);
+            if wheel != 0. {
+                d.navigation.zoom_at(fit, cursor, (wheel / 110.).exp());
+            }
+        }
+    }
+    let v = d.navigation.view(fit);
     let s = &mut d.pair.sheet;
     if d.placing_vent {
         if let Some(pos) = response.hover_pos() {
@@ -192,7 +320,7 @@ pub(super) fn show(ui: &mut egui::Ui, d: &mut Document) {
                 d.placing_vent = false;
             }
         }
-    } else if response.drag_started() {
+    } else if response.drag_started_by(egui::PointerButton::Primary) {
         if let Some(pos) = ui.input(|i| i.pointer.press_origin())
             && let Some(m) = pick(s, &v, pos)
         {
@@ -206,7 +334,8 @@ pub(super) fn show(ui: &mut egui::Ui, d: &mut Document) {
     {
         d.selected = m;
     }
-    if (response.dragged() || response.drag_stopped())
+    if (response.dragged_by(egui::PointerButton::Primary)
+        || response.drag_stopped_by(egui::PointerButton::Primary))
         && let Some((m, offset)) = d.drag
         && let Some(pos) = response
             .interact_pointer_pos()
@@ -274,7 +403,11 @@ pub(super) fn show(ui: &mut egui::Ui, d: &mut Document) {
         if let Some(g) = a.wake.and_then(|k| s.gates.get(k)) {
             dashed(&p, v.plot(g.center()), at, GATE);
         }
+        let compact = crowded(s, &v, Mark::Actor(i));
         if let Some(ids) = s.lineup {
+            if compact {
+                continue;
+            }
             let asleep = a.wake.is_some_and(|j| j >= d.woken);
             label(
                 &p,
@@ -312,12 +445,14 @@ pub(super) fn show(ui: &mut egui::Ui, d: &mut Document) {
             if phase == "FIRE" {
                 line(&p, at, spawn, GATE, 2.5);
             }
-            label(
-                &p,
-                at + egui::vec2(10., 17.),
-                phase,
-                if phase == "FIRE" { GATE } else { DIM },
-            );
+            if !compact {
+                label(
+                    &p,
+                    at + egui::vec2(10., 17.),
+                    phase,
+                    if phase == "FIRE" { GATE } else { DIM },
+                );
+            }
         }
     }
     for (i, g) in s.gates.iter().enumerate() {
@@ -345,6 +480,7 @@ pub(super) fn show(ui: &mut egui::Ui, d: &mut Document) {
     }
     for m in s.marks() {
         let pt = v.plot(s.position(m).unwrap());
+        let compact = crowded(s, &v, m);
         let (col, txt) = match m {
             Mark::Spawn => (SPAWN, "SPAWN"),
             Mark::Actor(i) => (ALERT, s.actors[i].id.as_str()),
@@ -369,15 +505,29 @@ pub(super) fn show(ui: &mut egui::Ui, d: &mut Document) {
                 ));
             }
             Mark::Exit => {
+                p.circle_stroke(pt, EXIT_RADIUS * v.k, Stroke::new(1.3, col));
                 p.rect_filled(Rect::from_center_size(pt, egui::vec2(10., 10.)), 0., col);
+            }
+            Mark::Actor(i) if compact => {
+                p.circle_filled(pt, 7., col);
+                p.text(
+                    pt,
+                    Align2::CENTER_CENTER,
+                    (i + 1).to_string(),
+                    FontId::monospace(11.5),
+                    C::BLACK,
+                );
             }
             Mark::Actor(_) => {
                 p.circle_filled(pt, 5., col);
             }
         }
-        if !txt.is_empty() {
+        if !compact && !txt.is_empty() {
             label(&p, pt + egui::vec2(11., -2.), txt, col);
         }
+    }
+    if d.navigation.zoom > 1. {
+        return;
     }
     label(
         &p,
@@ -405,6 +555,8 @@ pub(super) fn show(ui: &mut egui::Ui, d: &mut Document) {
         rect.left_bottom() + egui::vec2(14., -18.),
         if d.placing_vent {
             "Click to place the vent"
+        } else if d.stock >= super::HIGH_LINE_START {
+            "Playtest: 3 actors   /   Jade Preview F7: 8 crews per station"
         } else {
             "Drag a marker to move it"
         },
@@ -530,12 +682,62 @@ mod tests {
     }
 
     #[test]
+    fn focus_and_pan_keep_high_line_markers_editable_without_touching_history() {
+        use super::super::{HIGH_LINE_START, Project, ROOMS};
+        let project = Project::default();
+        let area = Rect::from_min_size(egui::pos2(288., 102.), egui::vec2(416., 245.));
+        for &(name, _) in &ROOMS[HIGH_LINE_START..] {
+            let (pair, rev) = project.load(name, false).unwrap();
+            let mut d = Document::new(pair, rev);
+            let fit = View::fit(&d.pair.geometry.vertices, area);
+            let sheet = &d.pair.sheet;
+            assert!(crowded(sheet, &fit, Mark::Actor(0)), "{name}");
+            for mark in sheet.marks() {
+                let at = sheet.position(mark).unwrap();
+                d.navigation.focus(at);
+                let close = d.navigation.view(fit);
+                assert_eq!(close.plot(at), area.center());
+                assert_eq!(pick(sheet, &close, area.center()), Some(mark));
+                assert!(!crowded(sheet, &close, mark), "{name} {mark:?}");
+                let delta = egui::vec2(12., -7.);
+                d.navigation.pan(fit, delta);
+                let moved = d.navigation.view(fit);
+                assert!(moved.plot(at).distance(area.center() + delta) < 0.001);
+                assert_eq!(snapped(moved.world(area.center() + delta), true), at);
+            }
+            assert!(!d.history.dirty(sheet));
+            assert!(!d.history.can_undo());
+        }
+    }
+
+    #[test]
+    fn wheel_zoom_stays_under_cursor_pan_is_bounded_and_zooming_out_refits() {
+        let area = Rect::from_min_size(egui::pos2(288., 102.), egui::vec2(416., 245.));
+        let fit = View::fit(&[Vec2::new(-180., -60.), Vec2::new(560., 360.)], area);
+        let mut nav = Navigation::default();
+        let cursor = fit.plot(Vec2::new(-60., 250.));
+        nav.zoom_at(fit, cursor, 5.);
+        assert!(nav.view(fit).world(cursor).distance(fit.world(cursor)) < 0.001);
+        nav.zoom_at(fit, cursor, 100.);
+        assert_eq!(nav.zoom, Navigation::LIMIT);
+        nav.pan(fit, egui::vec2(-1e6, 1e6));
+        assert_eq!(nav.view(fit).center, fit.center + fit.half_size);
+        nav.zoom_at(fit, cursor, 0.001);
+        let reset = nav.view(fit);
+        assert_eq!(reset.center, fit.center);
+        assert_eq!(reset.k, fit.k);
+        nav.pan(fit, egui::vec2(-70., 40.));
+        assert_eq!(nav.view(fit).center, fit.center);
+    }
+
+    #[test]
     fn vent_picks_the_rotated_six_by_three_footprint_and_leaves_other_markers_selectable() {
         let mut s = Sheet::defaults();
         let at = Vec2::new(80., 30.);
         s.add_vent(at);
         let v = View {
             center: at,
+            half_size: Vec2::splat(10.),
             screen: egui::pos2(150., 120.),
             k: 20.,
         };
