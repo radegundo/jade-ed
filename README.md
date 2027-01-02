@@ -10,7 +10,9 @@ Jade-ed is the Rust and Bevy map editor for [Jade](https://github.com/radegundo/
 
 Open the [encounter workshop](docs/Encounters.md) with `cargo run --locked -- --encounters`. **Open station** offers seven templates, including [Freight Yard, Spillway and Viaduct](docs/Encounters.md#edit-a-high-line-station). Press **F6** to [change the station colours](docs/Encounters.md#change-the-station-colours). Use **Playtest** to try your own placements in Jade.
 
-With Jade Preview, [choose from 16 machines](docs/Encounters.md#choose-a-machine-lineup) for the three guard slots. Turn off **Preview machines** to restore their regular patrols. Workshop copies play as standalone encounters. The additional High Line crews run only on the original stations in Jade Preview.
+On the larger High Line plans, choose a marker and click **Focus**. Zoom with the wheel, right-drag to pan and click **Fit** to see the whole station. With Jade Preview, [choose from 16 machines](docs/Encounters.md#choose-a-machine-lineup) for the three guard slots. Turn off **Preview machines** to restore their regular patrols.
+
+**Playtest** runs your three actors as one encounter. To play all eight crews per station on the original High Line, press **F7** at the Jade Preview title screen.
 
 ## Run locally
 

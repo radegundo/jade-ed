@@ -35,11 +35,22 @@ The asset root is the directory **containing** `assets/`. The game variable poin
 
 ## Edit a High Line station
 
-Choose **Open station** and look under **High Line** for Freight Yard, Spillway or Viaduct. The plan fits the whole station. Select a guard under **Markers** to adjust its coordinates precisely. Keep the exit in reach, then choose **Check** and save under a fresh name.
+Choose **Open station** and look under **High Line**. Each plan opens at **Fit**, with the entire station visible. These are the starting coordinates in the current templates.
 
-**Playtest** runs one standalone encounter with the three actors on the sheet, even when you start from an untouched template. You can move them into later yards or [assign machines](#choose-a-machine-lineup). In Jade Preview, the original High Line stations also have two fixed follow-up crews. Those crews require the original station name, layout and encounter sheet. Play the High Line in the game to test the full sequence.
+| Station | Player spawn (X, Y) | Exit (X, Y) |
+| --- | --- | --- |
+| Freight Yard | 100, 80 | 630, 128 |
+| Spillway | 100, 100 | 390, 550 |
+| Viaduct | 100, 100 | 730, 190 |
 
-If an older saved pair shares the name `nf_siding`, `nf_freight`, `nf_spillway` or `nf_viaduct`, the command line opens your saved revision first. **Open station** lists templates and **Saved pairs** separately. Scroll to reach older entries. Playtest still works with a shared name. Save edits under a fresh name to keep both versions.
+1. Select **Player spawn**, a guard or **Exit** under **Markers** and click **Focus**. Where labels would overlap, the numbers on the plan match the guard slots.
+2. Roll the wheel over the plan to zoom around the pointer. The **−** and **+** buttons zoom around the centre. Right-drag while zoomed in to pan. Click **Fit** to reset the view. Navigation leaves the sheet and its undo history alone.
+3. Drag a marker with the left button or type its **X** and **Y**. Try moving a guard to a later yard or [assigning machines](#choose-a-machine-lineup). Select **Exit** and click **Focus** to inspect the boarding ring. Keep its centre more than one unit clear of solids, at least six units from spawn and at least three units beyond the last gate on X.
+4. Choose **Check** for the game's validation, then **Save pair** under a fresh name. Use **Playtest** to walk the route and check that you can enter the exit ring after clearing the guards.
+
+**Playtest** runs one standalone encounter with the three actors on the sheet, even for an untouched template. The game controls the relay positions and follow-up crews. To run the original High Line, press **F7** at the Jade Preview title screen. Each station has eight crews of three and seven relays. In the editor's **Colours** window, **F7** focuses the hex field.
+
+If an older saved pair shares the name `nf_siding`, `nf_freight`, `nf_spillway` or `nf_viaduct`, the command line opens your saved revision first. **Open station** lists templates and **Saved pairs** separately. Scroll to reach older entries. Playtest still works with a shared name. Old pairs keep their saved geometry and coordinates. If an earlier layout has lost its stock colours, choose the corresponding preset and **Apply**. Save edits under a fresh name to keep both versions.
 
 ## Choose a machine lineup
 
