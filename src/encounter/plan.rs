@@ -13,6 +13,7 @@ const GATE: C = C::from_rgb(249, 193, 111);
 const FLOOR: C = C::from_rgb(52, 69, 69);
 const WALL: C = C::from_rgb(155, 164, 151);
 const DIM: C = C::from_rgb(137, 154, 149);
+const SPAN: C = C::from_rgb(136, 186, 212);
 const EXIT: C = C::from_rgb(159, 190, 244);
 // Matches episode::BOARD_RADIUS. The square marks the exact editable point.
 const EXIT_RADIUS: f32 = 3.8;
@@ -181,6 +182,19 @@ fn poly(p: &Painter, v: &View, map: &SaveMap, edges: &[SaveLine], color: C) {
     }
     mesh.indices = triangles;
     p.add(Shape::mesh(mesh));
+}
+// Use the same clearance as a marker. Dimensions are local to the room
+// so a raised court can be compared directly with its loading deck.
+fn overhead_at(map: &SaveMap, p: Vec2) -> Option<(f32, f32)> {
+    map.sectors.iter().find_map(|r| {
+        // Old cranes cross real cargo. The lower solid must win there.
+        r.obstacles
+            .iter()
+            .filter(|o| model::inside(p, &o.edges, &map.vertices))
+            .min_by(|a, b| a.bottom.total_cmp(&b.bottom))
+            .filter(|o| o.bottom >= r.floor_height + 2.)
+            .map(|o| (o.bottom - r.floor_height, o.top - r.floor_height))
+    })
 }
 fn pick(s: &Sheet, v: &View, pos: Pos2) -> Option<Mark> {
     s.marks()
@@ -355,8 +369,23 @@ pub(super) fn show(ui: &mut egui::Ui, d: &mut Document) {
     }
     for r in &map.sectors {
         poly(&p, &v, map, &r.walls, FLOOR);
-        for o in &r.obstacles {
-            poly(&p, &v, map, &o.edges, C::from_rgb(91, 90, 81));
+        // Draw grounded silhouettes last where an old crane crosses a boxcar.
+        for o in r
+            .obstacles
+            .iter()
+            .filter(|o| o.bottom >= r.floor_height + 2.)
+            .chain(
+                r.obstacles
+                    .iter()
+                    .filter(|o| o.bottom < r.floor_height + 2.),
+            )
+        {
+            let tint = if o.bottom >= r.floor_height + 2. {
+                C::from_rgb(48, 79, 91)
+            } else {
+                C::from_rgb(91, 90, 81)
+            };
+            poly(&p, &v, map, &o.edges, tint);
         }
     }
     for r in &map.sectors {
@@ -371,13 +400,13 @@ pub(super) fn show(ui: &mut egui::Ui, d: &mut Document) {
         }
         for o in &r.obstacles {
             for e in &o.edges {
-                line(
-                    &p,
-                    v.plot(map.vertices[e.start_idx]),
-                    v.plot(map.vertices[e.end_idx]),
-                    DIM,
-                    1.,
-                );
+                let a = v.plot(map.vertices[e.start_idx]);
+                let b = v.plot(map.vertices[e.end_idx]);
+                if o.bottom >= r.floor_height + 2. {
+                    dashed(&p, a, b, SPAN);
+                } else {
+                    line(&p, a, b, DIM, 1.);
+                }
             }
         }
     }
@@ -525,6 +554,15 @@ pub(super) fn show(ui: &mut egui::Ui, d: &mut Document) {
         if !compact && !txt.is_empty() {
             label(&p, pt + egui::vec2(11., -2.), txt, col);
         }
+    }
+    if !d.placing_vent
+        && let Some(pos) = response.hover_pos()
+        && pick(s, &v, pos).is_none()
+        && let Some((under, top)) = overhead_at(map, v.world(pos))
+    {
+        response.on_hover_text(format!(
+            "Overhead steel\nClearance  {under:.2}\nTop  +{top:.2}"
+        ));
     }
     if d.navigation.zoom > 1. {
         return;
@@ -760,5 +798,37 @@ mod tests {
         assert_eq!(s.vent.unwrap().quarter, 0);
         s.spawn = at;
         assert_eq!(pick(&s, &v, v.plot(at)), Some(Mark::Spawn));
+    }
+}
+
+#[test]
+fn overhead_readout_counts_every_gallery_from_its_own_floor() {
+    for (json, expected) in [
+        (include_str!("../../assets/maps/nf_freight.json"), 34),
+        (include_str!("../../assets/maps/nf_spillway.json"), 39),
+        (include_str!("../../assets/maps/nf_viaduct.json"), 47),
+    ] {
+        let map: SaveMap = serde_json::from_str(json).unwrap();
+        let mut count = 0;
+        for r in &map.sectors {
+            for o in &r.obstacles {
+                let p = o
+                    .edges
+                    .iter()
+                    .map(|e| map.vertices[e.start_idx])
+                    .sum::<Vec2>()
+                    / o.edges.len() as f32;
+                if o.bottom == r.floor_height {
+                    assert_eq!(overhead_at(&map, p), None);
+                } else if o.top - o.bottom == 0.75 {
+                    assert_eq!(
+                        overhead_at(&map, p),
+                        Some((o.bottom - r.floor_height, o.top - r.floor_height))
+                    );
+                    count += 1;
+                }
+            }
+        }
+        assert_eq!(count, expected);
     }
 }
